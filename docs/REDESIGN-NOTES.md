@@ -6,6 +6,7 @@ Hallazgos y decisiones por fase. Los bugs funcionales y de seguridad ya conocido
 
 **Decisiones confirmadas**
 - `--radius` pasa a `1rem`: `rounded-lg` = 16 px y `rounded-md` = 14 px.
+
 - `rounded-xl` pasa de 12 a 16 px, también en los lugares donde ya se usaba.
 - D1: `--destructive` es `#b83838`. `#d54444` queda disponible como `critical`.
 
