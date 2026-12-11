@@ -3,7 +3,7 @@
 import { use, useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
-import { ArrowLeft, Save, BarChart2, ClipboardCheck, Eye } from 'lucide-react';
+import { ArrowLeft, Save, BarChart2, ClipboardCheck, Eye, AlertCircle } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -185,7 +185,7 @@ export default function EmployeeEditPage({ params }: { params: Promise<{ id: str
                 title="Editar Empleado"
                 badge={
                     employee.es_baja && (
-                        <span className="inline-flex items-center px-2 py-0.5 rounded-sm text-xs font-medium bg-gray-100 text-gray-500 border border-gray-200">
+                        <span className="inline-flex items-center rounded-pill bg-surface-soft px-2.5 py-0.5 text-caption-bold text-muted-foreground">
                             Baja
                         </span>
                     )
@@ -201,11 +201,11 @@ export default function EmployeeEditPage({ params }: { params: Promise<{ id: str
                 }
             />
 
-            <Card className="border-none shadow-lg">
+            <Card>
                 <CardContent className="space-y-6 pt-6">
                     <div className="space-y-2">
                         <Label htmlFor="employee_number">
-                            Número de Empleado <span className="text-destructive">*</span>
+                            Número de Empleado<span aria-hidden="true" className="ml-0.5 text-critical">*</span>
                         </Label>
                         <Input
                             id="employee_number"
@@ -216,13 +216,13 @@ export default function EmployeeEditPage({ params }: { params: Promise<{ id: str
                             placeholder="Ej: EMP001"
                         />
                         {errors.employee_number && (
-                            <p className="text-sm text-destructive">{errors.employee_number}</p>
+                            <p role="alert" className="flex items-center gap-1.5 text-caption text-critical-soft-text"><AlertCircle className="h-3.5 w-3.5 flex-shrink-0" />{errors.employee_number}</p>
                         )}
                     </div>
 
                     <div className="space-y-2">
                         <Label htmlFor="nombre">
-                            Nombre Completo <span className="text-destructive">*</span>
+                            Nombre Completo<span aria-hidden="true" className="ml-0.5 text-critical">*</span>
                         </Label>
                         <Input
                             id="nombre"
@@ -233,13 +233,13 @@ export default function EmployeeEditPage({ params }: { params: Promise<{ id: str
                             placeholder="Ej: Juan Pérez García"
                         />
                         {errors.nombre && (
-                            <p className="text-sm text-destructive">{errors.nombre}</p>
+                            <p role="alert" className="flex items-center gap-1.5 text-caption text-critical-soft-text"><AlertCircle className="h-3.5 w-3.5 flex-shrink-0" />{errors.nombre}</p>
                         )}
                     </div>
 
                     <div className="space-y-2">
                         <Label htmlFor="area">
-                            Área <span className="text-destructive">*</span>
+                            Área<span aria-hidden="true" className="ml-0.5 text-critical">*</span>
                         </Label>
                         <Input
                             id="area"
@@ -250,13 +250,13 @@ export default function EmployeeEditPage({ params }: { params: Promise<{ id: str
                             placeholder="Ej: Recursos Humanos"
                         />
                         {errors.area && (
-                            <p className="text-sm text-destructive">{errors.area}</p>
+                            <p role="alert" className="flex items-center gap-1.5 text-caption text-critical-soft-text"><AlertCircle className="h-3.5 w-3.5 flex-shrink-0" />{errors.area}</p>
                         )}
                     </div>
 
                     <div className="space-y-2">
                         <Label htmlFor="puesto">
-                            Puesto <span className="text-destructive">*</span>
+                            Puesto<span aria-hidden="true" className="ml-0.5 text-critical">*</span>
                         </Label>
                         <Input
                             id="puesto"
@@ -267,13 +267,13 @@ export default function EmployeeEditPage({ params }: { params: Promise<{ id: str
                             placeholder="Ej: Analista"
                         />
                         {errors.puesto && (
-                            <p className="text-sm text-destructive">{errors.puesto}</p>
+                            <p role="alert" className="flex items-center gap-1.5 text-caption text-critical-soft-text"><AlertCircle className="h-3.5 w-3.5 flex-shrink-0" />{errors.puesto}</p>
                         )}
                     </div>
 
                     <div className="space-y-2">
                         <Label htmlFor="evaluador">
-                            Evaluador <span className="text-destructive">*</span>
+                            Evaluador<span aria-hidden="true" className="ml-0.5 text-critical">*</span>
                         </Label>
                         <Input
                             id="evaluador"
@@ -284,19 +284,11 @@ export default function EmployeeEditPage({ params }: { params: Promise<{ id: str
                             placeholder="Ej: María González"
                         />
                         {errors.evaluador && (
-                            <p className="text-sm text-destructive">{errors.evaluador}</p>
+                            <p role="alert" className="flex items-center gap-1.5 text-caption text-critical-soft-text"><AlertCircle className="h-3.5 w-3.5 flex-shrink-0" />{errors.evaluador}</p>
                         )}
                     </div>
 
-                    <div className="flex flex-col sm:flex-row gap-3 pt-4">
-                        <Button
-                            onClick={handleSave}
-                            disabled={isSaving}
-                            className="flex-1 w-full sm:w-auto"
-                        >
-                            <Save className="w-4 h-4 mr-2" />
-                            {isSaving ? 'Guardando...' : 'Guardar Cambios'}
-                        </Button>
+                    <div className="flex flex-col-reverse sm:flex-row sm:justify-end gap-3 pt-4">
                         <Button
                             variant="outline"
                             onClick={() => router.push('/employees')}
@@ -305,13 +297,21 @@ export default function EmployeeEditPage({ params }: { params: Promise<{ id: str
                         >
                             Cancelar
                         </Button>
+                        <Button
+                            onClick={handleSave}
+                            disabled={isSaving}
+                            className="w-full sm:w-auto"
+                        >
+                            <Save className="w-4 h-4 mr-2" />
+                            {isSaving ? 'Guardando...' : 'Guardar Cambios'}
+                        </Button>
                     </div>
                 </CardContent>
             </Card>
 
-            <Card className="border-none shadow-lg mt-8">
+            <Card className="mt-8">
                 <CardHeader className="pb-4 border-b">
-                    <CardTitle as="h2" className="text-lg font-semibold text-ink-button">Detecciones</CardTitle>
+                    <CardTitle as="h2" className="text-ink-button">Detecciones</CardTitle>
                     <CardDescription className="text-sm">
                         Detecciones de necesidad de capacitación asignadas a este empleado
                     </CardDescription>

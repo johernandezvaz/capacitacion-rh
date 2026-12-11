@@ -135,7 +135,7 @@ export default function EmployeeDncPage({ params }: { params: Promise<{ id: stri
         }
       />
 
-      <Card className="border-none shadow-lg">
+      <Card>
         <CardHeader>
           <CardTitle as="h2" className="text-ink-button">Cursos y Detecciones</CardTitle>
         </CardHeader>

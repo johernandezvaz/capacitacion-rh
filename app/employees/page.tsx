@@ -6,7 +6,7 @@ import { Plus, Search, Pencil, Trash2, BarChart2, UserMinus, UserCheck, Users } 
 import Link from 'next/link';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
+import { Input, fieldClassName } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
 import { type Employee } from '@/types/database';
 import { useToast } from '@/hooks/use-toast';
@@ -260,16 +260,15 @@ export default function EmployeesPage() {
                         <Button
                             onClick={() => setIsCreateModalOpen(true)}
                             className="w-full sm:w-auto"
-                            size="lg"
-                        >
-                            <Plus className="w-5 h-5 mr-2" />
+                            >
+                                <Plus className="w-4 h-4 mr-2" />
                             Nuevo Empleado
                         </Button>
                     )
                 }
             />
 
-            <Card className="mb-6 border-none shadow-lg">
+            <Card className="mb-8">
                 <CardHeader>
                     <CardTitle as="h2">Buscar Empleados</CardTitle>
                     <CardDescription>
@@ -279,19 +278,21 @@ export default function EmployeesPage() {
                 <CardContent>
                     <div className="flex flex-col sm:flex-row gap-3">
                         <div className="relative flex-1">
-                            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground w-5 h-5" />
+                            <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground w-4 h-4" />
                             <Input
                                 placeholder="Buscar empleados..."
                                 value={searchQuery}
                                 onChange={(e) => setSearchQuery(e.target.value)}
-                                className="pl-10"
+                                className="pl-10 rounded-pill"
+
                             />
                         </div>
                         {uniqueAreas.length > 0 && (
                             <select
                                 value={filterArea}
                                 onChange={e => setFilterArea(e.target.value)}
-                                className="border border-gray-200 rounded-md px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-primary sm:min-w-[220px]"
+                                aria-label="Filtrar por área"
+                                    className={`h-11 sm:min-w-[220px] ${fieldClassName}`}
                             >
                                 <option value="">Todas las áreas</option>
                                 {uniqueAreas.map(a => (
@@ -303,33 +304,37 @@ export default function EmployeesPage() {
                 </CardContent>
             </Card>
 
-            <Card className="border-none shadow-lg">
+            <Card>
                 <CardHeader>
                     <div className="flex flex-col sm:flex-row sm:items-center gap-2">
-                        <CardTitle as="h2" className="text-lg sm:text-xl">Listado de Empleados</CardTitle>
+                        <CardTitle as="h2">Listado de Empleados</CardTitle>
                         <Badge variant="secondary" className="w-fit">
                             {activeTab === 'activos' ? empleadosActivos.length : empleadosBajas.length} empleados
                         </Badge>
                     </div>
                 </CardHeader>
                 <CardContent>
-                    <div className="flex gap-1 border-b border-border mb-4">
+                    <div role="tablist" className="flex flex-wrap gap-2 mb-6">
                         <button
                             onClick={() => setActiveTab('activos')}
-                            className={`px-4 py-2 text-sm font-medium border-b-2 transition-colors ${
+                            role="tab"
+                            aria-selected={activeTab === 'activos'}
+                            className={`inline-flex items-center rounded-pill border px-4 py-2 text-body-sm-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
                                 activeTab === 'activos'
-                                    ? 'border-primary text-primary'
-                                    : 'border-transparent text-muted-foreground hover:text-foreground'
+                                    ? 'border-ink-button bg-ink-button text-ink-button-foreground'
+                                    : 'border-hairline bg-canvas text-ink hover:bg-primary-soft'
                             }`}
                         >
                             Activos ({empleadosActivos.length})
                         </button>
                         <button
                             onClick={() => setActiveTab('bajas')}
-                            className={`px-4 py-2 text-sm font-medium border-b-2 transition-colors ${
+                            role="tab"
+                            aria-selected={activeTab === 'bajas'}
+                            className={`inline-flex items-center rounded-pill border px-4 py-2 text-body-sm-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
                                 activeTab === 'bajas'
-                                    ? 'border-primary text-primary'
-                                    : 'border-transparent text-muted-foreground hover:text-foreground'
+                                    ? 'border-ink-button bg-ink-button text-ink-button-foreground'
+                                    : 'border-hairline bg-canvas text-ink hover:bg-primary-soft'
                             }`}
                         >
                             Bajas ({empleadosBajas.length})
@@ -384,7 +389,7 @@ export default function EmployeesPage() {
                                                             onKeyDown={e => handleAreaKeyDown(e, employee.id)}
                                                             disabled={savingAreaId === employee.id}
                                                             className={`
-                                                                h-8 w-full rounded border px-2 text-sm bg-white
+                                                                h-8 w-full rounded border px-2 text-sm bg-canvas
                                                                 border-primary ring-1 ring-primary outline-none
                                                                 ${savingAreaId === employee.id ? 'opacity-50 cursor-not-allowed' : ''}
                                                             `}
@@ -412,6 +417,7 @@ export default function EmployeesPage() {
                                                                 variant="ghost"
                                                                 size="sm"
                                                                 className="text-primary hover:text-primary-deep hover:bg-primary-soft"
+                                                                aria-label="Ver DNC"
                                                                 title="Ver DNC"
                                                             >
                                                                 <BarChart2 className="w-4 h-4 mr-1" />
@@ -422,6 +428,7 @@ export default function EmployeesPage() {
                                                             variant="ghost"
                                                             size="sm"
                                                             onClick={() => router.push(`/employees/${employee.id}`)}
+                                                            aria-label="Editar empleado"
                                                         >
                                                             <Pencil className="w-4 h-4" />
                                                         </Button>
@@ -431,8 +438,9 @@ export default function EmployeesPage() {
                                                                     variant="ghost"
                                                                     size="sm"
                                                                     onClick={() => handleToggleBaja(employee)}
-                                                                    className="text-gray-400 hover:text-gray-600 hover:bg-gray-50"
+                                                                    className="text-muted-foreground hover:text-ink hover:bg-surface-soft"
                                                                     title="Dar de baja"
+                                                                    aria-label="Dar de baja"
                                                                 >
                                                                     <UserMinus className="w-4 h-4" />
                                                                 </Button>
@@ -440,6 +448,7 @@ export default function EmployeesPage() {
                                                                     variant="ghost"
                                                                     size="sm"
                                                                     onClick={() => handleDeleteClick(employee)}
+                                                                    aria-label="Eliminar empleado"
                                                                 >
                                                                     <Trash2 className="w-4 h-4 text-destructive" />
                                                                 </Button>
@@ -449,8 +458,9 @@ export default function EmployeesPage() {
                                                                 variant="ghost"
                                                                 size="sm"
                                                                 onClick={() => handleToggleBaja(employee)}
-                                                                className="text-gray-400 hover:text-gray-600 hover:bg-gray-50"
+                                                                className="text-muted-foreground hover:text-ink hover:bg-surface-soft"
                                                                 title="Reactivar"
+                                                                aria-label="Reactivar"
                                                             >
                                                                 <UserCheck className="w-4 h-4" />
                                                             </Button>
@@ -466,7 +476,7 @@ export default function EmployeesPage() {
                             {/* ── Vista móvil ── */}
                             <div className="lg:hidden space-y-3">
                                 {(activeTab === 'activos' ? empleadosActivos : empleadosBajas).map((employee) => (
-                                    <div key={employee.id} className="border rounded-lg p-4 space-y-2">
+                                    <div key={employee.id} className="border border-hairline-soft rounded-xl p-4 space-y-2">
                                         <div className="flex items-start justify-between gap-2">
                                             <div className="flex-1 min-w-0">
                                                 <p className="text-xs text-primary font-semibold mb-1">
@@ -491,7 +501,7 @@ export default function EmployeesPage() {
                                                                 disabled={savingAreaId === employee.id}
                                                                 autoFocus
                                                                 className={`
-                                                                    h-7 flex-1 rounded border px-2 text-xs bg-white
+                                                                    h-7 flex-1 rounded-field border px-2 text-xs bg-canvas
                                                                     border-primary ring-1 ring-primary outline-none
                                                                     ${savingAreaId === employee.id ? 'opacity-50 cursor-not-allowed' : ''}
                                                                 `}
@@ -515,6 +525,7 @@ export default function EmployeesPage() {
                                                         variant="ghost"
                                                         size="sm"
                                                         className="text-primary hover:text-primary-deep hover:bg-primary-soft"
+                                                                aria-label="Ver DNC"
                                                         title="Ver DNC"
                                                     >
                                                         <BarChart2 className="w-4 h-4" />
@@ -524,6 +535,7 @@ export default function EmployeesPage() {
                                                     variant="ghost"
                                                     size="sm"
                                                     onClick={() => router.push(`/employees/${employee.id}`)}
+                                                            aria-label="Editar empleado"
                                                 >
                                                     <Pencil className="w-4 h-4" />
                                                 </Button>
@@ -533,8 +545,9 @@ export default function EmployeesPage() {
                                                             variant="ghost"
                                                             size="sm"
                                                             onClick={() => handleToggleBaja(employee)}
-                                                            className="text-gray-400 hover:text-gray-600 hover:bg-gray-50"
-                                                            title="Dar de baja"
+                                                            className="text-muted-foreground hover:text-ink hover:bg-surface-soft"
+                                                                    title="Dar de baja"
+                                                                    aria-label="Dar de baja"
                                                         >
                                                             <UserMinus className="w-4 h-4" />
                                                         </Button>
@@ -542,6 +555,7 @@ export default function EmployeesPage() {
                                                             variant="ghost"
                                                             size="sm"
                                                             onClick={() => handleDeleteClick(employee)}
+                                                                    aria-label="Eliminar empleado"
                                                         >
                                                             <Trash2 className="w-4 h-4 text-destructive" />
                                                         </Button>
@@ -551,8 +565,9 @@ export default function EmployeesPage() {
                                                         variant="ghost"
                                                         size="sm"
                                                         onClick={() => handleToggleBaja(employee)}
-                                                        className="text-gray-400 hover:text-gray-600 hover:bg-gray-50"
-                                                        title="Reactivar"
+                                                        className="text-muted-foreground hover:text-ink hover:bg-surface-soft"
+                                                                title="Reactivar"
+                                                                aria-label="Reactivar"
                                                     >
                                                         <UserCheck className="w-4 h-4" />
                                                     </Button>

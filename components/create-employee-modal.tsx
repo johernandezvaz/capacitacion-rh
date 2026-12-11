@@ -13,6 +13,7 @@ import {
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
+import { AlertCircle } from 'lucide-react';
 
 interface CreateEmployeeModalProps {
   open: boolean;
@@ -131,7 +132,7 @@ export function CreateEmployeeModal({
     <Dialog open={open} onOpenChange={handleClose}>
       <DialogContent className="sm:max-w-lg">
         <DialogHeader>
-          <DialogTitle className="text-2xl">Crear Nuevo Empleado</DialogTitle>
+          <DialogTitle>Crear Nuevo Empleado</DialogTitle>
           <DialogDescription>
             Complete todos los campos para registrar un nuevo empleado en el sistema
           </DialogDescription>
@@ -140,7 +141,7 @@ export function CreateEmployeeModal({
         <form onSubmit={handleSubmit}>
           <div className="space-y-5 py-4">
             <div className="space-y-2">
-              <Label htmlFor="employee_number">Número de Empleado</Label>
+              <Label htmlFor="employee_number">Número de Empleado<span aria-hidden="true" className="ml-0.5 text-critical">*</span></Label>
               <Input
                 id="employee_number"
                 type="text"
@@ -150,12 +151,12 @@ export function CreateEmployeeModal({
                 required
               />
               {errors.employee_number && (
-                <p className="text-sm text-destructive">{errors.employee_number}</p>
+                <p role="alert" className="flex items-center gap-1.5 text-caption text-critical-soft-text"><AlertCircle className="h-3.5 w-3.5 flex-shrink-0" />{errors.employee_number}</p>
               )}
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="nombre">Nombre Completo</Label>
+              <Label htmlFor="nombre">Nombre Completo<span aria-hidden="true" className="ml-0.5 text-critical">*</span></Label>
               <Input
                 id="nombre"
                 type="text"
@@ -165,12 +166,12 @@ export function CreateEmployeeModal({
                 required
               />
               {errors.nombre && (
-                <p className="text-sm text-destructive">{errors.nombre}</p>
+                <p role="alert" className="flex items-center gap-1.5 text-caption text-critical-soft-text"><AlertCircle className="h-3.5 w-3.5 flex-shrink-0" />{errors.nombre}</p>
               )}
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="area">Área</Label>
+              <Label htmlFor="area">Área<span aria-hidden="true" className="ml-0.5 text-critical">*</span></Label>
               <Input
                 id="area"
                 type="text"
@@ -180,12 +181,12 @@ export function CreateEmployeeModal({
                 required
               />
               {errors.area && (
-                <p className="text-sm text-destructive">{errors.area}</p>
+                <p role="alert" className="flex items-center gap-1.5 text-caption text-critical-soft-text"><AlertCircle className="h-3.5 w-3.5 flex-shrink-0" />{errors.area}</p>
               )}
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="puesto">Puesto</Label>
+              <Label htmlFor="puesto">Puesto<span aria-hidden="true" className="ml-0.5 text-critical">*</span></Label>
               <Input
                 id="puesto"
                 type="text"
@@ -195,12 +196,12 @@ export function CreateEmployeeModal({
                 required
               />
               {errors.puesto && (
-                <p className="text-sm text-destructive">{errors.puesto}</p>
+                <p role="alert" className="flex items-center gap-1.5 text-caption text-critical-soft-text"><AlertCircle className="h-3.5 w-3.5 flex-shrink-0" />{errors.puesto}</p>
               )}
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="evaluador">Evaluador</Label>
+              <Label htmlFor="evaluador">Evaluador<span aria-hidden="true" className="ml-0.5 text-critical">*</span></Label>
               <Input
                 id="evaluador"
                 type="text"
@@ -210,7 +211,7 @@ export function CreateEmployeeModal({
                 required
               />
               {errors.evaluador && (
-                <p className="text-sm text-destructive">{errors.evaluador}</p>
+                <p role="alert" className="flex items-center gap-1.5 text-caption text-critical-soft-text"><AlertCircle className="h-3.5 w-3.5 flex-shrink-0" />{errors.evaluador}</p>
               )}
             </div>
           </div>
@@ -218,7 +219,7 @@ export function CreateEmployeeModal({
           <DialogFooter>
             <Button
               type="button"
-              variant="secondary"
+              variant="outline"
               onClick={handleClose}
               disabled={isLoading}
             >
