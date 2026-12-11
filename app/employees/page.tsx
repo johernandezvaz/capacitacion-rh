@@ -13,6 +13,8 @@ import { useToast } from '@/hooks/use-toast';
 import { ConfirmDialog } from '@/components/confirm-dialog';
 import { CreateEmployeeModal } from '@/components/create-employee-modal';
 import { useAuth } from '@/contexts/auth-context';
+import { PageHeader } from '@/components/page-header';
+import { PageShell } from '@/components/page-shell';
 
 export default function EmployeesPage() {
     const router = useRouter();
@@ -239,30 +241,22 @@ export default function EmployeesPage() {
 
     if (isLoading) {
         return (
-            <div className="min-h-screen p-8">
-                <div className="max-w-7xl mx-auto">
-                    <div className="animate-pulse space-y-4">
-                        <div className="h-8 bg-muted rounded w-64" />
-                        <div className="h-12 bg-muted rounded w-96" />
-                    </div>
+            <PageShell>
+                <div className="animate-pulse space-y-4">
+                    <div className="h-8 bg-muted rounded w-64" />
+                    <div className="h-12 bg-muted rounded w-96" />
                 </div>
-            </div>
+            </PageShell>
         );
     }
 
     return (
-        <div className="min-h-screen p-4 sm:p-6 lg:p-8 pt-16 lg:pt-8 bg-slate-50">
-            <div className="max-w-7xl mx-auto">
-                <div className="flex flex-col sm:flex-row items-start justify-between gap-4 mb-6 sm:mb-8">
-                    <div>
-                        <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-foreground mb-2">
-                            Empleados
-                        </h1>
-                        <p className="text-muted-foreground text-sm sm:text-base lg:text-lg">
-                            Gestión de empleados del sistema
-                        </p>
-                    </div>
-                    {activeTab === 'activos' && (
+        <PageShell>
+            <PageHeader
+                title="Empleados"
+                description="Gestión de empleados del sistema"
+                actions={
+                    activeTab === 'activos' && (
                         <Button
                             onClick={() => setIsCreateModalOpen(true)}
                             className="w-full sm:w-auto"
@@ -271,307 +265,307 @@ export default function EmployeesPage() {
                             <Plus className="w-5 h-5 mr-2" />
                             Nuevo Empleado
                         </Button>
-                    )}
-                </div>
+                    )
+                }
+            />
 
-                <Card className="mb-6 border-none shadow-lg">
-                    <CardHeader>
-                        <CardTitle>Buscar Empleados</CardTitle>
-                        <CardDescription>
-                            Busca por nombre, número de empleado, área o puesto
-                        </CardDescription>
-                    </CardHeader>
-                    <CardContent>
-                        <div className="flex flex-col sm:flex-row gap-3">
-                            <div className="relative flex-1">
-                                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground w-5 h-5" />
-                                <Input
-                                    placeholder="Buscar empleados..."
-                                    value={searchQuery}
-                                    onChange={(e) => setSearchQuery(e.target.value)}
-                                    className="pl-10"
-                                />
-                            </div>
-                            {uniqueAreas.length > 0 && (
-                                <select
-                                    value={filterArea}
-                                    onChange={e => setFilterArea(e.target.value)}
-                                    className="border border-gray-200 rounded-md px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-primary sm:min-w-[220px]"
-                                >
-                                    <option value="">Todas las áreas</option>
-                                    {uniqueAreas.map(a => (
-                                        <option key={a} value={a}>{a}</option>
-                                    ))}
-                                </select>
-                            )}
+            <Card className="mb-6 border-none shadow-lg">
+                <CardHeader>
+                    <CardTitle as="h2">Buscar Empleados</CardTitle>
+                    <CardDescription>
+                        Busca por nombre, número de empleado, área o puesto
+                    </CardDescription>
+                </CardHeader>
+                <CardContent>
+                    <div className="flex flex-col sm:flex-row gap-3">
+                        <div className="relative flex-1">
+                            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground w-5 h-5" />
+                            <Input
+                                placeholder="Buscar empleados..."
+                                value={searchQuery}
+                                onChange={(e) => setSearchQuery(e.target.value)}
+                                className="pl-10"
+                            />
                         </div>
-                    </CardContent>
-                </Card>
+                        {uniqueAreas.length > 0 && (
+                            <select
+                                value={filterArea}
+                                onChange={e => setFilterArea(e.target.value)}
+                                className="border border-gray-200 rounded-md px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-primary sm:min-w-[220px]"
+                            >
+                                <option value="">Todas las áreas</option>
+                                {uniqueAreas.map(a => (
+                                    <option key={a} value={a}>{a}</option>
+                                ))}
+                            </select>
+                        )}
+                    </div>
+                </CardContent>
+            </Card>
 
-                <Card className="border-none shadow-lg">
-                    <CardHeader>
-                        <div className="flex flex-col sm:flex-row sm:items-center gap-2">
-                            <CardTitle className="text-lg sm:text-xl">Listado de Empleados</CardTitle>
-                            <Badge variant="secondary" className="w-fit">
-                                {activeTab === 'activos' ? empleadosActivos.length : empleadosBajas.length} empleados
-                            </Badge>
+            <Card className="border-none shadow-lg">
+                <CardHeader>
+                    <div className="flex flex-col sm:flex-row sm:items-center gap-2">
+                        <CardTitle as="h2" className="text-lg sm:text-xl">Listado de Empleados</CardTitle>
+                        <Badge variant="secondary" className="w-fit">
+                            {activeTab === 'activos' ? empleadosActivos.length : empleadosBajas.length} empleados
+                        </Badge>
+                    </div>
+                </CardHeader>
+                <CardContent>
+                    <div className="flex gap-1 border-b border-border mb-4">
+                        <button
+                            onClick={() => setActiveTab('activos')}
+                            className={`px-4 py-2 text-sm font-medium border-b-2 transition-colors ${
+                                activeTab === 'activos'
+                                    ? 'border-primary text-primary'
+                                    : 'border-transparent text-muted-foreground hover:text-foreground'
+                            }`}
+                        >
+                            Activos ({empleadosActivos.length})
+                        </button>
+                        <button
+                            onClick={() => setActiveTab('bajas')}
+                            className={`px-4 py-2 text-sm font-medium border-b-2 transition-colors ${
+                                activeTab === 'bajas'
+                                    ? 'border-primary text-primary'
+                                    : 'border-transparent text-muted-foreground hover:text-foreground'
+                            }`}
+                        >
+                            Bajas ({empleadosBajas.length})
+                        </button>
+                    </div>
+                    {(activeTab === 'activos' ? empleadosActivos : empleadosBajas).length === 0 ? (
+                        <div className="text-center py-12">
+                            <p className="text-muted-foreground text-sm sm:text-base">
+                                {searchQuery || filterArea ? 'No se encontraron empleados' : activeTab === 'activos' ? 'No hay empleados registrados' : 'No hay empleados de baja'}
+                            </p>
                         </div>
-                    </CardHeader>
-                    <CardContent>
-                        <div className="flex gap-1 border-b border-border mb-4">
-                            <button
-                                onClick={() => setActiveTab('activos')}
-                                className={`px-4 py-2 text-sm font-medium border-b-2 transition-colors ${
-                                    activeTab === 'activos'
-                                        ? 'border-primary text-primary'
-                                        : 'border-transparent text-muted-foreground hover:text-foreground'
-                                }`}
-                            >
-                                Activos ({empleadosActivos.length})
-                            </button>
-                            <button
-                                onClick={() => setActiveTab('bajas')}
-                                className={`px-4 py-2 text-sm font-medium border-b-2 transition-colors ${
-                                    activeTab === 'bajas'
-                                        ? 'border-primary text-primary'
-                                        : 'border-transparent text-muted-foreground hover:text-foreground'
-                                }`}
-                            >
-                                Bajas ({empleadosBajas.length})
-                            </button>
-                        </div>
-                        {(activeTab === 'activos' ? empleadosActivos : empleadosBajas).length === 0 ? (
-                            <div className="text-center py-12">
-                                <p className="text-muted-foreground text-sm sm:text-base">
-                                    {searchQuery || filterArea ? 'No se encontraron empleados' : activeTab === 'activos' ? 'No hay empleados registrados' : 'No hay empleados de baja'}
-                                </p>
-                            </div>
-                        ) : (
-                            <>
-                                {/* ── Vista desktop ── */}
-                                <div className="hidden lg:block overflow-x-auto">
-                                    <table className="w-full">
-                                        <thead>
-                                            <tr className="border-b">
-                                                <th className="text-left py-3 px-4 font-semibold text-sm">Número</th>
-                                                <th className="text-left py-3 px-4 font-semibold text-sm">Nombre</th>
-                                                <th className="text-left py-3 px-4 font-semibold text-sm">
-                                                    Área
-                                                    <span className="ml-1 text-xs font-normal text-muted-foreground">(click para editar)</span>
-                                                </th>
-                                                <th className="text-left py-3 px-4 font-semibold text-sm">Puesto</th>
-                                                <th className="text-left py-3 px-4 font-semibold text-sm">Evaluador</th>
+                    ) : (
+                        <>
+                            {/* ── Vista desktop ── */}
+                            <div className="hidden lg:block overflow-x-auto">
+                                <table className="w-full">
+                                    <thead>
+                                        <tr className="border-b">
+                                            <th className="text-left py-3 px-4 font-semibold text-sm">Número</th>
+                                            <th className="text-left py-3 px-4 font-semibold text-sm">Nombre</th>
+                                            <th className="text-left py-3 px-4 font-semibold text-sm">
+                                                Área
+                                                <span className="ml-1 text-xs font-normal text-muted-foreground">(click para editar)</span>
+                                            </th>
+                                            <th className="text-left py-3 px-4 font-semibold text-sm">Puesto</th>
+                                            <th className="text-left py-3 px-4 font-semibold text-sm">Evaluador</th>
+                                            {activeTab === 'bajas' && (
+                                                <th className="text-left py-3 px-4 font-semibold text-sm">Fecha Baja</th>
+                                            )}
+                                            <th className="text-right py-3 px-4 font-semibold text-sm">Acciones</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {(activeTab === 'activos' ? empleadosActivos : empleadosBajas).map((employee) => (
+                                            <tr key={employee.id} className="border-b hover:bg-muted/50">
+                                                <td className="py-3 px-4 text-sm">{employee.employee_number}</td>
+                                                <td className="py-3 px-4 text-sm font-medium">{employee.nombre}</td>
+
+                                                <td
+                                                    className="py-2 px-4 text-sm"
+                                                    onClick={() => {
+                                                        if (editingAreaId !== employee.id) startEditArea(employee);
+                                                    }}
+                                                >
+                                                    {editingAreaId === employee.id ? (
+                                                        <input
+                                                            ref={areaInputRef}
+                                                            type="text"
+                                                            value={editingAreaValue}
+                                                            onChange={e => setEditingAreaValue(e.target.value)}
+                                                            onBlur={() => saveEditArea(employee.id)}
+                                                            onKeyDown={e => handleAreaKeyDown(e, employee.id)}
+                                                            disabled={savingAreaId === employee.id}
+                                                            className={`
+                                                                h-8 w-full rounded border px-2 text-sm bg-white
+                                                                border-primary ring-1 ring-primary outline-none
+                                                                ${savingAreaId === employee.id ? 'opacity-50 cursor-not-allowed' : ''}
+                                                            `}
+                                                        />
+                                                    ) : (
+                                                        <span className="cursor-pointer rounded px-1 -mx-1 py-0.5 hover:bg-primary-soft hover:text-primary transition-colors">
+                                                            {employee.area || <span className="text-muted-foreground italic">—</span>}
+                                                        </span>
+                                                    )}
+                                                </td>
+
+                                                <td className="py-3 px-4 text-sm">{employee.puesto}</td>
+                                                <td className="py-3 px-4 text-sm">{employee.evaluador}</td>
                                                 {activeTab === 'bajas' && (
-                                                    <th className="text-left py-3 px-4 font-semibold text-sm">Fecha Baja</th>
+                                                    <td className="py-3 px-4 text-sm text-muted-foreground">
+                                                        {employee.fecha_baja
+                                                            ? `Baja: ${new Date(employee.fecha_baja + 'T12:00:00').toLocaleDateString('es-MX')}`
+                                                            : '—'}
+                                                    </td>
                                                 )}
-                                                <th className="text-right py-3 px-4 font-semibold text-sm">Acciones</th>
+                                                <td className="py-3 px-4 text-right">
+                                                    <div className="flex items-center justify-end gap-2">
+                                                        <Link href={`/employees/${employee.id}/dnc`}>
+                                                            <Button
+                                                                variant="ghost"
+                                                                size="sm"
+                                                                className="text-primary hover:text-primary-deep hover:bg-primary-soft"
+                                                                title="Ver DNC"
+                                                            >
+                                                                <BarChart2 className="w-4 h-4 mr-1" />
+                                                                DNC
+                                                            </Button>
+                                                        </Link>
+                                                        <Button
+                                                            variant="ghost"
+                                                            size="sm"
+                                                            onClick={() => router.push(`/employees/${employee.id}`)}
+                                                        >
+                                                            <Pencil className="w-4 h-4" />
+                                                        </Button>
+                                                        {activeTab === 'activos' ? (
+                                                            <>
+                                                                <Button
+                                                                    variant="ghost"
+                                                                    size="sm"
+                                                                    onClick={() => handleToggleBaja(employee)}
+                                                                    className="text-gray-400 hover:text-gray-600 hover:bg-gray-50"
+                                                                    title="Dar de baja"
+                                                                >
+                                                                    <UserMinus className="w-4 h-4" />
+                                                                </Button>
+                                                                <Button
+                                                                    variant="ghost"
+                                                                    size="sm"
+                                                                    onClick={() => handleDeleteClick(employee)}
+                                                                >
+                                                                    <Trash2 className="w-4 h-4 text-destructive" />
+                                                                </Button>
+                                                            </>
+                                                        ) : (
+                                                            <Button
+                                                                variant="ghost"
+                                                                size="sm"
+                                                                onClick={() => handleToggleBaja(employee)}
+                                                                className="text-gray-400 hover:text-gray-600 hover:bg-gray-50"
+                                                                title="Reactivar"
+                                                            >
+                                                                <UserCheck className="w-4 h-4" />
+                                                            </Button>
+                                                        )}
+                                                    </div>
+                                                </td>
                                             </tr>
-                                        </thead>
-                                        <tbody>
-                                            {(activeTab === 'activos' ? empleadosActivos : empleadosBajas).map((employee) => (
-                                                <tr key={employee.id} className="border-b hover:bg-muted/50">
-                                                    <td className="py-3 px-4 text-sm">{employee.employee_number}</td>
-                                                    <td className="py-3 px-4 text-sm font-medium">{employee.nombre}</td>
+                                        ))}
+                                    </tbody>
+                                </table>
+                            </div>
 
-                                                    <td
-                                                        className="py-2 px-4 text-sm"
-                                                        onClick={() => {
-                                                            if (editingAreaId !== employee.id) startEditArea(employee);
-                                                        }}
-                                                    >
+                            {/* ── Vista móvil ── */}
+                            <div className="lg:hidden space-y-3">
+                                {(activeTab === 'activos' ? empleadosActivos : empleadosBajas).map((employee) => (
+                                    <div key={employee.id} className="border rounded-lg p-4 space-y-2">
+                                        <div className="flex items-start justify-between gap-2">
+                                            <div className="flex-1 min-w-0">
+                                                <p className="text-xs text-primary font-semibold mb-1">
+                                                    {employee.employee_number}
+                                                </p>
+                                                <p className="font-medium text-sm mb-2 break-words">{employee.nombre}</p>
+                                                {activeTab === 'bajas' && employee.fecha_baja && (
+                                                    <p className="text-xs text-muted-foreground mb-1">
+                                                        {`Baja: ${new Date(employee.fecha_baja + 'T12:00:00').toLocaleDateString('es-MX')}`}
+                                                    </p>
+                                                )}
+                                                <div className="text-xs text-muted-foreground space-y-1">
+                                                    <p className="flex items-center gap-1">
+                                                        <span className="font-medium">Área:</span>
                                                         {editingAreaId === employee.id ? (
                                                             <input
-                                                                ref={areaInputRef}
                                                                 type="text"
                                                                 value={editingAreaValue}
                                                                 onChange={e => setEditingAreaValue(e.target.value)}
                                                                 onBlur={() => saveEditArea(employee.id)}
                                                                 onKeyDown={e => handleAreaKeyDown(e, employee.id)}
                                                                 disabled={savingAreaId === employee.id}
+                                                                autoFocus
                                                                 className={`
-                                                                    h-8 w-full rounded border px-2 text-sm bg-white
+                                                                    h-7 flex-1 rounded border px-2 text-xs bg-white
                                                                     border-primary ring-1 ring-primary outline-none
                                                                     ${savingAreaId === employee.id ? 'opacity-50 cursor-not-allowed' : ''}
                                                                 `}
                                                             />
                                                         ) : (
-                                                            <span className="cursor-pointer rounded px-1 -mx-1 py-0.5 hover:bg-primary-soft hover:text-primary transition-colors">
-                                                                {employee.area || <span className="text-muted-foreground italic">—</span>}
+                                                            <span
+                                                                className="cursor-pointer rounded px-1 -mx-1 py-0.5 hover:bg-primary-soft hover:text-primary transition-colors"
+                                                                onClick={() => startEditArea(employee)}
+                                                            >
+                                                                {employee.area || <span className="italic">—</span>}
                                                             </span>
                                                         )}
-                                                    </td>
-
-                                                    <td className="py-3 px-4 text-sm">{employee.puesto}</td>
-                                                    <td className="py-3 px-4 text-sm">{employee.evaluador}</td>
-                                                    {activeTab === 'bajas' && (
-                                                        <td className="py-3 px-4 text-sm text-muted-foreground">
-                                                            {employee.fecha_baja
-                                                                ? `Baja: ${new Date(employee.fecha_baja + 'T12:00:00').toLocaleDateString('es-MX')}`
-                                                                : '—'}
-                                                        </td>
-                                                    )}
-                                                    <td className="py-3 px-4 text-right">
-                                                        <div className="flex items-center justify-end gap-2">
-                                                            <Link href={`/employees/${employee.id}/dnc`}>
-                                                                <Button
-                                                                    variant="ghost"
-                                                                    size="sm"
-                                                                    className="text-primary hover:text-primary-deep hover:bg-primary-soft"
-                                                                    title="Ver DNC"
-                                                                >
-                                                                    <BarChart2 className="w-4 h-4 mr-1" />
-                                                                    DNC
-                                                                </Button>
-                                                            </Link>
-                                                            <Button
-                                                                variant="ghost"
-                                                                size="sm"
-                                                                onClick={() => router.push(`/employees/${employee.id}`)}
-                                                            >
-                                                                <Pencil className="w-4 h-4" />
-                                                            </Button>
-                                                            {activeTab === 'activos' ? (
-                                                                <>
-                                                                    <Button
-                                                                        variant="ghost"
-                                                                        size="sm"
-                                                                        onClick={() => handleToggleBaja(employee)}
-                                                                        className="text-gray-400 hover:text-gray-600 hover:bg-gray-50"
-                                                                        title="Dar de baja"
-                                                                    >
-                                                                        <UserMinus className="w-4 h-4" />
-                                                                    </Button>
-                                                                    <Button
-                                                                        variant="ghost"
-                                                                        size="sm"
-                                                                        onClick={() => handleDeleteClick(employee)}
-                                                                    >
-                                                                        <Trash2 className="w-4 h-4 text-destructive" />
-                                                                    </Button>
-                                                                </>
-                                                            ) : (
-                                                                <Button
-                                                                    variant="ghost"
-                                                                    size="sm"
-                                                                    onClick={() => handleToggleBaja(employee)}
-                                                                    className="text-gray-400 hover:text-gray-600 hover:bg-gray-50"
-                                                                    title="Reactivar"
-                                                                >
-                                                                    <UserCheck className="w-4 h-4" />
-                                                                </Button>
-                                                            )}
-                                                        </div>
-                                                    </td>
-                                                </tr>
-                                            ))}
-                                        </tbody>
-                                    </table>
-                                </div>
-
-                                {/* ── Vista móvil ── */}
-                                <div className="lg:hidden space-y-3">
-                                    {(activeTab === 'activos' ? empleadosActivos : empleadosBajas).map((employee) => (
-                                        <div key={employee.id} className="border rounded-lg p-4 space-y-2">
-                                            <div className="flex items-start justify-between gap-2">
-                                                <div className="flex-1 min-w-0">
-                                                    <p className="text-xs text-primary font-semibold mb-1">
-                                                        {employee.employee_number}
                                                     </p>
-                                                    <p className="font-medium text-sm mb-2 break-words">{employee.nombre}</p>
-                                                    {activeTab === 'bajas' && employee.fecha_baja && (
-                                                        <p className="text-xs text-muted-foreground mb-1">
-                                                            {`Baja: ${new Date(employee.fecha_baja + 'T12:00:00').toLocaleDateString('es-MX')}`}
-                                                        </p>
-                                                    )}
-                                                    <div className="text-xs text-muted-foreground space-y-1">
-                                                        <p className="flex items-center gap-1">
-                                                            <span className="font-medium">Área:</span>
-                                                            {editingAreaId === employee.id ? (
-                                                                <input
-                                                                    type="text"
-                                                                    value={editingAreaValue}
-                                                                    onChange={e => setEditingAreaValue(e.target.value)}
-                                                                    onBlur={() => saveEditArea(employee.id)}
-                                                                    onKeyDown={e => handleAreaKeyDown(e, employee.id)}
-                                                                    disabled={savingAreaId === employee.id}
-                                                                    autoFocus
-                                                                    className={`
-                                                                        h-7 flex-1 rounded border px-2 text-xs bg-white
-                                                                        border-primary ring-1 ring-primary outline-none
-                                                                        ${savingAreaId === employee.id ? 'opacity-50 cursor-not-allowed' : ''}
-                                                                    `}
-                                                                />
-                                                            ) : (
-                                                                <span
-                                                                    className="cursor-pointer rounded px-1 -mx-1 py-0.5 hover:bg-primary-soft hover:text-primary transition-colors"
-                                                                    onClick={() => startEditArea(employee)}
-                                                                >
-                                                                    {employee.area || <span className="italic">—</span>}
-                                                                </span>
-                                                            )}
-                                                        </p>
-                                                        <p><span className="font-medium">Puesto:</span> {employee.puesto}</p>
-                                                        <p><span className="font-medium">Evaluador:</span> {employee.evaluador}</p>
-                                                    </div>
+                                                    <p><span className="font-medium">Puesto:</span> {employee.puesto}</p>
+                                                    <p><span className="font-medium">Evaluador:</span> {employee.evaluador}</p>
                                                 </div>
-                                                <div className="flex gap-1 flex-shrink-0">
-                                                    <Link href={`/employees/${employee.id}/dnc`}>
-                                                        <Button
-                                                            variant="ghost"
-                                                            size="sm"
-                                                            className="text-primary hover:text-primary-deep hover:bg-primary-soft"
-                                                            title="Ver DNC"
-                                                        >
-                                                            <BarChart2 className="w-4 h-4" />
-                                                        </Button>
-                                                    </Link>
+                                            </div>
+                                            <div className="flex gap-1 flex-shrink-0">
+                                                <Link href={`/employees/${employee.id}/dnc`}>
                                                     <Button
                                                         variant="ghost"
                                                         size="sm"
-                                                        onClick={() => router.push(`/employees/${employee.id}`)}
+                                                        className="text-primary hover:text-primary-deep hover:bg-primary-soft"
+                                                        title="Ver DNC"
                                                     >
-                                                        <Pencil className="w-4 h-4" />
+                                                        <BarChart2 className="w-4 h-4" />
                                                     </Button>
-                                                    {activeTab === 'activos' ? (
-                                                        <>
-                                                            <Button
-                                                                variant="ghost"
-                                                                size="sm"
-                                                                onClick={() => handleToggleBaja(employee)}
-                                                                className="text-gray-400 hover:text-gray-600 hover:bg-gray-50"
-                                                                title="Dar de baja"
-                                                            >
-                                                                <UserMinus className="w-4 h-4" />
-                                                            </Button>
-                                                            <Button
-                                                                variant="ghost"
-                                                                size="sm"
-                                                                onClick={() => handleDeleteClick(employee)}
-                                                            >
-                                                                <Trash2 className="w-4 h-4 text-destructive" />
-                                                            </Button>
-                                                        </>
-                                                    ) : (
+                                                </Link>
+                                                <Button
+                                                    variant="ghost"
+                                                    size="sm"
+                                                    onClick={() => router.push(`/employees/${employee.id}`)}
+                                                >
+                                                    <Pencil className="w-4 h-4" />
+                                                </Button>
+                                                {activeTab === 'activos' ? (
+                                                    <>
                                                         <Button
                                                             variant="ghost"
                                                             size="sm"
                                                             onClick={() => handleToggleBaja(employee)}
                                                             className="text-gray-400 hover:text-gray-600 hover:bg-gray-50"
-                                                            title="Reactivar"
+                                                            title="Dar de baja"
                                                         >
-                                                            <UserCheck className="w-4 h-4" />
+                                                            <UserMinus className="w-4 h-4" />
                                                         </Button>
-                                                    )}
-                                                </div>
+                                                        <Button
+                                                            variant="ghost"
+                                                            size="sm"
+                                                            onClick={() => handleDeleteClick(employee)}
+                                                        >
+                                                            <Trash2 className="w-4 h-4 text-destructive" />
+                                                        </Button>
+                                                    </>
+                                                ) : (
+                                                    <Button
+                                                        variant="ghost"
+                                                        size="sm"
+                                                        onClick={() => handleToggleBaja(employee)}
+                                                        className="text-gray-400 hover:text-gray-600 hover:bg-gray-50"
+                                                        title="Reactivar"
+                                                    >
+                                                        <UserCheck className="w-4 h-4" />
+                                                    </Button>
+                                                )}
                                             </div>
                                         </div>
-                                    ))}
-                                </div>
-                            </>
-                        )}
-                    </CardContent>
-                </Card>
-            </div>
+                                    </div>
+                                ))}
+                            </div>
+                        </>
+                    )}
+                </CardContent>
+            </Card>
 
             <CreateEmployeeModal
                 open={isCreateModalOpen}
@@ -603,6 +597,6 @@ export default function EmployeesPage() {
                 }
                 variant={deleteDialog.hasActiveCourses ? "default" : "destructive"}
             />
-        </div>
+        </PageShell>
     );
 }

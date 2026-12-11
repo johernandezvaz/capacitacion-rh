@@ -12,6 +12,8 @@ import { Badge } from '@/components/ui/badge';
 import { type Employee } from '@/types/database';
 import { useToast } from '@/hooks/use-toast';
 import { STATUS_CONFIG, fmtDate } from '@/lib/detecciones-utils';
+import { PageHeader } from '@/components/page-header';
+import { PageShell } from '@/components/page-shell';
 
 export default function EmployeeEditPage({ params }: { params: Promise<{ id: string }> }) {
     const resolvedParams = use(params);
@@ -155,209 +157,206 @@ export default function EmployeeEditPage({ params }: { params: Promise<{ id: str
 
     if (isLoading) {
         return (
-            <div className="min-h-screen p-8">
-                <div className="max-w-3xl mx-auto">
-                    <div className="animate-pulse space-y-4">
-                        <div className="h-8 bg-muted rounded w-64" />
-                        <div className="h-64 bg-muted rounded" />
-                    </div>
+            <PageShell maxWidth="3xl">
+                <div className="animate-pulse space-y-4">
+                    <div className="h-8 bg-muted rounded w-64" />
+                    <div className="h-64 bg-muted rounded" />
                 </div>
-            </div>
+            </PageShell>
         );
     }
 
     if (!employee) return null;
 
     return (
-        <div className="min-h-screen p-4 sm:p-6 lg:p-8 pt-16 lg:pt-8 bg-slate-50">
-            <div className="max-w-3xl mx-auto">
-                <div className="flex items-center justify-between mb-4 sm:mb-6">
+        <PageShell maxWidth="3xl">
+            <PageHeader
+                back={
                     <Button
                         variant="ghost"
+                        size="sm"
                         onClick={() => router.push('/employees')}
                     >
                         <ArrowLeft className="mr-2 h-4 w-4" />
                         Volver a empleados
                     </Button>
+                }
+                title="Editar Empleado"
+                badge={
+                    employee.es_baja && (
+                        <span className="inline-flex items-center px-2 py-0.5 rounded-sm text-xs font-medium bg-gray-100 text-gray-500 border border-gray-200">
+                            Baja
+                        </span>
+                    )
+                }
+                description="Modifica la información del empleado. Los cambios se reflejarán en todos los cursos y cuestionarios asociados."
+                actions={
                     <Link href={`/employees/${resolvedParams.id}/dnc`}>
                         <Button variant="outline" className="flex items-center gap-2">
                             <BarChart2 className="w-4 h-4" />
                             Ver DNC
                         </Button>
                     </Link>
-                </div>
+                }
+            />
 
-                <Card className="border-none shadow-lg">
-                    <CardHeader>
-                        <CardTitle className="text-xl sm:text-2xl flex items-center gap-2">
-                            Editar Empleado
-                            {employee.es_baja && (
-                                <span className="inline-flex items-center px-2 py-0.5 rounded-sm text-xs font-medium bg-gray-100 text-gray-500 border border-gray-200 ml-2">
-                                    Baja
-                                </span>
-                            )}
-                        </CardTitle>
-                        <CardDescription className="text-sm sm:text-base">
-                            Modifica la información del empleado. Los cambios se reflejarán en todos los cursos y cuestionarios asociados.
-                        </CardDescription>
-                    </CardHeader>
-                    <CardContent className="space-y-6">
-                        <div className="space-y-2">
-                            <Label htmlFor="employee_number">
-                                Número de Empleado <span className="text-destructive">*</span>
-                            </Label>
-                            <Input
-                                id="employee_number"
-                                value={formData.employee_number}
-                                onChange={(e) =>
-                                    setFormData({ ...formData, employee_number: e.target.value })
-                                }
-                                placeholder="Ej: EMP001"
-                            />
-                            {errors.employee_number && (
-                                <p className="text-sm text-destructive">{errors.employee_number}</p>
-                            )}
-                        </div>
-
-                        <div className="space-y-2">
-                            <Label htmlFor="nombre">
-                                Nombre Completo <span className="text-destructive">*</span>
-                            </Label>
-                            <Input
-                                id="nombre"
-                                value={formData.nombre}
-                                onChange={(e) =>
-                                    setFormData({ ...formData, nombre: e.target.value })
-                                }
-                                placeholder="Ej: Juan Pérez García"
-                            />
-                            {errors.nombre && (
-                                <p className="text-sm text-destructive">{errors.nombre}</p>
-                            )}
-                        </div>
-
-                        <div className="space-y-2">
-                            <Label htmlFor="area">
-                                Área <span className="text-destructive">*</span>
-                            </Label>
-                            <Input
-                                id="area"
-                                value={formData.area}
-                                onChange={(e) =>
-                                    setFormData({ ...formData, area: e.target.value })
-                                }
-                                placeholder="Ej: Recursos Humanos"
-                            />
-                            {errors.area && (
-                                <p className="text-sm text-destructive">{errors.area}</p>
-                            )}
-                        </div>
-
-                        <div className="space-y-2">
-                            <Label htmlFor="puesto">
-                                Puesto <span className="text-destructive">*</span>
-                            </Label>
-                            <Input
-                                id="puesto"
-                                value={formData.puesto}
-                                onChange={(e) =>
-                                    setFormData({ ...formData, puesto: e.target.value })
-                                }
-                                placeholder="Ej: Analista"
-                            />
-                            {errors.puesto && (
-                                <p className="text-sm text-destructive">{errors.puesto}</p>
-                            )}
-                        </div>
-
-                        <div className="space-y-2">
-                            <Label htmlFor="evaluador">
-                                Evaluador <span className="text-destructive">*</span>
-                            </Label>
-                            <Input
-                                id="evaluador"
-                                value={formData.evaluador}
-                                onChange={(e) =>
-                                    setFormData({ ...formData, evaluador: e.target.value })
-                                }
-                                placeholder="Ej: María González"
-                            />
-                            {errors.evaluador && (
-                                <p className="text-sm text-destructive">{errors.evaluador}</p>
-                            )}
-                        </div>
-
-                        <div className="flex flex-col sm:flex-row gap-3 pt-4">
-                            <Button
-                                onClick={handleSave}
-                                disabled={isSaving}
-                                className="flex-1 w-full sm:w-auto"
-                            >
-                                <Save className="w-4 h-4 mr-2" />
-                                {isSaving ? 'Guardando...' : 'Guardar Cambios'}
-                            </Button>
-                            <Button
-                                variant="outline"
-                                onClick={() => router.push('/employees')}
-                                disabled={isSaving}
-                                className="w-full sm:w-auto"
-                            >
-                                Cancelar
-                            </Button>
-                        </div>
-                    </CardContent>
-                </Card>
-
-                <Card className="border-none shadow-lg mt-8">
-                    <CardHeader className="pb-4 border-b">
-                        <CardTitle className="text-lg font-semibold text-ink-button">Detecciones</CardTitle>
-                        <CardDescription className="text-sm">
-                            Detecciones de necesidad de capacitación asignadas a este empleado
-                        </CardDescription>
-                    </CardHeader>
-                    <CardContent className="pt-4">
-                        {detecciones.length === 0 ? (
-                            <p className="text-muted-foreground text-sm py-6 text-center">Sin detecciones asignadas.</p>
-                        ) : (
-                            <div className="overflow-x-auto">
-                                <table className="w-full">
-                                    <thead>
-                                        <tr className="border-b">
-                                            {['Nombre', 'Status', 'Fecha Programada', 'Fecha Real', 'Ver'].map(h => (
-                                                <th key={h} className={`py-3 px-4 text-sm font-semibold text-ink-button ${h === 'Ver' ? 'text-right' : 'text-left'}`}>{h}</th>
-                                            ))}
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        {detecciones.map((d, i) => {
-                                            const cfg = d.status ? STATUS_CONFIG[d.status] : null;
-                                            return (
-                                                <tr key={d.id} className={`border-b last:border-0 hover:bg-muted/40 transition-colors ${i % 2 === 1 ? 'bg-slate-50/60' : ''}`}>
-                                                    <td className="py-3 px-4 text-sm font-medium">{d.nombre}</td>
-                                                    <td className="py-3 px-4">
-                                                        {cfg ? (
-                                                            <Badge className={cfg.bg}>{cfg.label}</Badge>
-                                                        ) : (
-                                                            <span className="text-muted-foreground text-xs">—</span>
-                                                        )}
-                                                    </td>
-                                                    <td className="py-3 px-4 text-sm text-muted-foreground">{fmtDate(d.fecha_programada)}</td>
-                                                    <td className="py-3 px-4 text-sm text-muted-foreground">{fmtDate(d.fecha_real)}</td>
-                                                    <td className="py-3 px-4 text-right">
-                                                        <Button size="sm" variant="ghost" className="text-primary hover:text-primary-deep hover:bg-primary-soft" onClick={() => router.push('/detecciones')}>
-                                                            <Eye className="w-3.5 h-3.5 mr-1" />Ver
-                                                        </Button>
-                                                    </td>
-                                                </tr>
-                                            );
-                                        })}
-                                    </tbody>
-                                </table>
-                            </div>
+            <Card className="border-none shadow-lg">
+                <CardContent className="space-y-6 pt-6">
+                    <div className="space-y-2">
+                        <Label htmlFor="employee_number">
+                            Número de Empleado <span className="text-destructive">*</span>
+                        </Label>
+                        <Input
+                            id="employee_number"
+                            value={formData.employee_number}
+                            onChange={(e) =>
+                                setFormData({ ...formData, employee_number: e.target.value })
+                            }
+                            placeholder="Ej: EMP001"
+                        />
+                        {errors.employee_number && (
+                            <p className="text-sm text-destructive">{errors.employee_number}</p>
                         )}
-                    </CardContent>
-                </Card>
-            </div>
-        </div>
+                    </div>
+
+                    <div className="space-y-2">
+                        <Label htmlFor="nombre">
+                            Nombre Completo <span className="text-destructive">*</span>
+                        </Label>
+                        <Input
+                            id="nombre"
+                            value={formData.nombre}
+                            onChange={(e) =>
+                                setFormData({ ...formData, nombre: e.target.value })
+                            }
+                            placeholder="Ej: Juan Pérez García"
+                        />
+                        {errors.nombre && (
+                            <p className="text-sm text-destructive">{errors.nombre}</p>
+                        )}
+                    </div>
+
+                    <div className="space-y-2">
+                        <Label htmlFor="area">
+                            Área <span className="text-destructive">*</span>
+                        </Label>
+                        <Input
+                            id="area"
+                            value={formData.area}
+                            onChange={(e) =>
+                                setFormData({ ...formData, area: e.target.value })
+                            }
+                            placeholder="Ej: Recursos Humanos"
+                        />
+                        {errors.area && (
+                            <p className="text-sm text-destructive">{errors.area}</p>
+                        )}
+                    </div>
+
+                    <div className="space-y-2">
+                        <Label htmlFor="puesto">
+                            Puesto <span className="text-destructive">*</span>
+                        </Label>
+                        <Input
+                            id="puesto"
+                            value={formData.puesto}
+                            onChange={(e) =>
+                                setFormData({ ...formData, puesto: e.target.value })
+                            }
+                            placeholder="Ej: Analista"
+                        />
+                        {errors.puesto && (
+                            <p className="text-sm text-destructive">{errors.puesto}</p>
+                        )}
+                    </div>
+
+                    <div className="space-y-2">
+                        <Label htmlFor="evaluador">
+                            Evaluador <span className="text-destructive">*</span>
+                        </Label>
+                        <Input
+                            id="evaluador"
+                            value={formData.evaluador}
+                            onChange={(e) =>
+                                setFormData({ ...formData, evaluador: e.target.value })
+                            }
+                            placeholder="Ej: María González"
+                        />
+                        {errors.evaluador && (
+                            <p className="text-sm text-destructive">{errors.evaluador}</p>
+                        )}
+                    </div>
+
+                    <div className="flex flex-col sm:flex-row gap-3 pt-4">
+                        <Button
+                            onClick={handleSave}
+                            disabled={isSaving}
+                            className="flex-1 w-full sm:w-auto"
+                        >
+                            <Save className="w-4 h-4 mr-2" />
+                            {isSaving ? 'Guardando...' : 'Guardar Cambios'}
+                        </Button>
+                        <Button
+                            variant="outline"
+                            onClick={() => router.push('/employees')}
+                            disabled={isSaving}
+                            className="w-full sm:w-auto"
+                        >
+                            Cancelar
+                        </Button>
+                    </div>
+                </CardContent>
+            </Card>
+
+            <Card className="border-none shadow-lg mt-8">
+                <CardHeader className="pb-4 border-b">
+                    <CardTitle as="h2" className="text-lg font-semibold text-ink-button">Detecciones</CardTitle>
+                    <CardDescription className="text-sm">
+                        Detecciones de necesidad de capacitación asignadas a este empleado
+                    </CardDescription>
+                </CardHeader>
+                <CardContent className="pt-4">
+                    {detecciones.length === 0 ? (
+                        <p className="text-muted-foreground text-sm py-6 text-center">Sin detecciones asignadas.</p>
+                    ) : (
+                        <div className="overflow-x-auto">
+                            <table className="w-full">
+                                <thead>
+                                    <tr className="border-b">
+                                        {['Nombre', 'Status', 'Fecha Programada', 'Fecha Real', 'Ver'].map(h => (
+                                            <th key={h} className={`py-3 px-4 text-sm font-semibold text-ink-button ${h === 'Ver' ? 'text-right' : 'text-left'}`}>{h}</th>
+                                        ))}
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {detecciones.map((d, i) => {
+                                        const cfg = d.status ? STATUS_CONFIG[d.status] : null;
+                                        return (
+                                            <tr key={d.id} className={`border-b last:border-0 hover:bg-muted/40 transition-colors ${i % 2 === 1 ? 'bg-slate-50/60' : ''}`}>
+                                                <td className="py-3 px-4 text-sm font-medium">{d.nombre}</td>
+                                                <td className="py-3 px-4">
+                                                    {cfg ? (
+                                                        <Badge className={cfg.bg}>{cfg.label}</Badge>
+                                                    ) : (
+                                                        <span className="text-muted-foreground text-xs">—</span>
+                                                    )}
+                                                </td>
+                                                <td className="py-3 px-4 text-sm text-muted-foreground">{fmtDate(d.fecha_programada)}</td>
+                                                <td className="py-3 px-4 text-sm text-muted-foreground">{fmtDate(d.fecha_real)}</td>
+                                                <td className="py-3 px-4 text-right">
+                                                    <Button size="sm" variant="ghost" className="text-primary hover:text-primary-deep hover:bg-primary-soft" onClick={() => router.push('/detecciones')}>
+                                                        <Eye className="w-3.5 h-3.5 mr-1" />Ver
+                                                    </Button>
+                                                </td>
+                                            </tr>
+                                        );
+                                    })}
+                                </tbody>
+                            </table>
+                        </div>
+                    )}
+                </CardContent>
+            </Card>
+        </PageShell>
     );
 }

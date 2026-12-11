@@ -8,6 +8,8 @@ import { Button } from '@/components/ui/button';
 import { useToast } from '@/hooks/use-toast';
 import { generateDncPdf, type DncPdfData } from '@/lib/dnc-pdf';
 import { fmtDate } from '@/lib/detecciones-utils';
+import { PageHeader } from '@/components/page-header';
+import { PageShell } from '@/components/page-shell';
 
 type UnifiedRow = {
   tipo: 'curso' | 'deteccion';
@@ -96,98 +98,98 @@ export default function EmployeeDncPage({ params }: { params: Promise<{ id: stri
 
   if (isLoading) {
     return (
-      <div className="min-h-screen p-8 pt-16 lg:pt-8">
-        <div className="max-w-7xl mx-auto animate-pulse space-y-4">
+      <PageShell>
+        <div className="animate-pulse space-y-4">
           <div className="h-8 bg-muted rounded w-64" />
           <div className="h-64 bg-muted rounded" />
         </div>
-      </div>
+      </PageShell>
     );
   }
 
   return (
-    <div className="min-h-screen p-4 sm:p-6 lg:p-8 pt-16 lg:pt-8 bg-slate-50">
-      <div className="max-w-7xl mx-auto">
-        <Button
-          variant="ghost"
-          onClick={() => router.push('/employees')}
-          className="mb-4 sm:mb-6"
-        >
-          <ArrowLeft className="mr-2 h-4 w-4" />
-          Volver a empleados
-        </Button>
+    <PageShell>
+      <PageHeader
+        back={
+          <Button
+            variant="ghost"
+            onClick={() => router.push('/employees')}
+            size="sm"
+          >
+            <ArrowLeft className="mr-2 h-4 w-4" />
+            Volver a empleados
+          </Button>
+        }
+        title={nombre}
+        description={puesto}
+        actions={
+          <Button
+            onClick={handleExportPdf}
+            disabled={isExporting || rows.length === 0}
+            variant="outline"
+            className="flex items-center gap-2 flex-shrink-0"
+          >
+            <FileText className="w-4 h-4" />
+            {isExporting ? 'Generando...' : 'Exportar PDF'}
+          </Button>
+        }
+      />
 
-        <Card className="border-none shadow-lg">
-          <CardHeader>
-            <div className="flex items-start justify-between gap-4">
-              <div>
-                <CardTitle className="text-xl sm:text-2xl">{nombre}</CardTitle>
-                <p className="text-muted-foreground mt-1 text-sm">{puesto}</p>
-              </div>
-              <Button
-                onClick={handleExportPdf}
-                disabled={isExporting || rows.length === 0}
-                variant="outline"
-                className="flex items-center gap-2 flex-shrink-0"
-              >
-                <FileText className="w-4 h-4" />
-                {isExporting ? 'Generando...' : 'Exportar PDF'}
-              </Button>
-            </div>
-            <p className="text-sm font-semibold text-ink-button mt-4">Cursos y Detecciones</p>
-          </CardHeader>
-          <CardContent>
-            {rows.length === 0 ? (
-              <p className="text-muted-foreground italic text-sm">
-                No hay registros DNC para este empleado.
-              </p>
-            ) : (
-              <div className="overflow-x-auto">
-                <table className="min-w-full text-sm">
-                  <thead>
-                    <tr className="border-b text-muted-foreground text-xs">
-                      <th className="text-left py-2 px-3 font-medium whitespace-nowrap">Nombre</th>
-                      <th className="text-left py-2 px-3 font-medium whitespace-nowrap">Inst. Interno</th>
-                      <th className="text-left py-2 px-3 font-medium whitespace-nowrap">Inst. Externo</th>
-                      <th className="text-left py-2 px-3 font-medium whitespace-nowrap">Proveedor Sugerido</th>
-                      <th className="text-right py-2 px-3 font-medium whitespace-nowrap">Costo</th>
-                      <th className="text-center py-2 px-3 font-medium whitespace-nowrap">Des. Personal</th>
-                      <th className="text-center py-2 px-3 font-medium whitespace-nowrap">Hab. Blandas</th>
-                      <th className="text-center py-2 px-3 font-medium whitespace-nowrap">Prev. Riesgos</th>
-                      <th className="text-center py-2 px-3 font-medium whitespace-nowrap">Hab. Técnicas</th>
-                      <th className="text-left py-2 px-3 font-medium whitespace-nowrap">F. Programada</th>
-                      <th className="text-left py-2 px-3 font-medium whitespace-nowrap">F. Real</th>
-                      <th className="text-right py-2 px-3 font-medium whitespace-nowrap">Duración (hrs)</th>
+      <Card className="border-none shadow-lg">
+        <CardHeader>
+          <CardTitle as="h2" className="text-ink-button">Cursos y Detecciones</CardTitle>
+        </CardHeader>
+        <CardContent>
+          {rows.length === 0 ? (
+            <p className="text-muted-foreground italic text-sm">
+              No hay registros DNC para este empleado.
+            </p>
+          ) : (
+            <div className="overflow-x-auto">
+              <table className="min-w-full text-sm">
+                <thead>
+                  <tr className="border-b text-muted-foreground text-xs">
+                    <th className="text-left py-2 px-3 font-medium whitespace-nowrap">Nombre</th>
+                    <th className="text-left py-2 px-3 font-medium whitespace-nowrap">Inst. Interno</th>
+                    <th className="text-left py-2 px-3 font-medium whitespace-nowrap">Inst. Externo</th>
+                    <th className="text-left py-2 px-3 font-medium whitespace-nowrap">Proveedor Sugerido</th>
+                    <th className="text-right py-2 px-3 font-medium whitespace-nowrap">Costo</th>
+                    <th className="text-center py-2 px-3 font-medium whitespace-nowrap">Des. Personal</th>
+                    <th className="text-center py-2 px-3 font-medium whitespace-nowrap">Hab. Blandas</th>
+                    <th className="text-center py-2 px-3 font-medium whitespace-nowrap">Prev. Riesgos</th>
+                    <th className="text-center py-2 px-3 font-medium whitespace-nowrap">Hab. Técnicas</th>
+                    <th className="text-left py-2 px-3 font-medium whitespace-nowrap">F. Programada</th>
+                    <th className="text-left py-2 px-3 font-medium whitespace-nowrap">F. Real</th>
+                    <th className="text-right py-2 px-3 font-medium whitespace-nowrap">Duración (hrs)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {rows.map((row, i) => (
+                    <tr key={i} className="border-b last:border-0 hover:bg-slate-50 transition-colors">
+                      <td className="py-2 px-3 font-medium">{row.nombre}</td>
+                      <td className="py-2 px-3 text-center">{fmtBool(row.inst_interno)}</td>
+                      <td className="py-2 px-3 text-center">{fmtBool(row.inst_externo)}</td>
+                      <td className="py-2 px-3 text-muted-foreground">{row.proveedor_sugerido || '—'}</td>
+                      <td className="py-2 px-3 text-right">
+                        {row.costo != null ? row.costo.toLocaleString('es-MX') : '—'}
+                      </td>
+                      <td className="py-2 px-3 text-center">{fmtBool(row.desarrollo_personal)}</td>
+                      <td className="py-2 px-3 text-center">{fmtBool(row.habilidades_blandas)}</td>
+                      <td className="py-2 px-3 text-center">{fmtBool(row.prevencion_riesgos)}</td>
+                      <td className="py-2 px-3 text-center">{fmtBool(row.habilidades_tecnicas)}</td>
+                      <td className="py-2 px-3">{fmtDate(row.fecha_programada)}</td>
+                      <td className="py-2 px-3">{fmtDate(row.fecha_real)}</td>
+                      <td className="py-2 px-3 text-right">
+                        {row.duration_hours != null ? row.duration_hours : '—'}
+                      </td>
                     </tr>
-                  </thead>
-                  <tbody>
-                    {rows.map((row, i) => (
-                      <tr key={i} className="border-b last:border-0 hover:bg-slate-50 transition-colors">
-                        <td className="py-2 px-3 font-medium">{row.nombre}</td>
-                        <td className="py-2 px-3 text-center">{fmtBool(row.inst_interno)}</td>
-                        <td className="py-2 px-3 text-center">{fmtBool(row.inst_externo)}</td>
-                        <td className="py-2 px-3 text-muted-foreground">{row.proveedor_sugerido || '—'}</td>
-                        <td className="py-2 px-3 text-right">
-                          {row.costo != null ? row.costo.toLocaleString('es-MX') : '—'}
-                        </td>
-                        <td className="py-2 px-3 text-center">{fmtBool(row.desarrollo_personal)}</td>
-                        <td className="py-2 px-3 text-center">{fmtBool(row.habilidades_blandas)}</td>
-                        <td className="py-2 px-3 text-center">{fmtBool(row.prevencion_riesgos)}</td>
-                        <td className="py-2 px-3 text-center">{fmtBool(row.habilidades_tecnicas)}</td>
-                        <td className="py-2 px-3">{fmtDate(row.fecha_programada)}</td>
-                        <td className="py-2 px-3">{fmtDate(row.fecha_real)}</td>
-                        <td className="py-2 px-3 text-right">
-                          {row.duration_hours != null ? row.duration_hours : '—'}
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            )}
-          </CardContent>
-        </Card>
-      </div>
-    </div>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </CardContent>
+      </Card>
+    </PageShell>
   );
 }
