@@ -17,6 +17,8 @@ import { useToast } from '@/hooks/use-toast';
 import { useAuth } from '@/contexts/auth-context';
 import { fmtDate } from '@/lib/detecciones-utils';
 import { ConfirmDialog } from '@/components/confirm-dialog';
+import { PageHeader } from '@/components/page-header';
+import { PageShell } from '@/components/page-shell';
 
 const STATUS_LABEL: Record<string, string> = {
   draft: 'Borrador', in_progress: 'En Progreso', completed: 'Completado', locked: 'Bloqueado',
@@ -173,9 +175,9 @@ export default function OjtInstanciasPage() {
               </span>
             )}
           </div>
-          <h3 className="text-sm font-semibold text-foreground truncate">
+          <h2 className="text-sm font-semibold text-foreground truncate">
             {inst.nombre || inst.empleado_nombre || 'Sin nombre'}
-          </h3>
+          </h2>
           <p className="text-xs text-muted-foreground">
             {inst.empleado_puesto || ''}
             {inst.fecha_inicio ? ` · Inicio: ${fmtDate(inst.fecha_inicio)}` : ''}
@@ -212,28 +214,21 @@ export default function OjtInstanciasPage() {
   };
 
   return (
-    <div className="min-h-screen p-4 sm:p-6 lg:p-8 pt-16 lg:pt-8">
-      <div className="max-w-5xl mx-auto">
-
-        <div className="flex items-center gap-2 text-xs sm:text-sm text-muted-foreground mb-4 sm:mb-6">
-          <Link href="/ojt" className="hover:text-foreground transition-colors">Entrenamiento</Link>
-          <ChevronRight className="w-4 h-4 flex-shrink-0" />
-          <Link href={`/ojt/${templateId}`} className="hover:text-foreground transition-colors">
-            {template?.titulo || 'Plantilla'}
-          </Link>
-          <ChevronRight className="w-4 h-4 flex-shrink-0" />
-          <span className="text-foreground font-medium">Instancias</span>
-        </div>
-        <div className="flex flex-col sm:flex-row items-start justify-between gap-4 mb-6">
-          <div>
-            <h1 className="text-2xl sm:text-3xl font-bold text-foreground mb-1">
-              {template?.titulo || 'Plantilla'}
-            </h1>
-            <p className="text-muted-foreground text-sm">
-              {template?.puesto || ''}{template?.periodo_entrenamiento ? ` · ${template.periodo_entrenamiento}` : ''}
-            </p>
-          </div>
-          <div className="flex gap-2 w-full sm:w-auto">
+    <PageShell maxWidth="5xl">
+      <PageHeader
+        breadcrumb={[
+          { label: 'Entrenamiento', href: '/ojt' },
+          { label: template?.titulo || 'Plantilla', href: `/ojt/${templateId}` },
+          { label: 'Instancias' },
+        ]}
+        title={template?.titulo || 'Plantilla'}
+        description={
+          <>
+            {template?.puesto || ''}{template?.periodo_entrenamiento ? ` · ${template.periodo_entrenamiento}` : ''}
+          </>
+        }
+        actions={
+          <>
             <Link href={`/ojt/${templateId}`}>
               <Button variant="outline" size="sm" className="gap-2 text-muted-foreground">
                 <ChevronLeft className="w-4 h-4" />
@@ -249,72 +244,72 @@ export default function OjtInstanciasPage() {
                 Agregar empleado
               </Button>
             )}
+          </>
+        }
+      />
+
+      {!isLoading && (
+        <div className="mb-6">
+          <div className="flex gap-1 border-b border-border">
+            <button
+              onClick={() => setActiveTab('activos')}
+              className={`px-4 py-2 text-sm font-medium border-b-2 transition-colors ${
+                activeTab === 'activos'
+                  ? 'border-primary text-primary'
+                  : 'border-transparent text-muted-foreground hover:text-foreground'
+              }`}
+            >
+              Activos ({instanciasActivas.length})
+            </button>
+            <button
+              onClick={() => setActiveTab('bajas')}
+              className={`px-4 py-2 text-sm font-medium border-b-2 transition-colors ${
+                activeTab === 'bajas'
+                  ? 'border-primary text-primary'
+                  : 'border-transparent text-muted-foreground hover:text-foreground'
+              }`}
+            >
+              Bajas ({instanciasBajas.length})
+            </button>
           </div>
         </div>
+      )}
 
-        {!isLoading && (
-          <div className="mb-6">
-            <div className="flex gap-1 border-b border-border">
-              <button
-                onClick={() => setActiveTab('activos')}
-                className={`px-4 py-2 text-sm font-medium border-b-2 transition-colors ${
-                  activeTab === 'activos'
-                    ? 'border-primary text-primary'
-                    : 'border-transparent text-muted-foreground hover:text-foreground'
-                }`}
-              >
-                Activos ({instanciasActivas.length})
-              </button>
-              <button
-                onClick={() => setActiveTab('bajas')}
-                className={`px-4 py-2 text-sm font-medium border-b-2 transition-colors ${
-                  activeTab === 'bajas'
-                    ? 'border-primary text-primary'
-                    : 'border-transparent text-muted-foreground hover:text-foreground'
-                }`}
-              >
-                Bajas ({instanciasBajas.length})
-              </button>
+      {isLoading ? (
+        <div className="space-y-3">
+          {[1, 2, 3].map(i => <div key={i} className="h-20 bg-card rounded-lg animate-pulse border border-border" />)}
+        </div>
+      ) : activeTab === 'activos' ? (
+        instanciasActivas.length === 0 ? (
+          <div className="text-center py-16">
+            <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-muted mb-4">
+              <User className="w-8 h-8 text-muted-foreground" />
             </div>
+            <h2 className="text-lg font-semibold text-foreground mb-2">No hay instancias activas</h2>
+            <p className="text-muted-foreground mb-6 text-sm">Agrega el primer empleado para crear una instancia de esta plantilla</p>
+            <Button onClick={() => { resetModal(); setShowModal(true); }}>
+              <Plus className="w-4 h-4 mr-2" /> Agregar empleado
+            </Button>
           </div>
-        )}
-
-        {isLoading ? (
-          <div className="space-y-3">
-            {[1, 2, 3].map(i => <div key={i} className="h-20 bg-card rounded-lg animate-pulse border border-border" />)}
-          </div>
-        ) : activeTab === 'activos' ? (
-          instanciasActivas.length === 0 ? (
-            <div className="text-center py-16">
-              <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-muted mb-4">
-                <User className="w-8 h-8 text-muted-foreground" />
-              </div>
-              <h3 className="text-lg font-semibold text-foreground mb-2">No hay instancias activas</h3>
-              <p className="text-muted-foreground mb-6 text-sm">Agrega el primer empleado para crear una instancia de esta plantilla</p>
-              <Button onClick={() => { resetModal(); setShowModal(true); }}>
-                <Plus className="w-4 h-4 mr-2" /> Agregar empleado
-              </Button>
-            </div>
-          ) : (
-            <div className="space-y-3">
-              {instanciasActivas.map(renderInstancia)}
-            </div>
-          )
         ) : (
-          instanciasBajas.length === 0 ? (
-            <div className="text-center py-16">
-              <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-muted mb-4">
-                <User className="w-8 h-8 text-muted-foreground" />
-              </div>
-              <h3 className="text-lg font-semibold text-foreground mb-2">No hay empleados marcados como baja</h3>
+          <div className="space-y-3">
+            {instanciasActivas.map(renderInstancia)}
+          </div>
+        )
+      ) : (
+        instanciasBajas.length === 0 ? (
+          <div className="text-center py-16">
+            <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-muted mb-4">
+              <User className="w-8 h-8 text-muted-foreground" />
             </div>
-          ) : (
-            <div className="space-y-3">
-              {instanciasBajas.map(renderInstancia)}
-            </div>
-          )
-        )}
-      </div>
+            <h2 className="text-lg font-semibold text-foreground mb-2">No hay empleados marcados como baja</h2>
+          </div>
+        ) : (
+          <div className="space-y-3">
+            {instanciasBajas.map(renderInstancia)}
+          </div>
+        )
+      )}
 
       <ConfirmDialog
         open={deleteDialog.open}
@@ -383,6 +378,6 @@ export default function OjtInstanciasPage() {
           </DialogFooter>
         </DialogContent>
       </Dialog>
-    </div>
+    </PageShell>
   );
 }

@@ -2,11 +2,13 @@
 
 import { useParams } from 'next/navigation';
 import Link from 'next/link';
-import { ChevronRight, Link as LinkIcon } from 'lucide-react';
+import { Link as LinkIcon } from 'lucide-react';
 import { OjtInstanceForm } from '@/components/ojt-instance-form';
 import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { toast } from 'sonner';
+import { PageHeader } from '@/components/page-header';
+import { PageShell } from '@/components/page-shell';
 
 export default function OjtInstancePage() {
   const params = useParams();
@@ -26,27 +28,16 @@ export default function OjtInstancePage() {
   }, [templateId, instanceId]);
 
   return (
-    <div className="min-h-screen p-4 sm:p-6 lg:p-8 pt-16 lg:pt-8">
-      <div className="max-w-[1600px] mx-auto">
-        <div className="flex items-center gap-2 text-xs sm:text-sm text-muted-foreground mb-4 sm:mb-6">
-          <Link href="/ojt" className="hover:text-foreground transition-colors">Entrenamiento</Link>
-          <ChevronRight className="w-4 h-4 flex-shrink-0" />
-          <Link href={`/ojt/${templateId}/instancias`} className="hover:text-foreground transition-colors">
-            {templateTitle}
-          </Link>
-          <ChevronRight className="w-4 h-4 flex-shrink-0" />
-          <span className="text-foreground font-medium">Instancia</span>
-        </div>
-
-        <div className="flex items-start justify-between gap-4 mb-6">
-          <div>
-            <h1 className="text-2xl sm:text-3xl font-bold text-foreground mb-1">
-              Registro de Entrenamiento en el Puesto
-            </h1>
-            <p className="text-muted-foreground text-sm">
-              Los cambios en la tabla se guardan automáticamente al salir de cada campo
-            </p>
-          </div>
+    <PageShell maxWidth="wide">
+      <PageHeader
+        breadcrumb={[
+          { label: 'Entrenamiento', href: '/ojt' },
+          { label: templateTitle, href: `/ojt/${templateId}/instancias` },
+          { label: 'Instancia' },
+        ]}
+        title="Registro de Entrenamiento en el Puesto"
+        description="Los cambios en la tabla se guardan automáticamente al salir de cada campo"
+        actions={
           <Button
             variant="outline"
             size="sm"
@@ -79,10 +70,10 @@ export default function OjtInstancePage() {
             <LinkIcon className="w-4 h-4" />
             Compartir
           </Button>
-        </div>
+        }
+      />
 
-        <OjtInstanceForm instanceId={instanceId} templateId={templateId} />
-      </div>
-    </div>
+      <OjtInstanceForm instanceId={instanceId} templateId={templateId} />
+    </PageShell>
   );
 }
