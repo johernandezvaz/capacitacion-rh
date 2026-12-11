@@ -37,7 +37,7 @@ export default function PublicQuestionnairePage({
 
   if (state.loading) {
     return (
-      <div className="min-h-screen bg-slate-50 flex items-center justify-center p-4">
+      <div className="min-h-screen bg-page flex items-center justify-center p-4">
         <div className="bg-white border border-border rounded-xl shadow-sm p-8 max-w-sm w-full text-center space-y-4">
           <div className="w-10 h-10 border-4 border-primary border-t-transparent rounded-full animate-spin mx-auto" />
           <p className="text-muted-foreground text-sm">Cargando cuestionario...</p>
@@ -48,10 +48,10 @@ export default function PublicQuestionnairePage({
 
   if (state.notFound || !state.id || !state.type) {
     return (
-      <div className="min-h-screen bg-slate-50 flex items-center justify-center p-4">
+      <div className="min-h-screen bg-page flex items-center justify-center p-4">
         <div className="bg-white border border-border rounded-xl shadow-sm p-8 max-w-sm w-full text-center space-y-3">
           <div className="text-4xl">⚠️</div>
-          <h1 className="text-lg font-semibold">Enlace no válido</h1>
+          <h1 className="text-lg font-semibold text-ink">Enlace no válido</h1>
           <p className="text-muted-foreground text-sm">
             Este enlace no existe o ha expirado.
           </p>

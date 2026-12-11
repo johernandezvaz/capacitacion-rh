@@ -76,7 +76,7 @@ export default function ChangePasswordPage() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 flex items-center justify-center p-4">
+    <div className="min-h-screen bg-page flex items-center justify-center p-4">
       <div className="w-full max-w-sm">
         <div className="flex flex-col items-center mb-8">
           <div className="bg-ink-button rounded-xl p-4 mb-4 flex items-center justify-center w-20 h-20">
@@ -88,7 +88,7 @@ export default function ChangePasswordPage() {
               className="w-auto h-10 object-contain"
             />
           </div>
-          <h1 className="text-2xl font-bold text-foreground text-center">
+          <h1 className="text-2xl font-bold text-ink text-center">
             Cambiar Contraseña
           </h1>
           <p className="text-muted-foreground text-sm text-center mt-1">

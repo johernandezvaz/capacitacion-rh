@@ -2,6 +2,7 @@
 
 import { use, useEffect, useState } from 'react';
 import { OjtInstanceForm } from '@/components/ojt-instance-form';
+import { PageShell } from '@/components/page-shell';
 
 export default function PublicOjtPage({
   params,
@@ -44,7 +45,7 @@ export default function PublicOjtPage({
 
   if (state.loading) {
     return (
-      <div className="min-h-screen bg-slate-50 flex items-center justify-center p-4">
+      <div className="min-h-screen bg-page flex items-center justify-center p-4">
         <div className="bg-white border border-border rounded-xl shadow-sm p-8 max-w-sm w-full text-center space-y-4">
           <div className="w-10 h-10 border-4 border-primary border-t-transparent rounded-full animate-spin mx-auto" />
           <p className="text-muted-foreground text-sm">Cargando entrenamiento...</p>
@@ -55,10 +56,10 @@ export default function PublicOjtPage({
 
   if (state.notFound || !state.instanceId || !state.templateId) {
     return (
-      <div className="min-h-screen bg-slate-50 flex items-center justify-center p-4">
+      <div className="min-h-screen bg-page flex items-center justify-center p-4">
         <div className="bg-white border border-border rounded-xl shadow-sm p-8 max-w-sm w-full text-center space-y-3">
           <div className="text-4xl">⚠️</div>
-          <h1 className="text-lg font-semibold">Enlace no válido</h1>
+          <h1 className="text-lg font-semibold text-ink">Enlace no válido</h1>
           <p className="text-muted-foreground text-sm">
             Este enlace no existe o ha expirado.
           </p>
@@ -68,16 +69,14 @@ export default function PublicOjtPage({
   }
 
   return (
-    <div className="min-h-screen p-4 sm:p-6 lg:p-8">
-      <div className="max-w-[1600px] mx-auto">
-        <OjtInstanceForm
-          instanceId={state.instanceId}
-          templateId={state.templateId}
-          plantId={state.plantId}
-          isPublic={true}
-          publicToken={resolvedParams.token}
-        />
-      </div>
-    </div>
+    <PageShell maxWidth="wide" withMenu={false}>
+      <OjtInstanceForm
+        instanceId={state.instanceId}
+        templateId={state.templateId}
+        plantId={state.plantId}
+        isPublic={true}
+        publicToken={resolvedParams.token}
+      />
+    </PageShell>
   );
 }
