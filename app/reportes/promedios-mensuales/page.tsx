@@ -5,13 +5,14 @@ import { TrendingUp, FileDown } from 'lucide-react';
 import { useAuth } from '@/contexts/auth-context';
 import { Card, CardContent } from '@/components/ui/card';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
-import { Skeleton } from '@/components/ui/skeleton';
 import { generatePromediosMensualesPdf } from '@/lib/promedios-mensuales-pdf';
 import { PageHeader } from '@/components/page-header';
 import { PageShell } from '@/components/page-shell';
 import { StatusBadge, StatusDot } from '@/components/status-badge';
 import { getSemaforoStatus } from '@/lib/status-presentation';
 import { DataTableShell } from '@/components/data-table-shell';
+import { EmptyState } from '@/components/empty-state';
+import { LoadingState } from '@/components/loading-state';
 
 const MESES = [
   { value: 1, label: 'Enero' },
@@ -81,20 +82,6 @@ function FilterSelect({ id, value, onChange, options, label }: FilterSelectProps
   );
 }
 
-function TabSkeleton() {
-  return (
-    <div className="space-y-4">
-      <Skeleton className="h-28 w-full rounded-xl" />
-      <div className="rounded-xl border border-gray-200 overflow-hidden">
-        <Skeleton className="h-11 w-full rounded-none" />
-        {[...Array(6)].map((_, i) => (
-          <Skeleton key={i} className="h-12 w-full rounded-none border-t border-gray-100" />
-        ))}
-      </div>
-    </div>
-  );
-}
-
 interface SummaryCardProps {
   promedioPlanta: PromedioPlanta | null;
   tipo: EvaluacionTipo;
@@ -156,9 +143,7 @@ interface DetalleTableProps {
 function DetalleTable({ rows }: DetalleTableProps) {
   if (rows.length === 0) {
     return (
-      <div className="rounded-xl border border-gray-200 shadow-sm py-16 text-center text-muted-foreground text-sm bg-white">
-        No hay evaluaciones completadas para el mes seleccionado
-      </div>
+      <EmptyState icon={TrendingUp} title="No hay evaluaciones completadas para el mes seleccionado" />
     );
   }
 
@@ -300,7 +285,7 @@ function TabPanel({ plantId, tipo, tabId }: TabPanelProps) {
       </div>
 
       {isLoading ? (
-        <TabSkeleton />
+        <LoadingState variant="form" />
       ) : (
         <>
           <SummaryCard promedioPlanta={promedioPlanta} tipo={tipo} />
@@ -326,10 +311,7 @@ export default function PromediosMensualesPage() {
       />
 
       {!plantId ? (
-        <div className="space-y-4">
-          <Skeleton className="h-28 w-full rounded-xl" />
-          <Skeleton className="h-64 w-full rounded-xl" />
-        </div>
+        <LoadingState variant="form" />
       ) : (
         <Tabs defaultValue="hot" className="space-y-5">
           <TabsList className="bg-white border border-gray-200 shadow-sm h-auto p-1 gap-1">

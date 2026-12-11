@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from 'react';
-import { Search, Plus, UserPlus } from 'lucide-react';
+import { Search, Plus } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
@@ -9,6 +9,7 @@ import { CreateEmployeeModal } from '@/components/create-employee-modal';
 import { useToast } from '@/hooks/use-toast';
 import { useAuth } from '@/contexts/auth-context';
 import { Employee } from '@/types/database';
+import { EmptyState } from '@/components/empty-state';
 
 interface EmployeeSearcherProps {
   courseId: string;
@@ -174,20 +175,18 @@ export function EmployeeSearcher({ courseId, onEmployeeAdded, existingEmployeeId
               ))}
             </div>
           ) : (
-            <div className="p-6 text-center">
-              <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-slate-100 mb-4">
-                <UserPlus className="w-8 h-8 text-slate-400" />
-              </div>
-              <p className="text-muted-foreground mb-4">
-                No se encontraron empleados con ese criterio
-              </p>
-              <Button
-                onClick={() => setIsCreateModalOpen(true)}
-              >
-                <Plus className="w-4 h-4 mr-2" />
-                Crear Nuevo Empleado
-              </Button>
-            </div>
+            <EmptyState
+              compact
+              kind="no-results"
+              title="No se encontraron empleados con ese criterio"
+              action={
+                <Button onClick={() => setIsCreateModalOpen(true)}>
+                  <Plus className="w-4 h-4 mr-2" />
+                  Crear Nuevo Empleado
+                </Button>
+              }
+              className="m-4"
+            />
           )}
         </Card>
       )}

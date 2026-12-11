@@ -3,6 +3,7 @@
 import { use, useEffect, useState } from 'react';
 import { OjtInstanceForm } from '@/components/ojt-instance-form';
 import { PageShell } from '@/components/page-shell';
+import { LoadingState } from '@/components/loading-state';
 
 export default function PublicOjtPage({
   params,
@@ -45,12 +46,9 @@ export default function PublicOjtPage({
 
   if (state.loading) {
     return (
-      <div className="min-h-screen bg-page flex items-center justify-center p-4">
-        <div className="bg-white border border-border rounded-xl shadow-sm p-8 max-w-sm w-full text-center space-y-4">
-          <div className="w-10 h-10 border-4 border-primary border-t-transparent rounded-full animate-spin mx-auto" />
-          <p className="text-muted-foreground text-sm">Cargando entrenamiento...</p>
-        </div>
-      </div>
+      <PageShell maxWidth="wide" withMenu={false}>
+        <LoadingState variant="form" label="Cargando entrenamiento..." />
+      </PageShell>
     );
   }
 

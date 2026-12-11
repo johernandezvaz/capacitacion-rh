@@ -2,6 +2,8 @@
 
 import { use, useEffect, useState } from 'react';
 import dynamic from 'next/dynamic';
+import { LoadingState } from '@/components/loading-state';
+import { PageShell } from '@/components/page-shell';
 
 const HotPage = dynamic(() => import('@/app/questionnaire/hot/[id]/page'), { ssr: false });
 const ColdPage = dynamic(() => import('@/app/questionnaire/cold/[id]/page'), { ssr: false });
@@ -37,12 +39,9 @@ export default function PublicQuestionnairePage({
 
   if (state.loading) {
     return (
-      <div className="min-h-screen bg-page flex items-center justify-center p-4">
-        <div className="bg-white border border-border rounded-xl shadow-sm p-8 max-w-sm w-full text-center space-y-4">
-          <div className="w-10 h-10 border-4 border-primary border-t-transparent rounded-full animate-spin mx-auto" />
-          <p className="text-muted-foreground text-sm">Cargando cuestionario...</p>
-        </div>
-      </div>
+      <PageShell maxWidth="4xl" withMenu={false}>
+        <LoadingState variant="form" label="Cargando cuestionario..." />
+      </PageShell>
     );
   }
 

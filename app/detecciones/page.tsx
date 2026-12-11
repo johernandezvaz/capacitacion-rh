@@ -1,7 +1,6 @@
 "use client";
 import { useState, useEffect, useMemo } from 'react';
 import { Plus, Pencil, FileDown, ClipboardCheck, PencilLine, Trash2, UserMinus, Search } from 'lucide-react';
-import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { useAuth } from '@/contexts/auth-context';
 import { useToast } from '@/hooks/use-toast';
@@ -15,6 +14,8 @@ import { PageShell } from '@/components/page-shell';
 import { StatusBadge } from '@/components/status-badge';
 import { getDeteccionStatus, getDeteccionStatusByColor } from '@/lib/status-presentation';
 import { DataTableShell } from '@/components/data-table-shell';
+import { EmptyState } from '@/components/empty-state';
+import { LoadingState } from '@/components/loading-state';
 
 export { STATUS_CONFIG, fmtDate } from '@/lib/detecciones-utils';
 export type { DeteccionStatus } from '@/lib/detecciones-utils';
@@ -386,23 +387,19 @@ export default function DeteccionesPage() {
             </div>
 
             {isLoading ? (
-                <div className="animate-pulse space-y-4">{[...Array(3)].map((_, i) => <div key={i} className="h-32 bg-muted rounded-lg" />)}</div>
+                <LoadingState variant="list" />
             ) : filteredGroups.length === 0 ? (
-                <Card className="border-none shadow-lg">
-                    <CardContent className="py-16 text-center">
-                        <ClipboardCheck className="w-10 h-10 text-muted-foreground mx-auto mb-3 opacity-40" />
-                        <p className="text-muted-foreground text-sm">
-                            {activeTab === 'activos'
-                                ? `No hay detecciones activas para ${selectedYear?.year}`
-                                : 'No hay empleados de baja con detecciones registradas'}
-                        </p>
-                        {activeTab === 'activos' && (
-                            <Button onClick={openCreate} className="mt-4">
-                                <Plus className="w-4 h-4 mr-1" />Nueva Detección
-                            </Button>
-                        )}
-                    </CardContent>
-                </Card>
+                <EmptyState
+                    icon={ClipboardCheck}
+                    title={activeTab === 'activos'
+                        ? `No hay detecciones activas para ${selectedYear?.year}`
+                        : 'No hay empleados de baja con detecciones registradas'}
+                    action={activeTab === 'activos' && (
+                        <Button size="lg" onClick={openCreate}>
+                            <Plus className="w-4 h-4 mr-1" />Nueva Detección
+                        </Button>
+                    )}
+                />
             ) : (
                 <div className="space-y-8">
                     {filteredGroups.map(grp => (

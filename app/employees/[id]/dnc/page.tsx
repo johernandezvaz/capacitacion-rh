@@ -11,6 +11,8 @@ import { fmtDate } from '@/lib/detecciones-utils';
 import { PageHeader } from '@/components/page-header';
 import { PageShell } from '@/components/page-shell';
 import { DataTableShell } from '@/components/data-table-shell';
+import { EmptyState } from '@/components/empty-state';
+import { LoadingState } from '@/components/loading-state';
 
 type UnifiedRow = {
   tipo: 'curso' | 'deteccion';
@@ -100,10 +102,7 @@ export default function EmployeeDncPage({ params }: { params: Promise<{ id: stri
   if (isLoading) {
     return (
       <PageShell>
-        <div className="animate-pulse space-y-4">
-          <div className="h-8 bg-muted rounded w-64" />
-          <div className="h-64 bg-muted rounded" />
-        </div>
+        <LoadingState />
       </PageShell>
     );
   }
@@ -142,9 +141,7 @@ export default function EmployeeDncPage({ params }: { params: Promise<{ id: stri
         </CardHeader>
         <CardContent>
           {rows.length === 0 ? (
-            <p className="text-muted-foreground italic text-sm">
-              No hay registros DNC para este empleado.
-            </p>
+            <EmptyState compact icon={FileText} title="No hay registros DNC para este empleado." />
           ) : (
             <DataTableShell>
               <table className="min-w-full text-sm">

@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import Image from 'next/image';
+import { LoadingState } from '@/components/loading-state';
 
 export default function ChangePasswordPage() {
   const router = useRouter();
@@ -68,11 +69,7 @@ export default function ChangePasswordPage() {
   };
 
   if (isChecking) {
-    return (
-      <div className="min-h-screen flex items-center justify-center">
-        <div className="w-8 h-8 border-4 border-primary border-t-transparent rounded-full animate-spin" />
-      </div>
-    );
+    return <LoadingState variant="session" />;
   }
 
   return (

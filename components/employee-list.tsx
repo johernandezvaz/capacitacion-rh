@@ -17,6 +17,7 @@ import { useToast } from '@/hooks/use-toast';
 import { ConfirmDialog } from './confirm-dialog';
 import { StatusBadge } from '@/components/status-badge';
 import { QUESTIONNAIRE_STATUS } from '@/lib/status-presentation';
+import { EmptyState } from '@/components/empty-state';
 
 interface EmployeeListProps {
     employees: EmployeeWithQuestionnaires[];
@@ -197,17 +198,13 @@ export function EmployeeList({ employees, onRefresh }: EmployeeListProps) {
 
     if (employees.length === 0) {
         return (
-            <div className="text-center py-12">
-                <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-slate-100 mb-4">
-                    <FileText className="w-8 h-8 text-slate-400" />
-                </div>
-                <h3 className="text-lg font-semibold text-foreground mb-2">
-                    No hay empleados inscritos
-                </h3>
-                <p className="text-muted-foreground">
-                    Usa el buscador de arriba para agregar empleados a este curso
-                </p>
-            </div>
+            <EmptyState
+                compact
+                icon={FileText}
+                as="h3"
+                title="No hay empleados inscritos"
+                description="Usa el buscador de arriba para agregar empleados a este curso"
+            />
         );
     }
 

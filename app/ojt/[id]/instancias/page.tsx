@@ -21,6 +21,8 @@ import { PageHeader } from '@/components/page-header';
 import { PageShell } from '@/components/page-shell';
 import { StatusBadge } from '@/components/status-badge';
 import { getOjtInstanceStatus } from '@/lib/status-presentation';
+import { EmptyState } from '@/components/empty-state';
+import { LoadingState } from '@/components/loading-state';
 
 export default function OjtInstanciasPage() {
   const params = useParams();
@@ -266,21 +268,20 @@ export default function OjtInstanciasPage() {
       )}
 
       {isLoading ? (
-        <div className="space-y-3">
-          {[1, 2, 3].map(i => <div key={i} className="h-20 bg-card rounded-lg animate-pulse border border-border" />)}
-        </div>
+        <LoadingState variant="list" />
       ) : activeTab === 'activos' ? (
         instanciasActivas.length === 0 ? (
-          <div className="text-center py-16">
-            <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-muted mb-4">
-              <User className="w-8 h-8 text-muted-foreground" />
-            </div>
-            <h2 className="text-lg font-semibold text-foreground mb-2">No hay instancias activas</h2>
-            <p className="text-muted-foreground mb-6 text-sm">Agrega el primer empleado para crear una instancia de esta plantilla</p>
-            <Button onClick={() => { resetModal(); setShowModal(true); }}>
-              <Plus className="w-4 h-4 mr-2" /> Agregar empleado
-            </Button>
-          </div>
+          <EmptyState
+            icon={User}
+            as="h2"
+            title="No hay instancias activas"
+            description="Agrega el primer empleado para crear una instancia de esta plantilla"
+            action={
+              <Button size="lg" onClick={() => { resetModal(); setShowModal(true); }}>
+                <Plus className="w-4 h-4 mr-2" /> Agregar empleado
+              </Button>
+            }
+          />
         ) : (
           <div className="space-y-3">
             {instanciasActivas.map(renderInstancia)}
@@ -288,12 +289,7 @@ export default function OjtInstanciasPage() {
         )
       ) : (
         instanciasBajas.length === 0 ? (
-          <div className="text-center py-16">
-            <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-muted mb-4">
-              <User className="w-8 h-8 text-muted-foreground" />
-            </div>
-            <h2 className="text-lg font-semibold text-foreground mb-2">No hay empleados marcados como baja</h2>
-          </div>
+          <EmptyState icon={User} as="h2" title="No hay empleados marcados como baja" />
         ) : (
           <div className="space-y-3">
             {instanciasBajas.map(renderInstancia)}

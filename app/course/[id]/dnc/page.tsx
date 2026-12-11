@@ -14,6 +14,8 @@ import { generateDncCoursePdf } from '@/lib/dnc-course-pdf';
 import { PageHeader } from '@/components/page-header';
 import { PageShell } from '@/components/page-shell';
 import { DataTableShell } from '@/components/data-table-shell';
+import { EmptyState } from '@/components/empty-state';
+import { LoadingState } from '@/components/loading-state';
 
 type CourseData = {
     id: string;
@@ -225,11 +227,7 @@ export default function CourseDncPage() {
     if (isLoading) {
         return (
             <PageShell maxWidth="5xl">
-                <div className="animate-pulse space-y-4">
-                    <div className="h-8 bg-muted rounded w-48" />
-                    <div className="h-12 bg-muted rounded w-96" />
-                    <div className="h-64 bg-muted rounded" />
-                </div>
+                <LoadingState />
             </PageShell>
         );
     }
@@ -440,14 +438,9 @@ export default function CourseDncPage() {
 
                 <CardContent className="pt-4">
                     {participants.length === 0 ? (
-                        <div className="text-center py-12">
-                            <Users className="w-10 h-10 text-muted-foreground mx-auto mb-3 opacity-40" />
-                            <p className="text-muted-foreground text-sm">No hay participantes inscritos en este curso</p>
-                        </div>
+                        <EmptyState compact icon={Users} title="No hay participantes inscritos en este curso" />
                     ) : filteredParticipants.length === 0 ? (
-                        <div className="text-center py-8">
-                            <p className="text-muted-foreground text-sm">No se encontraron participantes con esos filtros</p>
-                        </div>
+                        <EmptyState compact kind="no-results" title="No se encontraron participantes con esos filtros" />
                     ) : (
                         <DataTableShell>
                             <table className="w-full">

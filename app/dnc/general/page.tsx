@@ -12,6 +12,8 @@ import { useTrainingYears } from '@/hooks/use-training-years';
 import { fmtDate } from '@/lib/detecciones-utils';
 import { PageHeader } from '@/components/page-header';
 import { PageShell } from '@/components/page-shell';
+import { EmptyState } from '@/components/empty-state';
+import { LoadingState } from '@/components/loading-state';
 
 type Empleado = { nombre: string; puesto: string };
 
@@ -208,18 +210,13 @@ export default function DncGeneralPage() {
             </Card>
 
             {isLoading ? (
-                <div className="animate-pulse space-y-4">
-                    {[...Array(4)].map((_, i) => <div key={i} className="h-32 bg-muted rounded-lg" />)}
-                </div>
+                <LoadingState variant="list" count={4} />
             ) : groupedItems.length === 0 ? (
-                <Card className="border-none shadow-md">
-                    <CardContent className="py-16 text-center">
-                        <FileBarChart2 className="w-10 h-10 text-muted-foreground mx-auto mb-3 opacity-40" />
-                        <p className="text-muted-foreground text-sm">
-                            {searchName ? 'Sin resultados para la búsqueda' : 'No hay datos para este año'}
-                        </p>
-                    </CardContent>
-                </Card>
+                <EmptyState
+                    kind={searchName ? 'no-results' : 'no-data'}
+                    icon={FileBarChart2}
+                    title={searchName ? 'Sin resultados para la búsqueda' : 'No hay datos para este año'}
+                />
             ) : (
                 <div className="space-y-8">
                     {groupedItems.map(group => (

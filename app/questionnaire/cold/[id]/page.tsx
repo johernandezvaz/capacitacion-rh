@@ -13,6 +13,7 @@ import { format, isAfter } from 'date-fns';
 import { toast } from 'sonner';
 import { PageHeader } from '@/components/page-header';
 import { PageShell } from '@/components/page-shell';
+import { LoadingState } from '@/components/loading-state';
 
 interface QuestionnaireData {
     id: string;
@@ -270,9 +271,9 @@ export default function ColdQuestionnairePage({
 
     if (loading) {
         return (
-            <div className="min-h-screen bg-page flex items-center justify-center">
-                <div className="text-gray-500">Cargando cuestionario...</div>
-            </div>
+            <PageShell maxWidth="4xl" withMenu={!apiBasePath.startsWith('/public')}>
+                <LoadingState variant="form" label="Cargando cuestionario..." />
+            </PageShell>
         );
     }
 

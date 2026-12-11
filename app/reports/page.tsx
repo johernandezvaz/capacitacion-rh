@@ -11,6 +11,8 @@ import { useAuth } from '@/contexts/auth-context';
 import { useTrainingYears } from '@/hooks/use-training-years';
 import { PageHeader } from '@/components/page-header';
 import { PageShell } from '@/components/page-shell';
+import { EmptyState } from '@/components/empty-state';
+import { LoadingState } from '@/components/loading-state';
 
 interface Course {
     id: string;
@@ -99,9 +101,7 @@ export default function ReportsPage() {
     if (loading) {
         return (
             <PageShell>
-                <div className="flex min-h-[60vh] items-center justify-center">
-                    <div className="text-lg">Cargando cursos...</div>
-                </div>
+                <LoadingState variant="list" label="Cargando cursos..." />
             </PageShell>
         );
     }
@@ -176,13 +176,7 @@ export default function ReportsPage() {
             />
 
             {courses.length === 0 ? (
-                <Card>
-                    <CardContent className="py-8">
-                        <div className="text-center text-muted-foreground">
-                            No hay cursos registrados
-                        </div>
-                    </CardContent>
-                </Card>
+                <EmptyState icon={FileText} title="No hay cursos registrados" />
             ) : (
                 <>
                     <div className="mb-6 flex flex-col sm:flex-row items-center gap-4">
@@ -214,13 +208,7 @@ export default function ReportsPage() {
                     )}
 
                     {groupedCourses.length === 0 ? (
-                        <Card>
-                            <CardContent className="py-8">
-                                <div className="text-center text-muted-foreground">
-                                    No se encontraron cursos que coincidan con la búsqueda
-                                </div>
-                            </CardContent>
-                        </Card>
+                        <EmptyState kind="no-results" title="No se encontraron cursos que coincidan con la búsqueda" />
                     ) : (
                         <div className="space-y-8">
                             {groupedCourses.map((group) => (

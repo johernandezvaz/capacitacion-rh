@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef, useMemo } from 'react';
 import { useRouter } from 'next/navigation';
-import { Plus, Search, Pencil, Trash2, BarChart2, UserMinus, UserCheck } from 'lucide-react';
+import { Plus, Search, Pencil, Trash2, BarChart2, UserMinus, UserCheck, Users } from 'lucide-react';
 import Link from 'next/link';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -16,6 +16,8 @@ import { useAuth } from '@/contexts/auth-context';
 import { PageHeader } from '@/components/page-header';
 import { PageShell } from '@/components/page-shell';
 import { DataTableShell } from '@/components/data-table-shell';
+import { EmptyState } from '@/components/empty-state';
+import { LoadingState } from '@/components/loading-state';
 
 export default function EmployeesPage() {
     const router = useRouter();
@@ -243,10 +245,7 @@ export default function EmployeesPage() {
     if (isLoading) {
         return (
             <PageShell>
-                <div className="animate-pulse space-y-4">
-                    <div className="h-8 bg-muted rounded w-64" />
-                    <div className="h-12 bg-muted rounded w-96" />
-                </div>
+                <LoadingState />
             </PageShell>
         );
     }
@@ -337,11 +336,12 @@ export default function EmployeesPage() {
                         </button>
                     </div>
                     {(activeTab === 'activos' ? empleadosActivos : empleadosBajas).length === 0 ? (
-                        <div className="text-center py-12">
-                            <p className="text-muted-foreground text-sm sm:text-base">
-                                {searchQuery || filterArea ? 'No se encontraron empleados' : activeTab === 'activos' ? 'No hay empleados registrados' : 'No hay empleados de baja'}
-                            </p>
-                        </div>
+                        <EmptyState
+                            compact
+                            kind={searchQuery || filterArea ? 'no-results' : 'no-data'}
+                            icon={Users}
+                            title={searchQuery || filterArea ? 'No se encontraron empleados' : activeTab === 'activos' ? 'No hay empleados registrados' : 'No hay empleados de baja'}
+                        />
                     ) : (
                         <>
                             {/* ── Vista desktop ── */}

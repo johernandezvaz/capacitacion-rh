@@ -558,7 +558,7 @@ export function DeteccionFormModal({ open, onOpenChange, onSaved, plantId, yearI
                 />
                 <div className="border rounded-md p-2 max-h-52 overflow-y-auto space-y-0.5 bg-white">
                   {allEmps.length === 0 ? (
-                    <p className="text-xs text-muted-foreground p-2">Cargando empleados...</p>
+                    <p role="status" className="text-xs text-muted-foreground p-2">Cargando empleados...</p>
                   ) : filteredEmps.length === 0 ? (
                     <p className="text-xs text-muted-foreground p-2">Sin resultados</p>
                   ) : (

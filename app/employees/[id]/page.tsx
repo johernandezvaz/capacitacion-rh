@@ -3,7 +3,7 @@
 import { use, useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
-import { ArrowLeft, Save, BarChart2, Eye } from 'lucide-react';
+import { ArrowLeft, Save, BarChart2, ClipboardCheck, Eye } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -16,6 +16,8 @@ import { PageShell } from '@/components/page-shell';
 import { StatusBadge } from '@/components/status-badge';
 import { getDeteccionStatus } from '@/lib/status-presentation';
 import { DataTableShell } from '@/components/data-table-shell';
+import { EmptyState } from '@/components/empty-state';
+import { LoadingState } from '@/components/loading-state';
 
 export default function EmployeeEditPage({ params }: { params: Promise<{ id: string }> }) {
     const resolvedParams = use(params);
@@ -160,10 +162,7 @@ export default function EmployeeEditPage({ params }: { params: Promise<{ id: str
     if (isLoading) {
         return (
             <PageShell maxWidth="3xl">
-                <div className="animate-pulse space-y-4">
-                    <div className="h-8 bg-muted rounded w-64" />
-                    <div className="h-64 bg-muted rounded" />
-                </div>
+                <LoadingState variant="form" />
             </PageShell>
         );
     }
@@ -319,7 +318,7 @@ export default function EmployeeEditPage({ params }: { params: Promise<{ id: str
                 </CardHeader>
                 <CardContent className="pt-4">
                     {detecciones.length === 0 ? (
-                        <p className="text-muted-foreground text-sm py-6 text-center">Sin detecciones asignadas.</p>
+                        <EmptyState compact icon={ClipboardCheck} title="Sin detecciones asignadas." />
                     ) : (
                         <DataTableShell>
                             <table className="w-full">

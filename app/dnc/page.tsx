@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useMemo } from 'react';
 import Link from 'next/link';
-import { FileDown } from 'lucide-react';
+import { CalendarRange, FileDown } from 'lucide-react';
 import { useAuth } from '@/contexts/auth-context';
 import { useTrainingYears } from '@/hooks/use-training-years';
 import { generateCalendarioPdf, type CalendarioPdfFila } from '@/lib/calendario-pdf';
@@ -11,6 +11,8 @@ import { PageShell } from '@/components/page-shell';
 import { StatusBadge } from '@/components/status-badge';
 import { DETECCION_STATUSES, getDeteccionStatus, getDeteccionStatusByColor } from '@/lib/status-presentation';
 import { DataTableShell } from '@/components/data-table-shell';
+import { EmptyState } from '@/components/empty-state';
+import { LoadingState } from '@/components/loading-state';
 
 const MONTHS = ['ENE', 'FEB', 'MAR', 'ABR', 'MAY', 'JUN', 'JUL', 'AGO', 'SEP', 'OCT', 'NOV', 'DIC'];
 const TOTAL_COLS = 14;
@@ -346,9 +348,9 @@ export default function DncPage() {
 
                     <tbody>
                         {isLoading ? (
-                            <tr><td colSpan={TOTAL_COLS} className="text-center py-16 text-muted-foreground text-sm">Cargando...</td></tr>
+                            <tr><td colSpan={TOTAL_COLS} className="bg-canvas p-4"><LoadingState variant="table" /></td></tr>
                         ) : isEmpty ? (
-                            <tr><td colSpan={TOTAL_COLS} className="text-center py-16 text-muted-foreground text-sm">No hay datos para {selectedYear?.year}</td></tr>
+                            <tr><td colSpan={TOTAL_COLS} className="bg-canvas p-4"><EmptyState compact icon={CalendarRange} title={`No hay datos para ${selectedYear?.year ?? ''}`} /></td></tr>
                         ) : (
                             unifiedRows.map((row, i) => {
                                 const rowBg = i % 2 === 0 ? 'hsl(var(--card))' : 'hsl(var(--surface-soft))';

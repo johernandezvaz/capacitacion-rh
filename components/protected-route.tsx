@@ -3,6 +3,7 @@
 import { useEffect } from 'react';
 import { useRouter, usePathname } from 'next/navigation';
 import { useAuth } from '@/contexts/auth-context';
+import { LoadingState } from '@/components/loading-state';
 
 interface ProtectedRouteProps {
   children: React.ReactNode;
@@ -36,14 +37,7 @@ export function ProtectedRoute({ children }: ProtectedRouteProps) {
   }
 
   if (isLoading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center">
-        <div className="flex flex-col items-center gap-3">
-          <div className="w-8 h-8 border-4 border-primary border-t-transparent rounded-full animate-spin" />
-          <p className="text-muted-foreground text-sm">Cargando...</p>
-        </div>
-      </div>
-    );
+    return <LoadingState variant="session" />;
   }
 
   const isForceChange = user?.forcePasswordChange || user?.force_password_change || user?.user_metadata?.force_password_change === true;
@@ -52,14 +46,7 @@ export function ProtectedRoute({ children }: ProtectedRouteProps) {
   }
 
   if (!plantId) {
-    return (
-      <div className="min-h-screen flex items-center justify-center">
-        <div className="flex flex-col items-center gap-3">
-          <div className="w-8 h-8 border-4 border-primary border-t-transparent rounded-full animate-spin" />
-          <p className="text-muted-foreground text-sm">Cargando...</p>
-        </div>
-      </div>
-    );
+    return <LoadingState variant="session" />;
   }
 
   return <>{children}</>;

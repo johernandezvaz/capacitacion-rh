@@ -24,6 +24,7 @@ import { PageHeader } from '@/components/page-header';
 import { PageShell } from '@/components/page-shell';
 import { StatusBadge } from '@/components/status-badge';
 import { getCourseStatus } from '@/lib/status-presentation';
+import { LoadingState } from '@/components/loading-state';
 
 type Course = { id: string; year_id: string; name: string; duration_hours: number; status: 'draft' | 'active' | 'closed'; start_date?: string | null; end_date?: string | null };
 type TrainingYear = { id: string; year: number };
@@ -232,10 +233,7 @@ export default function CourseDetailPage() {
     if (isLoading) {
         return (
             <PageShell>
-                <div className="animate-pulse space-y-4">
-                    <div className="h-8 bg-muted rounded w-64" />
-                    <div className="h-12 bg-muted rounded w-96" />
-                </div>
+                <LoadingState />
             </PageShell>
         );
     }

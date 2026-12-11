@@ -10,6 +10,8 @@ import { useAuth } from '@/contexts/auth-context';
 import { TrainingYear } from '@/types/database';
 import { PageHeader } from '@/components/page-header';
 import { PageShell } from '@/components/page-shell';
+import { EmptyState } from '@/components/empty-state';
+import { LoadingState } from '@/components/loading-state';
 
 export default function HomePage() {
   const { plantId } = useAuth();
@@ -67,32 +69,20 @@ export default function HomePage() {
       />
 
       {isLoading ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-          {[1, 2, 3, 4].map((i) => (
-            <div
-              key={i}
-              className="h-40 bg-card rounded-lg animate-pulse"
-            />
-          ))}
-        </div>
+        <LoadingState variant="cards" />
       ) : years.length === 0 ? (
-        <div className="text-center py-16">
-          <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-muted mb-4">
-            <Plus className="w-8 h-8 text-muted-foreground" />
-          </div>
-          <h2 className="text-xl font-semibold text-foreground mb-2">
-            No hay años creados
-          </h2>
-          <p className="text-muted-foreground mb-6">
-            Comienza creando tu primer año de capacitación
-          </p>
-          <Button
-            onClick={() => setIsCreateModalOpen(true)}
-          >
-            <Plus className="w-5 h-5 mr-2" />
-            Crear Año
-          </Button>
-        </div>
+        <EmptyState
+          icon={Plus}
+          as="h2"
+          title="No hay años creados"
+          description="Comienza creando tu primer año de capacitación"
+          action={
+            <Button size="lg" onClick={() => setIsCreateModalOpen(true)}>
+              <Plus className="w-5 h-5 mr-2" />
+              Crear Año
+            </Button>
+          }
+        />
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
           {years.map((year) => (

@@ -15,6 +15,7 @@ import { generateOjtInstancePdf } from '@/lib/ojt-pdf';
 import type { PdfSectionGroup, PdfInstanceRow } from '@/lib/ojt-pdf';
 import type { OjtEntry, OjtSectionWithEntries, OjtRecord } from '@/types/database';
 import { DataTableShell } from '@/components/data-table-shell';
+import { LoadingState } from '@/components/loading-state';
 
 const PILOTO_OPTIONS = [
   { code: 'P01', label: 'P01 — Define and Deploy the strategy' },
@@ -414,11 +415,7 @@ export function OjtForm({ recordId, plantId }: OjtFormProps) {
 
   if (isLoading) {
     return (
-      <div className="space-y-4 animate-pulse">
-        <div className="h-8 bg-muted rounded w-48" />
-        <div className="h-32 bg-muted rounded" />
-        <div className="h-64 bg-muted rounded" />
-      </div>
+      <LoadingState variant="form" />
     );
   }
 

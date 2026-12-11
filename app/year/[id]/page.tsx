@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { useParams, useRouter } from 'next/navigation';
-import { Plus, Trash2, Pencil, Search } from 'lucide-react';
+import { ClipboardCheck, Plus, Trash2, Pencil, Search } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -24,6 +24,8 @@ import { PageHeader } from '@/components/page-header';
 import { PageShell } from '@/components/page-shell';
 import { StatusDot } from '@/components/status-badge';
 import { getDeteccionStatus } from '@/lib/status-presentation';
+import { EmptyState } from '@/components/empty-state';
+import { LoadingState } from '@/components/loading-state';
 
 export default function YearDetailPage() {
   const params = useParams();
@@ -240,10 +242,7 @@ export default function YearDetailPage() {
   if (isLoading) {
     return (
       <PageShell>
-        <div className="animate-pulse space-y-4">
-          <div className="h-8 bg-muted rounded w-64" />
-          <div className="h-12 bg-muted rounded w-96" />
-        </div>
+        <LoadingState />
       </PageShell>
     );
   }
@@ -367,23 +366,18 @@ export default function YearDetailPage() {
       )}
 
       {courses.length === 0 ? (
-        <div className="text-center py-16">
-          <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-muted mb-4">
-            <Plus className="w-8 h-8 text-muted-foreground" />
-          </div>
-          <h2 className="text-xl font-semibold text-foreground mb-2">
-            No hay cursos creados para este año
-          </h2>
-          <p className="text-muted-foreground mb-6">
-            Comienza creando tu primer curso de capacitación
-          </p>
-          <Button
-            onClick={() => setIsCreateModalOpen(true)}
-          >
-            <Plus className="w-5 h-5 mr-2" />
-            Crear Curso
-          </Button>
-        </div>
+        <EmptyState
+          icon={Plus}
+          as="h2"
+          title="No hay cursos creados para este año"
+          description="Comienza creando tu primer curso de capacitación"
+          action={
+            <Button size="lg" onClick={() => setIsCreateModalOpen(true)}>
+              <Plus className="w-5 h-5 mr-2" />
+              Crear Curso
+            </Button>
+          }
+        />
       ) : (
         <div className="space-y-8">
           {groupedCourses.map((group) => (
@@ -527,9 +521,12 @@ export default function YearDetailPage() {
             />
             <div className="space-y-1 max-h-80 overflow-y-auto">
               {filteredDets.length === 0 ? (
-                <p className="text-muted-foreground text-sm text-center py-6">
-                  {detSearch ? 'Sin resultados' : 'No hay detecciones registradas'}
-                </p>
+                <EmptyState
+                  compact
+                  kind={detSearch ? 'no-results' : 'no-data'}
+                  icon={ClipboardCheck}
+                  title={detSearch ? 'Sin resultados' : 'No hay detecciones registradas'}
+                />
               ) : filteredDets.map(d => (
                 <button
                   key={d.id}
