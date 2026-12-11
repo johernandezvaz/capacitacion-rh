@@ -10,6 +10,7 @@ import {
     AlertDialogHeader,
     AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
+import { buttonVariants } from "@/components/ui/button";
 
 interface ConfirmDialogProps {
     open: boolean;
@@ -45,7 +46,7 @@ export function ConfirmDialog({
                         onClick={onConfirm}
                         className={
                             variant === "destructive"
-                                ? "bg-destructive hover:bg-destructive/90"
+                                ? buttonVariants({ variant: "destructive" })
                                 : ""
                         }
                     >
