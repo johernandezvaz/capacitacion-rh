@@ -2,7 +2,6 @@
 
 import { useState } from 'react';
 import { CheckCircle2, Clock, Lock, FileText, Trash2, Download } from 'lucide-react';
-import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import {
     Table,
@@ -16,6 +15,8 @@ import { EmployeeWithQuestionnaires } from '@/types/database';
 import { useRouter } from 'next/navigation';
 import { useToast } from '@/hooks/use-toast';
 import { ConfirmDialog } from './confirm-dialog';
+import { StatusBadge } from '@/components/status-badge';
+import { QUESTIONNAIRE_STATUS } from '@/lib/status-presentation';
 
 interface EmployeeListProps {
     employees: EmployeeWithQuestionnaires[];
@@ -37,8 +38,7 @@ export function EmployeeList({ employees, onRefresh }: EmployeeListProps) {
     const getHotQuestionnaireStatus = (employee: EmployeeWithQuestionnaires) => {
         if (!employee.hot_questionnaire) {
             return {
-                label: 'Sin cuestionario',
-                color: 'bg-slate-100 text-slate-800',
+                status: QUESTIONNAIRE_STATUS.none,
                 icon: <FileText className="w-4 h-4" />,
                 canClick: false,
             };
@@ -46,8 +46,7 @@ export function EmployeeList({ employees, onRefresh }: EmployeeListProps) {
 
         if (employee.hot_questionnaire.submitted_at !== null) {
             return {
-                label: 'Completado',
-                color: 'bg-success-soft-bg text-success-soft-text',
+                status: QUESTIONNAIRE_STATUS.completed,
                 icon: <CheckCircle2 className="w-4 h-4" />,
                 canClick: true,
                 url: `/questionnaire/hot/${employee.hot_questionnaire.id}`,
@@ -55,8 +54,7 @@ export function EmployeeList({ employees, onRefresh }: EmployeeListProps) {
         }
 
         return {
-            label: 'Pendiente',
-            color: 'bg-warning-soft-bg text-warning-soft-text',
+            status: QUESTIONNAIRE_STATUS.pending,
             icon: <Clock className="w-4 h-4" />,
             canClick: true,
             url: `/questionnaire/hot/${employee.hot_questionnaire.id}`,
@@ -158,8 +156,7 @@ export function EmployeeList({ employees, onRefresh }: EmployeeListProps) {
     const getColdQuestionnaireStatus = (employee: EmployeeWithQuestionnaires) => {
         if (!employee.cold_questionnaire) {
             return {
-                label: 'Sin cuestionario',
-                color: 'bg-slate-100 text-slate-600',
+                status: QUESTIONNAIRE_STATUS.none,
                 icon: <Lock className="w-4 h-4" />,
                 description: 'No disponible',
                 canClick: false,
@@ -173,8 +170,7 @@ export function EmployeeList({ employees, onRefresh }: EmployeeListProps) {
 
         if (employee.cold_questionnaire.submitted_at !== null) {
             return {
-                label: 'Completado',
-                color: 'bg-success-soft-bg text-success-soft-text',
+                status: QUESTIONNAIRE_STATUS.completed,
                 icon: <CheckCircle2 className="w-4 h-4" />,
                 canClick: true,
                 url: `/questionnaire/cold/${employee.cold_questionnaire.id}`,
@@ -183,8 +179,7 @@ export function EmployeeList({ employees, onRefresh }: EmployeeListProps) {
 
         if (!isAvailable && availableDate) {
             return {
-                label: 'Bloqueado',
-                color: 'bg-slate-100 text-slate-600',
+                status: QUESTIONNAIRE_STATUS.locked,
                 icon: <Lock className="w-4 h-4" />,
                 description: `Disponible: ${availableDate.toLocaleDateString('es-MX')}`,
                 canClick: true,
@@ -193,8 +188,7 @@ export function EmployeeList({ employees, onRefresh }: EmployeeListProps) {
         }
 
         return {
-            label: 'Pendiente',
-            color: 'bg-warning-soft-bg text-warning-soft-text',
+            status: QUESTIONNAIRE_STATUS.pending,
             icon: <Clock className="w-4 h-4" />,
             canClick: true,
             url: `/questionnaire/cold/${employee.cold_questionnaire.id}`,
@@ -255,16 +249,10 @@ export function EmployeeList({ employees, onRefresh }: EmployeeListProps) {
                                                     onClick={() => router.push(hotStatus.url)}
                                                     className="h-auto p-0 hover:bg-transparent"
                                                 >
-                                                    <Badge className={`${hotStatus.color} flex items-center gap-1.5 px-3 py-1 cursor-pointer hover:opacity-80 transition-opacity`}>
-                                                        {hotStatus.icon}
-                                                        {hotStatus.label}
-                                                    </Badge>
+                                                    <StatusBadge status={hotStatus.status} icon={hotStatus.icon} className="px-3 py-1 cursor-pointer hover:opacity-80 transition-opacity" />
                                                 </Button>
                                             ) : (
-                                                <Badge className={`${hotStatus.color} flex items-center gap-1.5 px-3 py-1`}>
-                                                    {hotStatus.icon}
-                                                    {hotStatus.label}
-                                                </Badge>
+                                                <StatusBadge status={hotStatus.status} icon={hotStatus.icon} className="px-3 py-1" />
                                             )}
                                         </div>
                                     </TableCell>
@@ -277,16 +265,10 @@ export function EmployeeList({ employees, onRefresh }: EmployeeListProps) {
                                                     onClick={() => router.push(coldStatus.url)}
                                                     className="h-auto p-0 hover:bg-transparent"
                                                 >
-                                                    <Badge className={`${coldStatus.color} flex items-center gap-1.5 px-3 py-1 cursor-pointer hover:opacity-80 transition-opacity`}>
-                                                        {coldStatus.icon}
-                                                        {coldStatus.label}
-                                                    </Badge>
+                                                    <StatusBadge status={coldStatus.status} icon={coldStatus.icon} className="px-3 py-1 cursor-pointer hover:opacity-80 transition-opacity" />
                                                 </Button>
                                             ) : (
-                                                <Badge className={`${coldStatus.color} flex items-center gap-1.5 px-3 py-1`}>
-                                                    {coldStatus.icon}
-                                                    {coldStatus.label}
-                                                </Badge>
+                                                <StatusBadge status={coldStatus.status} icon={coldStatus.icon} className="px-3 py-1" />
                                             )}
                                             {coldStatus.description && (
                                                 <span className="text-xs text-muted-foreground">
@@ -387,16 +369,10 @@ export function EmployeeList({ employees, onRefresh }: EmployeeListProps) {
                                             onClick={() => router.push(hotStatus.url)}
                                             className="h-auto p-0 hover:bg-transparent w-full justify-start"
                                         >
-                                            <Badge className={`${hotStatus.color} flex items-center gap-1.5 px-3 py-1.5 cursor-pointer hover:opacity-80 transition-opacity w-full justify-center`}>
-                                                {hotStatus.icon}
-                                                {hotStatus.label}
-                                            </Badge>
+                                            <StatusBadge status={hotStatus.status} icon={hotStatus.icon} className="px-3 py-1.5 cursor-pointer hover:opacity-80 transition-opacity w-full justify-center" />
                                         </Button>
                                     ) : (
-                                        <Badge className={`${hotStatus.color} flex items-center gap-1.5 px-3 py-1.5 w-full justify-center`}>
-                                            {hotStatus.icon}
-                                            {hotStatus.label}
-                                        </Badge>
+                                        <StatusBadge status={hotStatus.status} icon={hotStatus.icon} className="px-3 py-1.5 w-full justify-center" />
                                     )}
                                 </div>
 
@@ -411,16 +387,10 @@ export function EmployeeList({ employees, onRefresh }: EmployeeListProps) {
                                             onClick={() => router.push(coldStatus.url)}
                                             className="h-auto p-0 hover:bg-transparent w-full justify-start"
                                         >
-                                            <Badge className={`${coldStatus.color} flex items-center gap-1.5 px-3 py-1.5 cursor-pointer hover:opacity-80 transition-opacity w-full justify-center`}>
-                                                {coldStatus.icon}
-                                                {coldStatus.label}
-                                            </Badge>
+                                            <StatusBadge status={coldStatus.status} icon={coldStatus.icon} className="px-3 py-1.5 cursor-pointer hover:opacity-80 transition-opacity w-full justify-center" />
                                         </Button>
                                     ) : (
-                                        <Badge className={`${coldStatus.color} flex items-center gap-1.5 px-3 py-1.5 w-full justify-center`}>
-                                            {coldStatus.icon}
-                                            {coldStatus.label}
-                                        </Badge>
+                                        <StatusBadge status={coldStatus.status} icon={coldStatus.icon} className="px-3 py-1.5 w-full justify-center" />
                                     )}
                                     {coldStatus.description && (
                                         <p className="text-xs text-muted-foreground mt-1 text-center">

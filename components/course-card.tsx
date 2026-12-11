@@ -5,31 +5,16 @@ import { format } from 'date-fns';
 import { es } from 'date-fns/locale';
 import { BookOpen, Calendar, Clock, ChevronRight } from 'lucide-react';
 import { Card } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
 import { Course } from '@/types/database';
+import { StatusBadge } from '@/components/status-badge';
+import { getCourseStatus } from '@/lib/status-presentation';
 
 interface CourseCardProps {
   course: Course;
 }
 
-const statusConfig: Record<string, { label: string; className: string }> = {
-  draft: {
-    label: 'Borrador',
-    className: 'bg-muted text-muted-foreground',
-  },
-  active: {
-    label: 'En Curso',
-    className: 'bg-[#379777] text-white',
-  },
-  closed: {
-    label: 'Finalizado',
-    className: 'bg-[#B43F3F] text-white',
-  },
-};
-
 export function CourseCard({ course }: CourseCardProps) {
   const router = useRouter();
-  const status = statusConfig[course.status] || statusConfig.active;
 
   return (
     <Card
@@ -47,9 +32,7 @@ export function CourseCard({ course }: CourseCardProps) {
               <h3 className="text-xl font-semibold text-foreground min-w-0 break-words">
                 {course.name}
               </h3>
-              <Badge className={`${status.className} flex-shrink-0 self-start`}>
-                {status.label}
-              </Badge>
+              <StatusBadge status={getCourseStatus(course.status)} className="flex-shrink-0 self-start" />
             </div>
 
             <div className="flex flex-wrap gap-6 text-sm text-muted-foreground">

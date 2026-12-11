@@ -9,6 +9,8 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { generatePromediosMensualesPdf } from '@/lib/promedios-mensuales-pdf';
 import { PageHeader } from '@/components/page-header';
 import { PageShell } from '@/components/page-shell';
+import { StatusBadge, StatusDot } from '@/components/status-badge';
+import { getSemaforoStatus } from '@/lib/status-presentation';
 
 const MESES = [
   { value: 1, label: 'Enero' },
@@ -44,12 +46,6 @@ interface PromedioPlanta {
   promedio_planta: number;
   num_evaluaciones: number;
   num_empleados: number;
-}
-
-function semaforoColor(pct: number): string {
-  if (pct >= 90) return '#22c55e';
-  if (pct >= 80) return '#FFB433';
-  return '#ef4444';
 }
 
 function fmtPct(n: number): string {
@@ -122,7 +118,8 @@ function SummaryCard({ promedioPlanta, tipo }: SummaryCardProps) {
     );
   }
 
-  const color = semaforoColor(promedioPlanta.promedio_planta);
+  const semaforo = getSemaforoStatus(promedioPlanta.promedio_planta);
+  const color = semaforo.dot;
 
   return (
     <Card className="border border-gray-200 shadow-sm">
@@ -135,10 +132,8 @@ function SummaryCard({ promedioPlanta, tipo }: SummaryCardProps) {
         </div>
         <div>
           <p className="text-sm font-medium text-muted-foreground">{label} — Promedio Planta</p>
-          <p
-            className="text-3xl font-bold mt-0.5 tabular-nums"
-            style={{ color }}
-          >
+          <p className="mt-0.5 flex items-center gap-2 text-3xl font-bold tabular-nums text-ink">
+            <StatusDot color={semaforo.dot} className="h-3 w-3" />
             {fmtPct(promedioPlanta.promedio_planta)}
           </p>
           <p className="text-xs text-muted-foreground mt-1">
@@ -179,7 +174,6 @@ function DetalleTable({ rows }: DetalleTableProps) {
           </thead>
           <tbody>
             {rows.map((row, i) => {
-              const color = semaforoColor(row.promedio_curso);
               const rowBg = i % 2 === 0 ? '#ffffff' : '#f8fafc';
               return (
                 <tr
@@ -196,9 +190,9 @@ function DetalleTable({ rows }: DetalleTableProps) {
                     {row.course_name}
                   </td>
                   <td className="px-4 py-3 border-b border-gray-100 text-center tabular-nums">
-                    <span className="font-semibold" style={{ color }}>
+                    <StatusBadge status={getSemaforoStatus(row.promedio_curso)}>
                       {fmtPct(row.promedio_curso)}
-                    </span>
+                    </StatusBadge>
                   </td>
                 </tr>
               );

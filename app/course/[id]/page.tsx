@@ -4,7 +4,6 @@ import { useState, useEffect } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import { Calendar, Clock, Users, FileText, Trash2, Pencil, ClipboardList } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { EmployeeSearcher } from '@/components/employee-searcher';
 import { EmployeeList } from '@/components/employee-list';
@@ -23,6 +22,8 @@ import { Edit2 } from 'lucide-react';
 import { ConfirmDialog } from '@/components/confirm-dialog';
 import { PageHeader } from '@/components/page-header';
 import { PageShell } from '@/components/page-shell';
+import { StatusBadge } from '@/components/status-badge';
+import { getCourseStatus } from '@/lib/status-presentation';
 
 type Course = { id: string; year_id: string; name: string; duration_hours: number; status: 'draft' | 'active' | 'closed'; start_date?: string | null; end_date?: string | null };
 type TrainingYear = { id: string; year: number };
@@ -241,18 +242,6 @@ export default function CourseDetailPage() {
 
     if (!course || !year) return null;
 
-    const statusColors = {
-        draft: 'bg-slate-100 text-slate-800',
-        active: 'bg-success-soft-bg text-success-soft-text',
-        closed: 'bg-critical-soft-bg text-critical-soft-text',
-    };
-
-    const statusLabels = {
-        draft: 'Borrador',
-        active: 'En Curso',
-        closed: 'Finalizado',
-    };
-
     return (
         <PageShell>
             <PageHeader
@@ -263,9 +252,7 @@ export default function CourseDetailPage() {
                 ]}
                 title={course.name}
                 badge={
-                    <Badge className={statusColors[course.status]}>
-                        {statusLabels[course.status]}
-                    </Badge>
+                    <StatusBadge status={getCourseStatus(course.status)} />
                 }
                 description={`Año ${year.year}`}
                 actions={

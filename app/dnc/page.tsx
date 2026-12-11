@@ -5,27 +5,14 @@ import Link from 'next/link';
 import { FileDown } from 'lucide-react';
 import { useAuth } from '@/contexts/auth-context';
 import { useTrainingYears } from '@/hooks/use-training-years';
-import { COLORES_DETECCION } from '@/lib/detecciones-utils';
 import { generateCalendarioPdf, type CalendarioPdfFila } from '@/lib/calendario-pdf';
 import { PageHeader } from '@/components/page-header';
 import { PageShell } from '@/components/page-shell';
+import { StatusBadge } from '@/components/status-badge';
+import { DETECCION_STATUSES, getDeteccionStatus, getDeteccionStatusByColor } from '@/lib/status-presentation';
 
 const MONTHS = ['ENE', 'FEB', 'MAR', 'ABR', 'MAY', 'JUN', 'JUL', 'AGO', 'SEP', 'OCT', 'NOV', 'DIC'];
 const TOTAL_COLS = 14;
-
-const STATUS_LABELS: Record<string, string> = {
-    '#22c55e': 'Tomado',
-    '#ef4444': 'No tomado',
-    '#FFB433': 'Reprogramado',
-    '#2166be': 'Actualización',
-};
-
-const STATUS_COLORS: Record<string, string> = {
-    tomado: '#22c55e',
-    no_tomado: '#ef4444',
-    reprogramado: '#FFB433',
-    actualizacion: '#2166be',
-};
 
 type CourseRow = {
     id: string;
@@ -169,7 +156,7 @@ export default function DncPage() {
                 dnc_status: c.dnc_status ?? null,
                 dnc_comentario: c.dnc_comentario ?? null,
                 color: c.dnc_status
-                    ? (STATUS_COLORS[c.dnc_status] ?? '#ef4444')
+                    ? (getDeteccionStatus(c.dnc_status)?.dot ?? '#ef4444')
                     : (c.end_date && c.end_date < today ? '#22c55e' : '#ef4444'),
                 _type: 'course' as const,
                 _sortDate: c.start_date || c.date || '9999-12-31',
@@ -235,12 +222,10 @@ export default function DncPage() {
 
     const isEmpty = unifiedRows.length === 0;
 
-    const LEGEND = [
-        { hex: '#22c55e', label: 'Tomado' },
-        { hex: '#ef4444', label: 'No tomado' },
-        { hex: '#FFB433', label: 'Reprogramado' },
-        { hex: '#2166be', label: 'Actualización cada 5 años o cambios de curso' },
-    ];
+    const LEGEND = DETECCION_STATUSES.map(d => ({
+        hex: d.dot,
+        label: d.status === 'actualizacion' ? 'Actualización cada 5 años o cambios de curso' : d.label,
+    }));
 
     const handleExportPdf = async () => {
         if (!selectedYear || isEmpty) return;
@@ -369,6 +354,7 @@ export default function DncPage() {
                                     const rowBg = i % 2 === 0 ? '#ffffff' : '#f8fafc';
                                     if (row._type === 'course') {
                                         const course = row as CourseRow;
+                                        const courseStatus = getDeteccionStatusByColor(course.color);
                                         return (
                                             <tr key={`c-${course.id}`} style={{ background: rowBg }}
                                                 onMouseEnter={e => (e.currentTarget.style.background = '#f1f5f9')}
@@ -407,14 +393,7 @@ export default function DncPage() {
                                                 })}
                                                 <td className="px-2 py-1 border-b border-gray-100" style={{ width: 180 }}>
                                                     <div className="flex flex-col gap-1">
-                                                        {STATUS_LABELS[course.color] && (
-                                                            <span
-                                                                className="text-[10px] px-1.5 py-0.5 rounded-full text-white w-fit font-medium"
-                                                                style={{ background: course.color }}
-                                                            >
-                                                                {STATUS_LABELS[course.color]}
-                                                            </span>
-                                                        )}
+                                                        {courseStatus && <StatusBadge status={courseStatus} />}
                                                         <input
                                                             type="text"
                                                             value={dncComments[course.id] ?? ''}
@@ -430,6 +409,7 @@ export default function DncPage() {
                                         );
                                     } else {
                                         const det = row as DeteccionRow;
+                                        const detStatus = getDeteccionStatusByColor(det.color);
                                         return (
                                             <tr key={`d-${det.id}`} style={{ background: rowBg }}
                                                 onMouseEnter={e => (e.currentTarget.style.background = '#f1f5f9')}
@@ -468,14 +448,7 @@ export default function DncPage() {
                                                 <td className="px-2 py-1 border-b border-gray-100"
                                                     style={{ width: 180 }}>
                                                     <div className="flex flex-col gap-1">
-                                                        {STATUS_LABELS[det.color] && (
-                                                            <span
-                                                                className="text-[10px] px-1.5 py-0.5 rounded-full text-white w-fit font-medium"
-                                                                style={{ background: det.color }}
-                                                            >
-                                                                {STATUS_LABELS[det.color]}
-                                                            </span>
-                                                        )}
+                                                        {detStatus && <StatusBadge status={detStatus} />}
                                                         <input
                                                             type="text"
                                                             value={detComments[det.id] ?? ''}

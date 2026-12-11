@@ -22,6 +22,8 @@ import { useToast } from '@/hooks/use-toast';
 import { useAuth } from '@/contexts/auth-context';
 import { PageHeader } from '@/components/page-header';
 import { PageShell } from '@/components/page-shell';
+import { StatusDot } from '@/components/status-badge';
+import { getDeteccionStatus } from '@/lib/status-presentation';
 
 export default function YearDetailPage() {
   const params = useParams();
@@ -57,15 +59,6 @@ export default function YearDetailPage() {
   const [allDetecciones, setAllDetecciones] = useState<any[]>([]);
   const [detSearch, setDetSearch] = useState('');
   const [createFromDet, setCreateFromDet] = useState<any | null>(null);
-
-  const STATUS_DOTS: Record<string, string> = {
-    tomado: 'bg-green-500', no_tomado: 'bg-red-500',
-    reprogramado: 'bg-yellow-500', actualizacion: 'bg-blue-500',
-  };
-  const STATUS_LABELS: Record<string, string> = {
-    tomado: 'Tomado', no_tomado: 'No tomado',
-    reprogramado: 'Reprogramado', actualizacion: 'Actualización',
-  };
 
   const openDetPicker = () => {
     setDetSearch('');
@@ -544,11 +537,11 @@ export default function YearDetailPage() {
                   className="w-full flex items-center gap-3 p-3 rounded-md border border-transparent hover:border-primary hover:bg-primary-soft transition-colors text-left"
                   onClick={() => selectDeteccion(d)}
                 >
-                  {d.status && <span className={`inline-block w-2.5 h-2.5 rounded-full flex-shrink-0 ${STATUS_DOTS[d.status] ?? 'bg-gray-400'}`} />}
+                  {d.status && <StatusDot color={getDeteccionStatus(d.status)?.dot ?? 'hsl(var(--disabled))'} />}
                   <div className="flex-1 min-w-0">
                     <p className="text-sm font-medium truncate">{d.nombre}</p>
                     <p className="text-xs text-muted-foreground">
-                      {d.status ? STATUS_LABELS[d.status] : 'Sin status'}
+                      {d.status ? getDeteccionStatus(d.status)?.label : 'Sin status'}
                       {d.fecha_programada ? ` · ${fmtDate(d.fecha_programada)}` : ''}
                     </p>
                   </div>

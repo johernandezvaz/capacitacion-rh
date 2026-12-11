@@ -6,12 +6,14 @@ import { Button } from '@/components/ui/button';
 import { useAuth } from '@/contexts/auth-context';
 import { useToast } from '@/hooks/use-toast';
 import { useTrainingYears } from '@/hooks/use-training-years';
-import { STATUS_CONFIG, fmtDate, COLORES_DETECCION } from '@/lib/detecciones-utils';
+import { fmtDate } from '@/lib/detecciones-utils';
 import { DeteccionFormModal } from '@/components/deteccion-form-modal';
 import { EstadoIndividualModal } from '@/components/estado-individual-modal';
 import { generateDeteccionesPdf } from '@/lib/detecciones-pdf';
 import { PageHeader } from '@/components/page-header';
 import { PageShell } from '@/components/page-shell';
+import { StatusBadge } from '@/components/status-badge';
+import { getDeteccionStatus, getDeteccionStatusByColor } from '@/lib/status-presentation';
 
 export { STATUS_CONFIG, fmtDate } from '@/lib/detecciones-utils';
 export type { DeteccionStatus } from '@/lib/detecciones-utils';
@@ -431,23 +433,17 @@ export default function DeteccionesPage() {
                                         {emp.detecciones.map((det, di) => {
                                             const colorActivo = det.emp_color ?? det.color;
                                             const statusActivo = det.emp_status ?? det.status;
-                                            const col = COLORES_DETECCION.find(c => c.hex === colorActivo);
-                                            const sc = statusActivo ? STATUS_CONFIG[statusActivo] : null;
+                                            const colorStatus = getDeteccionStatusByColor(colorActivo);
+                                            const sc = getDeteccionStatus(statusActivo);
+                                            // El color guardado y el status suelen coincidir: en ese caso basta una etiqueta.
+                                            const etiquetas = colorStatus === sc ? [sc] : [colorStatus, sc];
 
                                             return (
                                                 <div key={det._emp_key || det.id}>
                                                     <div className="px-4 py-1.5 flex items-center justify-between bg-surface-soft text-ink">
                                                         <div className="flex items-center gap-2">
-                                                            {col && (
-                                                                <span className="w-2.5 h-2.5 rounded-full flex-shrink-0 inline-block" style={{ background: colorActivo }} />
-                                                            )}
                                                             <span className="text-xs font-semibold text-ink">{det.nombre}</span>
-                                                            {col && (
-                                                                <span className="text-[10px] px-1.5 py-0.5 rounded-full text-ink font-medium" style={{ background: `${colorActivo}99` }}>
-                                                                    {col.label}
-                                                                </span>
-                                                            )}
-                                                            {sc && <span className={`inline-flex items-center gap-1 text-[10px] px-1.5 py-0.5 rounded-full ${sc.bg}`}>{sc.label}</span>}
+                                                            {etiquetas.map((e, i) => e && <StatusBadge key={i} status={e} />)}
                                                             {det.course_id && (
                                                                 <span
                                                                     className="text-[10px] px-1.5 py-0.5 rounded-full font-medium flex items-center gap-1 text-success-soft-text"

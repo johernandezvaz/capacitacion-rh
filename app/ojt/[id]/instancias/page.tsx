@@ -19,16 +19,8 @@ import { fmtDate } from '@/lib/detecciones-utils';
 import { ConfirmDialog } from '@/components/confirm-dialog';
 import { PageHeader } from '@/components/page-header';
 import { PageShell } from '@/components/page-shell';
-
-const STATUS_LABEL: Record<string, string> = {
-  draft: 'Borrador', in_progress: 'En Progreso', completed: 'Completado', locked: 'Bloqueado',
-};
-const STATUS_CLASS: Record<string, string> = {
-  draft: 'bg-muted text-muted-foreground border',
-  in_progress: 'bg-info-soft-bg text-info-soft-text border-info/30',
-  completed: 'bg-success-soft-bg text-success-soft-text border-success/30',
-  locked: 'bg-critical-soft-bg text-critical-soft-text border-destructive/30',
-};
+import { StatusBadge } from '@/components/status-badge';
+import { getOjtInstanceStatus } from '@/lib/status-presentation';
 
 export default function OjtInstanciasPage() {
   const params = useParams();
@@ -160,9 +152,7 @@ export default function OjtInstanciasPage() {
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2 mb-1">
             {inst.status && inst.status !== 'draft' && (
-              <span className={`inline-flex items-center px-2 py-0.5 rounded-sm text-xs font-medium border ${STATUS_CLASS[inst.status] ?? ''}`}>
-                {STATUS_LABEL[inst.status] ?? inst.status}
-              </span>
+              <StatusBadge status={getOjtInstanceStatus(inst.status)} />
             )}
             {inst.average_efectividad != null && (
               <span className="text-xs text-muted-foreground border border-border rounded-sm px-2 py-0.5">

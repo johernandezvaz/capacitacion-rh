@@ -8,12 +8,13 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Badge } from '@/components/ui/badge';
 import { type Employee } from '@/types/database';
 import { useToast } from '@/hooks/use-toast';
-import { STATUS_CONFIG, fmtDate } from '@/lib/detecciones-utils';
+import { fmtDate } from '@/lib/detecciones-utils';
 import { PageHeader } from '@/components/page-header';
 import { PageShell } from '@/components/page-shell';
+import { StatusBadge } from '@/components/status-badge';
+import { getDeteccionStatus } from '@/lib/status-presentation';
 
 export default function EmployeeEditPage({ params }: { params: Promise<{ id: string }> }) {
     const resolvedParams = use(params);
@@ -330,13 +331,13 @@ export default function EmployeeEditPage({ params }: { params: Promise<{ id: str
                                 </thead>
                                 <tbody>
                                     {detecciones.map((d, i) => {
-                                        const cfg = d.status ? STATUS_CONFIG[d.status] : null;
+                                        const cfg = getDeteccionStatus(d.status);
                                         return (
                                             <tr key={d.id} className={`border-b last:border-0 hover:bg-muted/40 transition-colors ${i % 2 === 1 ? 'bg-slate-50/60' : ''}`}>
                                                 <td className="py-3 px-4 text-sm font-medium">{d.nombre}</td>
                                                 <td className="py-3 px-4">
                                                     {cfg ? (
-                                                        <Badge className={cfg.bg}>{cfg.label}</Badge>
+                                                        <StatusBadge status={cfg} />
                                                     ) : (
                                                         <span className="text-muted-foreground text-xs">—</span>
                                                     )}
