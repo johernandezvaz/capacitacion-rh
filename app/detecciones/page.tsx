@@ -438,8 +438,8 @@ export default function DeteccionesPage() {
 
                                             return (
                                                 <div key={det._emp_key || det.id}>
-                                                    <div className="px-4 py-1.5 flex items-center justify-between bg-surface-soft text-ink">
-                                                        <div className="flex items-center gap-2">
+                                                    <div className="px-4 py-1.5 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 bg-surface-soft text-ink">
+                                                        <div className="flex flex-wrap items-center gap-2">
                                                             <span className="text-xs font-semibold text-ink">{det.nombre}</span>
                                                             {etiquetas.map((e, i) => e && <StatusBadge key={i} status={e} />)}
                                                             {det.course_id && (
@@ -456,7 +456,7 @@ export default function DeteccionesPage() {
                                                                 </span>
                                                             )}
                                                         </div>
-                                                        <div className="flex items-center gap-1">
+                                                        <div className="flex flex-wrap items-center gap-1">
                                                             <Button
                                                                 size="sm" variant="ghost"
                                                                 className="h-6 px-2 text-ink-secondary hover:text-ink hover:bg-ink/10 text-[10px] flex items-center gap-1"
