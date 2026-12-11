@@ -10,6 +10,8 @@ import { STATUS_CONFIG, fmtDate, COLORES_DETECCION } from '@/lib/detecciones-uti
 import { DeteccionFormModal } from '@/components/deteccion-form-modal';
 import { EstadoIndividualModal } from '@/components/estado-individual-modal';
 import { generateDeteccionesPdf } from '@/lib/detecciones-pdf';
+import { PageHeader } from '@/components/page-header';
+import { PageShell } from '@/components/page-shell';
 
 export { STATUS_CONFIG, fmtDate } from '@/lib/detecciones-utils';
 export type { DeteccionStatus } from '@/lib/detecciones-utils';
@@ -319,19 +321,12 @@ export default function DeteccionesPage() {
     };
 
     return (
-        <div className="min-h-screen p-4 sm:p-6 lg:p-8 pt-16 lg:pt-8 bg-slate-50">
-            <div className="max-w-7xl mx-auto">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
-                    <div className="flex items-center gap-3">
-                        <div className="flex items-center justify-center w-10 h-10 rounded-full bg-primary-soft">
-                            <ClipboardCheck className="w-5 h-5 text-primary" />
-                        </div>
-                        <div>
-                            <h1 className="text-2xl sm:text-3xl font-bold text-foreground">Detecciones</h1>
-                            <p className="text-muted-foreground text-sm">Necesidades de capacitación por área</p>
-                        </div>
-                    </div>
-                    <div className="flex flex-wrap items-center gap-2">
+        <PageShell>
+            <PageHeader
+                title="Detecciones"
+                description="Necesidades de capacitación por área"
+                actions={
+                    <>
                         {years.length > 0 && (
                             <select value={selectedYearId} onChange={e => setSelectedYearId(e.target.value)}
                                 className="border border-gray-200 rounded-lg px-3 py-2 text-sm bg-white shadow-sm focus:outline-none focus:ring-2 focus:ring-primary">
@@ -360,227 +355,227 @@ export default function DeteccionesPage() {
                                 <Plus className="w-4 h-4 mr-1" />Nueva Detección
                             </Button>
                         )}
-                    </div>
-                </div>
+                    </>
+                }
+            />
 
-                <div className="flex gap-1 border-b border-border mb-6">
-                    <button
-                        onClick={() => setActiveTab('activos')}
-                        className={`px-4 py-2 text-sm font-medium border-b-2 transition-colors ${
-                            activeTab === 'activos'
-                                ? 'border-primary text-primary'
-                                : 'border-transparent text-muted-foreground hover:text-foreground'
-                        }`}
-                    >
-                        Activos
-                    </button>
-                    <button
-                        onClick={() => setActiveTab('bajas')}
-                        className={`px-4 py-2 text-sm font-medium border-b-2 transition-colors ${
-                            activeTab === 'bajas'
-                                ? 'border-primary text-primary'
-                                : 'border-transparent text-muted-foreground hover:text-foreground'
-                        }`}
-                    >
-                        Bajas
-                    </button>
-                </div>
+            <div className="flex gap-1 border-b border-border mb-6">
+                <button
+                    onClick={() => setActiveTab('activos')}
+                    className={`px-4 py-2 text-sm font-medium border-b-2 transition-colors ${
+                        activeTab === 'activos'
+                            ? 'border-primary text-primary'
+                            : 'border-transparent text-muted-foreground hover:text-foreground'
+                    }`}
+                >
+                    Activos
+                </button>
+                <button
+                    onClick={() => setActiveTab('bajas')}
+                    className={`px-4 py-2 text-sm font-medium border-b-2 transition-colors ${
+                        activeTab === 'bajas'
+                            ? 'border-primary text-primary'
+                            : 'border-transparent text-muted-foreground hover:text-foreground'
+                    }`}
+                >
+                    Bajas
+                </button>
+            </div>
 
-                {isLoading ? (
-                    <div className="animate-pulse space-y-4">{[...Array(3)].map((_, i) => <div key={i} className="h-32 bg-muted rounded-lg" />)}</div>
-                ) : filteredGroups.length === 0 ? (
-                    <Card className="border-none shadow-lg">
-                        <CardContent className="py-16 text-center">
-                            <ClipboardCheck className="w-10 h-10 text-muted-foreground mx-auto mb-3 opacity-40" />
-                            <p className="text-muted-foreground text-sm">
-                                {activeTab === 'activos'
-                                    ? `No hay detecciones activas para ${selectedYear?.year}`
-                                    : 'No hay empleados de baja con detecciones registradas'}
-                            </p>
-                            {activeTab === 'activos' && (
-                                <Button onClick={openCreate} className="mt-4">
-                                    <Plus className="w-4 h-4 mr-1" />Nueva Detección
-                                </Button>
-                            )}
-                        </CardContent>
-                    </Card>
-                ) : (
-                    <div className="space-y-8">
-                        {filteredGroups.map(grp => (
-                            <div key={grp.area}>
-                                <div className="rounded-t-lg px-4 py-2.5 flex items-center justify-between bg-ink-button">
-                                    <span className="font-bold text-sm text-white">{grp.area}</span>
-                                    <button
-                                        onClick={() => handleExportAreaPdf(grp)}
-                                        className="flex items-center gap-1.5 text-xs font-medium text-white/80 hover:text-white bg-white/10 hover:bg-white/20 rounded px-2.5 py-1 transition-colors"
-                                        title={`Exportar PDF — ${grp.area}`}
-                                    >
-                                        <FileDown className="w-3.5 h-3.5" />
-                                        Exportar PDF — {grp.area}
-                                    </button>
-                                </div>
-                                <div className="space-y-4 border border-t-0 rounded-b-lg overflow-hidden bg-white">
-                                    {grp.empleados.map((emp, empIdx) => (
-                                        <div key={emp.id}>
-                                            <div className={`px-4 py-2 text-sm font-semibold text-white flex items-center gap-3 ${empIdx % 2 === 0 ? 'bg-ink-button' : 'bg-ink-button'}`}>
-                                                <span>{emp.nombre}</span>
-                                                {activeTab === 'bajas' && (
-                                                    <span className="inline-flex items-center px-1.5 py-0.5 rounded-sm text-[10px] font-medium bg-gray-200 text-gray-600 ml-2">
-                                                        Baja
-                                                    </span>
-                                                )}
-                                                <span className="font-normal opacity-75">· {emp.puesto}</span>
-                                            </div>
+            {isLoading ? (
+                <div className="animate-pulse space-y-4">{[...Array(3)].map((_, i) => <div key={i} className="h-32 bg-muted rounded-lg" />)}</div>
+            ) : filteredGroups.length === 0 ? (
+                <Card className="border-none shadow-lg">
+                    <CardContent className="py-16 text-center">
+                        <ClipboardCheck className="w-10 h-10 text-muted-foreground mx-auto mb-3 opacity-40" />
+                        <p className="text-muted-foreground text-sm">
+                            {activeTab === 'activos'
+                                ? `No hay detecciones activas para ${selectedYear?.year}`
+                                : 'No hay empleados de baja con detecciones registradas'}
+                        </p>
+                        {activeTab === 'activos' && (
+                            <Button onClick={openCreate} className="mt-4">
+                                <Plus className="w-4 h-4 mr-1" />Nueva Detección
+                            </Button>
+                        )}
+                    </CardContent>
+                </Card>
+            ) : (
+                <div className="space-y-8">
+                    {filteredGroups.map(grp => (
+                        <div key={grp.area}>
+                            <div className="rounded-t-lg px-4 py-2.5 flex items-center justify-between bg-ink-button">
+                                <span className="font-bold text-sm text-white">{grp.area}</span>
+                                <button
+                                    onClick={() => handleExportAreaPdf(grp)}
+                                    className="flex items-center gap-1.5 text-xs font-medium text-white/80 hover:text-white bg-white/10 hover:bg-white/20 rounded px-2.5 py-1 transition-colors"
+                                    title={`Exportar PDF — ${grp.area}`}
+                                >
+                                    <FileDown className="w-3.5 h-3.5" />
+                                    Exportar PDF — {grp.area}
+                                </button>
+                            </div>
+                            <div className="space-y-4 border border-t-0 rounded-b-lg overflow-hidden bg-white">
+                                {grp.empleados.map((emp, empIdx) => (
+                                    <div key={emp.id}>
+                                        <div className={`px-4 py-2 text-sm font-semibold text-white flex items-center gap-3 ${empIdx % 2 === 0 ? 'bg-ink-button' : 'bg-ink-button'}`}>
+                                            <span>{emp.nombre}</span>
+                                            {activeTab === 'bajas' && (
+                                                <span className="inline-flex items-center px-1.5 py-0.5 rounded-sm text-[10px] font-medium bg-gray-200 text-gray-600 ml-2">
+                                                    Baja
+                                                </span>
+                                            )}
+                                            <span className="font-normal opacity-75">· {emp.puesto}</span>
+                                        </div>
 
-                                            {emp.detecciones.map((det, di) => {
-                                                const colorActivo = det.emp_color ?? det.color;
-                                                const statusActivo = det.emp_status ?? det.status;
-                                                const col = COLORES_DETECCION.find(c => c.hex === colorActivo);
-                                                const sc = statusActivo ? STATUS_CONFIG[statusActivo] : null;
+                                        {emp.detecciones.map((det, di) => {
+                                            const colorActivo = det.emp_color ?? det.color;
+                                            const statusActivo = det.emp_status ?? det.status;
+                                            const col = COLORES_DETECCION.find(c => c.hex === colorActivo);
+                                            const sc = statusActivo ? STATUS_CONFIG[statusActivo] : null;
 
-                                                return (
-                                                    <div key={det._emp_key || det.id}>
-                                                        <div className="px-4 py-1.5 flex items-center justify-between bg-surface-soft text-ink">
-                                                            <div className="flex items-center gap-2">
-                                                                {col && (
-                                                                    <span className="w-2.5 h-2.5 rounded-full flex-shrink-0 inline-block" style={{ background: colorActivo }} />
-                                                                )}
-                                                                <span className="text-xs font-semibold text-ink">{det.nombre}</span>
-                                                                {col && (
-                                                                    <span className="text-[10px] px-1.5 py-0.5 rounded-full text-ink font-medium" style={{ background: `${colorActivo}99` }}>
-                                                                        {col.label}
-                                                                    </span>
-                                                                )}
-                                                                {sc && <span className={`inline-flex items-center gap-1 text-[10px] px-1.5 py-0.5 rounded-full ${sc.bg}`}>{sc.label}</span>}
-                                                                {det.course_id && (
-                                                                    <span
-                                                                        className="text-[10px] px-1.5 py-0.5 rounded-full font-medium flex items-center gap-1 text-success-soft-text"
-                                                                        style={{ background: '#22c55e22', border: '1px solid #22c55e44' }}
-                                                                    >
-                                                                        <svg width="8" height="8" viewBox="0 0 8 8" fill="currentColor">
-                                                                            <circle cx="4" cy="4" r="4"/>
-                                                                        </svg>
-                                                                        📘 {det.course_name && det.course_name.length > 30
-                                                                            ? det.course_name.slice(0, 30) + '...'
-                                                                            : det.course_name}
-                                                                    </span>
-                                                                )}
-                                                            </div>
-                                                            <div className="flex items-center gap-1">
+                                            return (
+                                                <div key={det._emp_key || det.id}>
+                                                    <div className="px-4 py-1.5 flex items-center justify-between bg-surface-soft text-ink">
+                                                        <div className="flex items-center gap-2">
+                                                            {col && (
+                                                                <span className="w-2.5 h-2.5 rounded-full flex-shrink-0 inline-block" style={{ background: colorActivo }} />
+                                                            )}
+                                                            <span className="text-xs font-semibold text-ink">{det.nombre}</span>
+                                                            {col && (
+                                                                <span className="text-[10px] px-1.5 py-0.5 rounded-full text-ink font-medium" style={{ background: `${colorActivo}99` }}>
+                                                                    {col.label}
+                                                                </span>
+                                                            )}
+                                                            {sc && <span className={`inline-flex items-center gap-1 text-[10px] px-1.5 py-0.5 rounded-full ${sc.bg}`}>{sc.label}</span>}
+                                                            {det.course_id && (
+                                                                <span
+                                                                    className="text-[10px] px-1.5 py-0.5 rounded-full font-medium flex items-center gap-1 text-success-soft-text"
+                                                                    style={{ background: '#22c55e22', border: '1px solid #22c55e44' }}
+                                                                >
+                                                                    <svg width="8" height="8" viewBox="0 0 8 8" fill="currentColor">
+                                                                        <circle cx="4" cy="4" r="4"/>
+                                                                    </svg>
+                                                                    📘 {det.course_name && det.course_name.length > 30
+                                                                        ? det.course_name.slice(0, 30) + '...'
+                                                                        : det.course_name}
+                                                                </span>
+                                                            )}
+                                                        </div>
+                                                        <div className="flex items-center gap-1">
+                                                            <Button
+                                                                size="sm" variant="ghost"
+                                                                className="h-6 px-2 text-ink-secondary hover:text-ink hover:bg-ink/10 text-[10px] flex items-center gap-1"
+                                                                title="Editar detección completa"
+                                                                onClick={() => { setConfirmDeleteDet(null); setConfirmRemoveEmp(null); openEdit(det); }}
+                                                            >
+                                                                <Pencil className="w-3 h-3" />
+                                                                Editar
+                                                            </Button>
+
+                                                            {confirmRemoveEmp?.empKey === det._emp_key ? (
+                                                                <div className="flex items-center gap-1">
+                                                                    <button
+                                                                        className="h-6 px-2 text-[10px] rounded bg-warning hover:bg-warning/90 text-warning-foreground font-semibold"
+                                                                        onClick={() => handleRemoveEmpleado(det.id, emp.id, det._emp_key)}
+                                                                    >¿Quitar?</button>
+                                                                    <button
+                                                                        className="h-6 px-2 text-[10px] rounded bg-ink/10 hover:bg-ink/20 text-ink"
+                                                                        onClick={() => setConfirmRemoveEmp(null)}
+                                                                    >Cancelar</button>
+                                                                </div>
+                                                            ) : (
                                                                 <Button
                                                                     size="sm" variant="ghost"
-                                                                    className="h-6 px-2 text-ink-secondary hover:text-ink hover:bg-ink/10 text-[10px] flex items-center gap-1"
-                                                                    title="Editar detección completa"
-                                                                    onClick={() => { setConfirmDeleteDet(null); setConfirmRemoveEmp(null); openEdit(det); }}
+                                                                    className="h-6 px-2 text-ink-secondary hover:text-warning hover:bg-ink/10 text-[10px] flex items-center gap-1"
+                                                                    title={`Quitar ${emp.nombre} de esta detección`}
+                                                                    onClick={() => { setConfirmDeleteDet(null); setConfirmRemoveEmp({ detId: det.id, empId: emp.id, empKey: det._emp_key }); }}
                                                                 >
-                                                                    <Pencil className="w-3 h-3" />
-                                                                    Editar
+                                                                    <UserMinus className="w-3 h-3" />
+                                                                    Quitar empleado
                                                                 </Button>
+                                                            )}
 
-                                                                {confirmRemoveEmp?.empKey === det._emp_key ? (
-                                                                    <div className="flex items-center gap-1">
-                                                                        <button
-                                                                            className="h-6 px-2 text-[10px] rounded bg-warning hover:bg-warning/90 text-warning-foreground font-semibold"
-                                                                            onClick={() => handleRemoveEmpleado(det.id, emp.id, det._emp_key)}
-                                                                        >¿Quitar?</button>
-                                                                        <button
-                                                                            className="h-6 px-2 text-[10px] rounded bg-ink/10 hover:bg-ink/20 text-ink"
-                                                                            onClick={() => setConfirmRemoveEmp(null)}
-                                                                        >Cancelar</button>
-                                                                    </div>
-                                                                ) : (
-                                                                    <Button
-                                                                        size="sm" variant="ghost"
-                                                                        className="h-6 px-2 text-ink-secondary hover:text-warning hover:bg-ink/10 text-[10px] flex items-center gap-1"
-                                                                        title={`Quitar ${emp.nombre} de esta detección`}
-                                                                        onClick={() => { setConfirmDeleteDet(null); setConfirmRemoveEmp({ detId: det.id, empId: emp.id, empKey: det._emp_key }); }}
-                                                                    >
-                                                                        <UserMinus className="w-3 h-3" />
-                                                                        Quitar empleado
-                                                                    </Button>
-                                                                )}
-
-                                                                {confirmDeleteDet === det.id ? (
-                                                                    <div className="flex items-center gap-1">
-                                                                        <button
-                                                                            className="h-6 px-2 text-[10px] rounded bg-destructive hover:bg-destructive/90 text-destructive-foreground font-semibold"
-                                                                            onClick={() => handleDeleteDeteccion(det.id)}
-                                                                        >¿Eliminar?</button>
-                                                                        <button
-                                                                            className="h-6 px-2 text-[10px] rounded bg-ink/10 hover:bg-ink/20 text-ink"
-                                                                            onClick={() => setConfirmDeleteDet(null)}
-                                                                        >Cancelar</button>
-                                                                    </div>
-                                                                ) : (
-                                                                    <Button
-                                                                        size="sm" variant="ghost"
-                                                                        className="h-6 px-2 text-ink-secondary hover:text-destructive hover:bg-ink/10 text-[10px] flex items-center gap-1"
-                                                                        title="Eliminar detección completa"
-                                                                        onClick={() => { setConfirmRemoveEmp(null); setConfirmDeleteDet(det.id); }}
-                                                                    >
-                                                                        <Trash2 className="w-3 h-3" />
-                                                                        Eliminar
-                                                                    </Button>
-                                                                )}
-                                                            </div>
-                                                        </div>
-
-                                                        <div className="overflow-x-auto">
-                                                            <table className="w-full text-xs">
-                                                                <thead>
-                                                                    <tr className="border-b bg-slate-50">
-                                                                        {CB_COLS.map(c => (
-                                                                            <th key={c.key} className="text-center py-2 px-2 font-semibold text-ink-button whitespace-nowrap">{c.label}</th>
-                                                                        ))}
-                                                                        <th className="text-right py-2 px-3 font-semibold text-ink-button">Estado</th>
-                                                                    </tr>
-                                                                </thead>
-                                                                <tbody>
-                                                                    {(() => {
-                                                                        const emp_color = det.emp_color ?? det.color;
-                                                                        const rowColor = getRowColor(emp_color);
-                                                                        return (
-                                                                            <tr style={{ background: rowColor.bg, color: rowColor.text, fontWeight: 'bold' }}>
-                                                                                <td className="py-2 px-2 text-center font-semibold">{det.inst_interno ? '✓' : '—'}</td>
-                                                                                <td className="py-2 px-2 text-center font-semibold">{det.inst_externo ? '✓' : '—'}</td>
-                                                                                <td className="py-2 px-2 text-center">{det.proveedor_sugerido || '—'}</td>
-                                                                                <td className="py-2 px-2 text-center">{det.costo != null ? `$${det.costo}` : '—'}</td>
-                                                                                {(['desarrollo_personal', 'habilidades_blandas', 'prevencion_riesgos', 'habilidades_tecnicas'] as const).map(k => (
-                                                                                    <td key={k} className={`py-2 px-2 text-center font-semibold ${det[k] ? 'text-success' : 'opacity-60'}`}>
-                                                                                        {det[k] ? '✓' : '—'}
-                                                                                    </td>
-                                                                                ))}
-                                                                                <td className="py-2 px-2 text-center">{fmtDate(det.fecha_programada)}</td>
-                                                                                <td className="py-2 px-2 text-center">{fmtDate(det.fecha_real)}</td>
-                                                                                <td className="py-2 px-2 text-center">{det.duration_hours != null ? `${det.duration_hours}h` : '—'}</td>
-                                                                                <td className="py-2 px-3 text-right">
-                                                                                    <Button
-                                                                                        size="sm" variant="ghost"
-                                                                                        className="h-7 px-2 hover:bg-black/10"
-                                                                                        style={{ color: rowColor.text }}
-                                                                                        title={`Estado de ${emp.nombre} — ${det.nombre}`}
-                                                                                        onClick={() => openEstadoIndividual(emp, det)}
-                                                                                    >
-                                                                                        <PencilLine className="w-3.5 h-3.5" />
-                                                                                    </Button>
-                                                                                </td>
-                                                                            </tr>
-                                                                        );
-                                                                    })()}
-                                                                </tbody>
-                                                            </table>
+                                                            {confirmDeleteDet === det.id ? (
+                                                                <div className="flex items-center gap-1">
+                                                                    <button
+                                                                        className="h-6 px-2 text-[10px] rounded bg-destructive hover:bg-destructive/90 text-destructive-foreground font-semibold"
+                                                                        onClick={() => handleDeleteDeteccion(det.id)}
+                                                                    >¿Eliminar?</button>
+                                                                    <button
+                                                                        className="h-6 px-2 text-[10px] rounded bg-ink/10 hover:bg-ink/20 text-ink"
+                                                                        onClick={() => setConfirmDeleteDet(null)}
+                                                                    >Cancelar</button>
+                                                                </div>
+                                                            ) : (
+                                                                <Button
+                                                                    size="sm" variant="ghost"
+                                                                    className="h-6 px-2 text-ink-secondary hover:text-destructive hover:bg-ink/10 text-[10px] flex items-center gap-1"
+                                                                    title="Eliminar detección completa"
+                                                                    onClick={() => { setConfirmRemoveEmp(null); setConfirmDeleteDet(det.id); }}
+                                                                >
+                                                                    <Trash2 className="w-3 h-3" />
+                                                                    Eliminar
+                                                                </Button>
+                                                            )}
                                                         </div>
                                                     </div>
-                                                );
-                                            })}
-                                        </div>
-                                    ))}
-                                </div>
+
+                                                    <div className="overflow-x-auto">
+                                                        <table className="w-full text-xs">
+                                                            <thead>
+                                                                <tr className="border-b bg-slate-50">
+                                                                    {CB_COLS.map(c => (
+                                                                        <th key={c.key} className="text-center py-2 px-2 font-semibold text-ink-button whitespace-nowrap">{c.label}</th>
+                                                                    ))}
+                                                                    <th className="text-right py-2 px-3 font-semibold text-ink-button">Estado</th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody>
+                                                                {(() => {
+                                                                    const emp_color = det.emp_color ?? det.color;
+                                                                    const rowColor = getRowColor(emp_color);
+                                                                    return (
+                                                                        <tr style={{ background: rowColor.bg, color: rowColor.text, fontWeight: 'bold' }}>
+                                                                            <td className="py-2 px-2 text-center font-semibold">{det.inst_interno ? '✓' : '—'}</td>
+                                                                            <td className="py-2 px-2 text-center font-semibold">{det.inst_externo ? '✓' : '—'}</td>
+                                                                            <td className="py-2 px-2 text-center">{det.proveedor_sugerido || '—'}</td>
+                                                                            <td className="py-2 px-2 text-center">{det.costo != null ? `$${det.costo}` : '—'}</td>
+                                                                            {(['desarrollo_personal', 'habilidades_blandas', 'prevencion_riesgos', 'habilidades_tecnicas'] as const).map(k => (
+                                                                                <td key={k} className={`py-2 px-2 text-center font-semibold ${det[k] ? 'text-success' : 'opacity-60'}`}>
+                                                                                    {det[k] ? '✓' : '—'}
+                                                                                </td>
+                                                                            ))}
+                                                                            <td className="py-2 px-2 text-center">{fmtDate(det.fecha_programada)}</td>
+                                                                            <td className="py-2 px-2 text-center">{fmtDate(det.fecha_real)}</td>
+                                                                            <td className="py-2 px-2 text-center">{det.duration_hours != null ? `${det.duration_hours}h` : '—'}</td>
+                                                                            <td className="py-2 px-3 text-right">
+                                                                                <Button
+                                                                                    size="sm" variant="ghost"
+                                                                                    className="h-7 px-2 hover:bg-black/10"
+                                                                                    style={{ color: rowColor.text }}
+                                                                                    title={`Estado de ${emp.nombre} — ${det.nombre}`}
+                                                                                    onClick={() => openEstadoIndividual(emp, det)}
+                                                                                >
+                                                                                    <PencilLine className="w-3.5 h-3.5" />
+                                                                                </Button>
+                                                                            </td>
+                                                                        </tr>
+                                                                    );
+                                                                })()}
+                                                            </tbody>
+                                                        </table>
+                                                    </div>
+                                                </div>
+                                            );
+                                        })}
+                                    </div>
+                                ))}
                             </div>
-                        ))}
-                    </div>
-                )}
-            </div>
+                        </div>
+                    ))}
+                </div>
+            )}
 
             <DeteccionFormModal
                 open={modalOpen}
@@ -602,6 +597,6 @@ export default function DeteccionesPage() {
                 currentColor={estadoModal.currentColor}
                 onSaved={handleEstadoSaved}
             />
-        </div>
+        </PageShell>
     );
 }
