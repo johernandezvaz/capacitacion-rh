@@ -323,18 +323,18 @@ export default function DeteccionesPage() {
             <div className="max-w-7xl mx-auto">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
                     <div className="flex items-center gap-3">
-                        <div className="flex items-center justify-center w-10 h-10 rounded-full bg-blue-100">
-                            <ClipboardCheck className="w-5 h-5 text-[#2166be]" />
+                        <div className="flex items-center justify-center w-10 h-10 rounded-full bg-primary-soft">
+                            <ClipboardCheck className="w-5 h-5 text-primary" />
                         </div>
                         <div>
-                            <h1 className="text-2xl sm:text-3xl font-bold text-[#192b52]">Detecciones</h1>
+                            <h1 className="text-2xl sm:text-3xl font-bold text-foreground">Detecciones</h1>
                             <p className="text-muted-foreground text-sm">Necesidades de capacitación por área</p>
                         </div>
                     </div>
                     <div className="flex flex-wrap items-center gap-2">
                         {years.length > 0 && (
                             <select value={selectedYearId} onChange={e => setSelectedYearId(e.target.value)}
-                                className="border border-gray-200 rounded-lg px-3 py-2 text-sm bg-white shadow-sm focus:outline-none focus:ring-2 focus:ring-[#2166be]">
+                                className="border border-gray-200 rounded-lg px-3 py-2 text-sm bg-white shadow-sm focus:outline-none focus:ring-2 focus:ring-primary">
                                 {years.map(y => <option key={y.id} value={y.id}>{y.year}</option>)}
                             </select>
                         )}
@@ -345,18 +345,18 @@ export default function DeteccionesPage() {
                                 value={searchTerm}
                                 onChange={e => setSearchTerm(e.target.value)}
                                 placeholder="Buscar empleado o detección..."
-                                className="pl-8 pr-3 py-2 text-sm border border-gray-200 rounded-lg bg-white shadow-sm focus:outline-none focus:ring-2 focus:ring-[#2166be] w-56"
+                                className="pl-8 pr-3 py-2 text-sm border border-gray-200 rounded-lg bg-white shadow-sm focus:outline-none focus:ring-2 focus:ring-primary w-56"
                             />
                         </div>
                         {groups.length > 0 && (
                             <select value={filterArea} onChange={e => setFilterArea(e.target.value)}
-                                className="border border-gray-200 rounded-lg px-3 py-2 text-sm bg-white shadow-sm focus:outline-none focus:ring-2 focus:ring-[#2166be]">
+                                className="border border-gray-200 rounded-lg px-3 py-2 text-sm bg-white shadow-sm focus:outline-none focus:ring-2 focus:ring-primary">
                                 <option value="">Todas las áreas</option>
                                 {groups.map(g => <option key={g.area} value={g.area}>{g.area}</option>)}
                             </select>
                         )}
                         {activeTab === 'activos' && (
-                            <Button onClick={openCreate} className="bg-[#2166be] hover:bg-[#1a5299] text-white">
+                            <Button onClick={openCreate}>
                                 <Plus className="w-4 h-4 mr-1" />Nueva Detección
                             </Button>
                         )}
@@ -368,7 +368,7 @@ export default function DeteccionesPage() {
                         onClick={() => setActiveTab('activos')}
                         className={`px-4 py-2 text-sm font-medium border-b-2 transition-colors ${
                             activeTab === 'activos'
-                                ? 'border-[#2166be] text-[#2166be]'
+                                ? 'border-primary text-primary'
                                 : 'border-transparent text-muted-foreground hover:text-foreground'
                         }`}
                     >
@@ -378,7 +378,7 @@ export default function DeteccionesPage() {
                         onClick={() => setActiveTab('bajas')}
                         className={`px-4 py-2 text-sm font-medium border-b-2 transition-colors ${
                             activeTab === 'bajas'
-                                ? 'border-[#2166be] text-[#2166be]'
+                                ? 'border-primary text-primary'
                                 : 'border-transparent text-muted-foreground hover:text-foreground'
                         }`}
                     >
@@ -398,7 +398,7 @@ export default function DeteccionesPage() {
                                     : 'No hay empleados de baja con detecciones registradas'}
                             </p>
                             {activeTab === 'activos' && (
-                                <Button onClick={openCreate} className="mt-4 bg-[#2166be] hover:bg-[#1a5299] text-white">
+                                <Button onClick={openCreate} className="mt-4">
                                     <Plus className="w-4 h-4 mr-1" />Nueva Detección
                                 </Button>
                             )}
@@ -408,7 +408,7 @@ export default function DeteccionesPage() {
                     <div className="space-y-8">
                         {filteredGroups.map(grp => (
                             <div key={grp.area}>
-                                <div className="rounded-t-lg px-4 py-2.5 flex items-center justify-between" style={{ background: '#192b52' }}>
+                                <div className="rounded-t-lg px-4 py-2.5 flex items-center justify-between bg-ink-button">
                                     <span className="font-bold text-sm text-white">{grp.area}</span>
                                     <button
                                         onClick={() => handleExportAreaPdf(grp)}
@@ -422,7 +422,7 @@ export default function DeteccionesPage() {
                                 <div className="space-y-4 border border-t-0 rounded-b-lg overflow-hidden bg-white">
                                     {grp.empleados.map((emp, empIdx) => (
                                         <div key={emp.id}>
-                                            <div className="px-4 py-2 text-sm font-semibold text-white flex items-center gap-3" style={{ background: empIdx % 2 === 0 ? '#0833a2' : '#0833a2' }}>
+                                            <div className={`px-4 py-2 text-sm font-semibold text-white flex items-center gap-3 ${empIdx % 2 === 0 ? 'bg-ink-button' : 'bg-ink-button'}`}>
                                                 <span>{emp.nombre}</span>
                                                 {activeTab === 'bajas' && (
                                                     <span className="inline-flex items-center px-1.5 py-0.5 rounded-sm text-[10px] font-medium bg-gray-200 text-gray-600 ml-2">
@@ -440,22 +440,22 @@ export default function DeteccionesPage() {
 
                                                 return (
                                                     <div key={det._emp_key || det.id}>
-                                                        <div className="px-4 py-1.5 flex items-center justify-between" style={{ background: '#4b5563' }}>
+                                                        <div className="px-4 py-1.5 flex items-center justify-between bg-surface-soft text-ink">
                                                             <div className="flex items-center gap-2">
                                                                 {col && (
                                                                     <span className="w-2.5 h-2.5 rounded-full flex-shrink-0 inline-block" style={{ background: colorActivo }} />
                                                                 )}
-                                                                <span className="text-xs font-semibold text-white">{det.nombre}</span>
+                                                                <span className="text-xs font-semibold text-ink">{det.nombre}</span>
                                                                 {col && (
-                                                                    <span className="text-[10px] px-1.5 py-0.5 rounded-full text-white/90 font-medium" style={{ background: `${colorActivo}99` }}>
+                                                                    <span className="text-[10px] px-1.5 py-0.5 rounded-full text-ink font-medium" style={{ background: `${colorActivo}99` }}>
                                                                         {col.label}
                                                                     </span>
                                                                 )}
                                                                 {sc && <span className={`inline-flex items-center gap-1 text-[10px] px-1.5 py-0.5 rounded-full ${sc.bg}`}>{sc.label}</span>}
                                                                 {det.course_id && (
                                                                     <span
-                                                                        className="text-[10px] px-1.5 py-0.5 rounded-full font-medium flex items-center gap-1"
-                                                                        style={{ background: '#22c55e22', color: '#86efac', border: '1px solid #22c55e44' }}
+                                                                        className="text-[10px] px-1.5 py-0.5 rounded-full font-medium flex items-center gap-1 text-success-soft-text"
+                                                                        style={{ background: '#22c55e22', border: '1px solid #22c55e44' }}
                                                                     >
                                                                         <svg width="8" height="8" viewBox="0 0 8 8" fill="currentColor">
                                                                             <circle cx="4" cy="4" r="4"/>
@@ -469,7 +469,7 @@ export default function DeteccionesPage() {
                                                             <div className="flex items-center gap-1">
                                                                 <Button
                                                                     size="sm" variant="ghost"
-                                                                    className="h-6 px-2 text-white/70 hover:text-white hover:bg-white/10 text-[10px] flex items-center gap-1"
+                                                                    className="h-6 px-2 text-ink-secondary hover:text-ink hover:bg-ink/10 text-[10px] flex items-center gap-1"
                                                                     title="Editar detección completa"
                                                                     onClick={() => { setConfirmDeleteDet(null); setConfirmRemoveEmp(null); openEdit(det); }}
                                                                 >
@@ -480,18 +480,18 @@ export default function DeteccionesPage() {
                                                                 {confirmRemoveEmp?.empKey === det._emp_key ? (
                                                                     <div className="flex items-center gap-1">
                                                                         <button
-                                                                            className="h-6 px-2 text-[10px] rounded bg-orange-500 hover:bg-orange-600 text-white font-semibold"
+                                                                            className="h-6 px-2 text-[10px] rounded bg-warning hover:bg-warning/90 text-warning-foreground font-semibold"
                                                                             onClick={() => handleRemoveEmpleado(det.id, emp.id, det._emp_key)}
                                                                         >¿Quitar?</button>
                                                                         <button
-                                                                            className="h-6 px-2 text-[10px] rounded bg-white/20 hover:bg-white/30 text-white"
+                                                                            className="h-6 px-2 text-[10px] rounded bg-ink/10 hover:bg-ink/20 text-ink"
                                                                             onClick={() => setConfirmRemoveEmp(null)}
                                                                         >Cancelar</button>
                                                                     </div>
                                                                 ) : (
                                                                     <Button
                                                                         size="sm" variant="ghost"
-                                                                        className="h-6 px-2 text-white/70 hover:text-orange-300 hover:bg-white/10 text-[10px] flex items-center gap-1"
+                                                                        className="h-6 px-2 text-ink-secondary hover:text-warning hover:bg-ink/10 text-[10px] flex items-center gap-1"
                                                                         title={`Quitar ${emp.nombre} de esta detección`}
                                                                         onClick={() => { setConfirmDeleteDet(null); setConfirmRemoveEmp({ detId: det.id, empId: emp.id, empKey: det._emp_key }); }}
                                                                     >
@@ -503,18 +503,18 @@ export default function DeteccionesPage() {
                                                                 {confirmDeleteDet === det.id ? (
                                                                     <div className="flex items-center gap-1">
                                                                         <button
-                                                                            className="h-6 px-2 text-[10px] rounded bg-red-500 hover:bg-red-600 text-white font-semibold"
+                                                                            className="h-6 px-2 text-[10px] rounded bg-destructive hover:bg-destructive/90 text-destructive-foreground font-semibold"
                                                                             onClick={() => handleDeleteDeteccion(det.id)}
                                                                         >¿Eliminar?</button>
                                                                         <button
-                                                                            className="h-6 px-2 text-[10px] rounded bg-white/20 hover:bg-white/30 text-white"
+                                                                            className="h-6 px-2 text-[10px] rounded bg-ink/10 hover:bg-ink/20 text-ink"
                                                                             onClick={() => setConfirmDeleteDet(null)}
                                                                         >Cancelar</button>
                                                                     </div>
                                                                 ) : (
                                                                     <Button
                                                                         size="sm" variant="ghost"
-                                                                        className="h-6 px-2 text-white/70 hover:text-red-300 hover:bg-white/10 text-[10px] flex items-center gap-1"
+                                                                        className="h-6 px-2 text-ink-secondary hover:text-destructive hover:bg-ink/10 text-[10px] flex items-center gap-1"
                                                                         title="Eliminar detección completa"
                                                                         onClick={() => { setConfirmRemoveEmp(null); setConfirmDeleteDet(det.id); }}
                                                                     >
@@ -530,9 +530,9 @@ export default function DeteccionesPage() {
                                                                 <thead>
                                                                     <tr className="border-b bg-slate-50">
                                                                         {CB_COLS.map(c => (
-                                                                            <th key={c.key} className="text-center py-2 px-2 font-semibold text-[#192b52] whitespace-nowrap">{c.label}</th>
+                                                                            <th key={c.key} className="text-center py-2 px-2 font-semibold text-ink-button whitespace-nowrap">{c.label}</th>
                                                                         ))}
-                                                                        <th className="text-right py-2 px-3 font-semibold text-[#192b52]">Estado</th>
+                                                                        <th className="text-right py-2 px-3 font-semibold text-ink-button">Estado</th>
                                                                     </tr>
                                                                 </thead>
                                                                 <tbody>
@@ -546,7 +546,7 @@ export default function DeteccionesPage() {
                                                                                 <td className="py-2 px-2 text-center">{det.proveedor_sugerido || '—'}</td>
                                                                                 <td className="py-2 px-2 text-center">{det.costo != null ? `$${det.costo}` : '—'}</td>
                                                                                 {(['desarrollo_personal', 'habilidades_blandas', 'prevencion_riesgos', 'habilidades_tecnicas'] as const).map(k => (
-                                                                                    <td key={k} className={`py-2 px-2 text-center font-semibold ${det[k] ? 'text-green-600' : 'opacity-60'}`}>
+                                                                                    <td key={k} className={`py-2 px-2 text-center font-semibold ${det[k] ? 'text-success' : 'opacity-60'}`}>
                                                                                         {det[k] ? '✓' : '—'}
                                                                                     </td>
                                                                                 ))}
