@@ -383,7 +383,8 @@ export default function EmployeesPage() {
                                                         <input
                                                             ref={areaInputRef}
                                                             type="text"
-                                                            value={editingAreaValue}
+                                                            aria-label="Área"
+                                                                value={editingAreaValue}
                                                             onChange={e => setEditingAreaValue(e.target.value)}
                                                             onBlur={() => saveEditArea(employee.id)}
                                                             onKeyDown={e => handleAreaKeyDown(e, employee.id)}
@@ -494,6 +495,7 @@ export default function EmployeesPage() {
                                                         {editingAreaId === employee.id ? (
                                                             <input
                                                                 type="text"
+                                                                aria-label="Área"
                                                                 value={editingAreaValue}
                                                                 onChange={e => setEditingAreaValue(e.target.value)}
                                                                 onBlur={() => saveEditArea(employee.id)}

@@ -400,6 +400,7 @@ export default function DncPage() {
                                                     {courseStatus && <StatusBadge status={courseStatus} />}
                                                     <input
                                                         type="text"
+                                                        aria-label={`Comentario de ${course.name}`}
                                                         value={dncComments[course.id] ?? ''}
                                                         onChange={e => setDncComments(prev =>
                                                             ({ ...prev, [course.id]: e.target.value }))}
@@ -455,6 +456,7 @@ export default function DncPage() {
                                                     {detStatus && <StatusBadge status={detStatus} />}
                                                     <input
                                                         type="text"
+                                                        aria-label={`Comentario de ${det.nombre}`}
                                                         value={detComments[det.id] ?? ''}
                                                         onChange={e => setDetComments(prev =>
                                                             ({ ...prev, [det.id]: e.target.value }))}

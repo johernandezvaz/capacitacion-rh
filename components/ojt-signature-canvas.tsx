@@ -3,6 +3,7 @@
 import { useRef, useState, useEffect } from 'react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
+import { toast } from '@/hooks/use-toast';
 import { PenLine, Trash2 } from 'lucide-react';
 
 interface OjtSignatureCanvasProps {
@@ -109,7 +110,7 @@ export function OjtSignatureCanvas({ currentUrl, instanceId, fieldKey, onSave, d
       onSave(json.url);
       setOpen(false);
     } catch (err: any) {
-      alert(err.message || 'Error al guardar la firma');
+      toast({ title: err.message || 'Error al guardar la firma', variant: 'destructive' });
     } finally {
       setIsUploading(false);
     }

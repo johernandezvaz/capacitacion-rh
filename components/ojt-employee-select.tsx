@@ -6,6 +6,8 @@ import { Card } from '@/components/ui/card';
 import { Employee } from '@/types/database';
 
 interface OjtEmployeeSelectProps {
+  /** Para asociar la etiqueta del formulario con el campo. */
+  id?: string;
   value: string;
   placeholder?: string;
   onSelect: (employee: Employee | null) => void;
@@ -13,6 +15,7 @@ interface OjtEmployeeSelectProps {
 }
 
 export function OjtEmployeeSelect({
+  id,
   value,
   placeholder = 'Buscar empleado...',
   onSelect,
@@ -61,6 +64,7 @@ export function OjtEmployeeSelect({
   return (
     <div className="relative" ref={containerRef}>
       <Input
+        id={id}
         type="text"
         placeholder={placeholder}
         value={inputValue}
@@ -70,7 +74,8 @@ export function OjtEmployeeSelect({
           if (!e.target.value) onSelect(null);
         }}
         onFocus={() => inputValue.length >= 1 && setShowDropdown(true)}
-        className="h-9 text-sm"
+        
+
       />
       {showDropdown && filtered.length > 0 && (
         <Card className="absolute z-50 w-full mt-1 max-h-60 overflow-auto border shadow-elevation-2">

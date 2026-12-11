@@ -321,9 +321,10 @@ export default function OjtInstanciasPage() {
             <DialogTitle>Agregar Empleado</DialogTitle>
           </DialogHeader>
           <div className="space-y-4 py-2">
-            <div className="space-y-1">
-              <Label className="text-xs text-muted-foreground">Empleado</Label>
+            <div className="space-y-2">
+              <Label htmlFor="nueva-empleado">Empleado</Label>
               <OjtEmployeeSelect
+                id="nueva-empleado"
                 value={newEmployeeLabel}
                 placeholder="Buscar empleado..."
                 employees={employees}
@@ -333,9 +334,10 @@ export default function OjtInstanciasPage() {
                 }}
               />
             </div>
-            <div className="space-y-1">
-              <Label className="text-xs text-muted-foreground">Jefe Directo</Label>
+            <div className="space-y-2">
+              <Label htmlFor="nueva-jefe">Jefe Directo</Label>
               <OjtEmployeeSelect
+                id="nueva-jefe"
                 value={newJefeLabel}
                 placeholder="Buscar jefe directo..."
                 employees={employees}
@@ -345,18 +347,18 @@ export default function OjtInstanciasPage() {
                 }}
               />
             </div>
-            <div className="space-y-1">
-              <Label className="text-xs text-muted-foreground">Nombre (en el registro)</Label>
-              <Input value={newNombre} onChange={e => setNewNombre(e.target.value)} placeholder="Nombre del empleado" className="h-9 text-sm" />
+            <div className="space-y-2">
+              <Label htmlFor="nueva-nombre">Nombre (en el registro)</Label>
+              <Input id="nueva-nombre"  value={newNombre} onChange={e => setNewNombre(e.target.value)} placeholder="Nombre del empleado" />
             </div>
             <div className="grid grid-cols-2 gap-3">
-              <div className="space-y-1">
-                <Label className="text-xs text-muted-foreground">Fecha Inicio</Label>
-                <Input type="date" value={newFechaInicio} onChange={e => setNewFechaInicio(e.target.value)} className="h-9 text-sm" />
+              <div className="space-y-2">
+                <Label htmlFor="nueva-inicio">Fecha Inicio</Label>
+                <Input id="nueva-inicio"  type="date" value={newFechaInicio} onChange={e => setNewFechaInicio(e.target.value)} />
               </div>
-              <div className="space-y-1">
-                <Label className="text-xs text-muted-foreground">Fecha Término</Label>
-                <Input type="date" value={newFechaTermino} onChange={e => setNewFechaTermino(e.target.value)} className="h-9 text-sm" />
+              <div className="space-y-2">
+                <Label htmlFor="nueva-termino">Fecha Término</Label>
+                <Input id="nueva-termino"  type="date" value={newFechaTermino} onChange={e => setNewFechaTermino(e.target.value)} />
               </div>
             </div>
           </div>

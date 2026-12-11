@@ -10,7 +10,7 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { ArrowLeft, Lock, AlertCircle, Download, Link as LinkIcon } from 'lucide-react';
 import { format, isAfter } from 'date-fns';
-import { toast } from 'sonner';
+import { toast } from '@/hooks/use-toast';
 import { PageHeader } from '@/components/page-header';
 import { PageShell } from '@/components/page-shell';
 import { LoadingState } from '@/components/loading-state';
@@ -108,7 +108,7 @@ export default function ColdQuestionnairePage({
             setIsAvailable(availableDate ? isAfter(now, availableDate) : false);
         } catch (error: any) {
             console.error('Error fetching questionnaire:', error);
-            toast.error(error?.message || 'Error al cargar el cuestionario');
+            toast({ title: error?.message || 'Error al cargar el cuestionario', variant: 'destructive' });
         } finally {
             setLoading(false);
         }
@@ -119,7 +119,7 @@ export default function ColdQuestionnairePage({
 
         const evaluatorSignature = signatures.find(s => s.signer_type === 'evaluator');
         if (evaluatorSignature) {
-            toast.error('No se puede modificar después de firmar');
+            toast({ title: 'No se puede modificar después de firmar', variant: 'destructive' });
             return;
         }
 
@@ -135,7 +135,7 @@ export default function ColdQuestionnairePage({
             });
 
             if (!res.ok) {
-                toast.error('Error al guardar la respuesta');
+                toast({ title: 'Error al guardar la respuesta', variant: 'destructive' });
                 return;
             }
 
@@ -148,7 +148,7 @@ export default function ColdQuestionnairePage({
             );
         } catch (error) {
             console.error('Error updating response:', error);
-            toast.error('Error al guardar la respuesta');
+            toast({ title: 'Error al guardar la respuesta', variant: 'destructive' });
         }
     };
 
@@ -176,20 +176,17 @@ export default function ColdQuestionnairePage({
         const allAnswered = responses.every(r => r.percentage_value !== null);
 
         if (!allAnswered) {
-            toast.error('Por favor responda todas las preguntas de evaluación');
+            toast({ title: 'Por favor responda todas las preguntas de evaluación', variant: 'destructive' });
             return false;
         }
 
         if (!observation1.trim()) {
-            toast.error(
-                'Se requiere la observación para poder firmar.',
-                { duration: 5000 }
-            );
+            toast({ title: 'Se requiere la observación para poder firmar.', variant: 'destructive', duration: 5000 });
             return false;
         }
 
         if (!evaluatorName.trim()) {
-            toast.error('Por favor ingrese el nombre del evaluador');
+            toast({ title: 'Por favor ingrese el nombre del evaluador', variant: 'destructive' });
             return false;
         }
 
@@ -222,14 +219,14 @@ export default function ColdQuestionnairePage({
                 throw new Error(errData.error || 'Error al registrar la firma');
             }
 
-            toast.success('Firma del evaluador registrada y cuestionario completado exitosamente');
+            toast({ title: 'Firma del evaluador registrada y cuestionario completado exitosamente' });
 
             setTimeout(() => {
                 router.push(`/course/${questionnaire?.course_participant.course_id}`);
             }, 1500);
         } catch (error: any) {
             console.error('Error signing questionnaire:', error);
-            toast.error(error?.message || 'Error al registrar la firma');
+            toast({ title: error?.message || 'Error al registrar la firma', variant: 'destructive' });
         } finally {
             setSaving(false);
         }
@@ -237,7 +234,7 @@ export default function ColdQuestionnairePage({
 
     const handleDownloadPDF = async () => {
         if (!questionnaire?.submitted_at) {
-            toast.error('El cuestionario debe estar completado para descargar el PDF');
+            toast({ title: 'El cuestionario debe estar completado para descargar el PDF', variant: 'destructive' });
             return;
         }
 
@@ -260,10 +257,10 @@ export default function ColdQuestionnairePage({
             window.URL.revokeObjectURL(url);
             document.body.removeChild(a);
 
-            toast.success('PDF descargado exitosamente');
+            toast({ title: 'PDF descargado exitosamente' });
         } catch (error: any) {
             console.error('Error downloading PDF:', error);
-            toast.error(error.message || 'Error al descargar el PDF');
+            toast({ title: error.message || 'Error al descargar el PDF', variant: 'destructive' });
         } finally {
             setDownloadingPDF(false);
         }
@@ -313,7 +310,7 @@ export default function ColdQuestionnairePage({
                 description={
                     !isAvailable ? (
                         <span className="flex items-center text-warning">
-                            <AlertCircle className="mr-2 h-4 w-4" />
+                            <AlertCircle aria-hidden="true" className="mr-2 h-4 w-4" />
                             Este cuestionario estará disponible hasta el {questionnaire.available_from ? format(new Date(questionnaire.available_from), 'dd/MM/yyyy') : '—'}
                         </span>
                     ) : (
@@ -327,9 +324,9 @@ export default function ColdQuestionnairePage({
                                 const url = `${window.location.origin}/public/questionnaire/${questionnaire.id}`;
                                 if (navigator.clipboard) {
                                     navigator.clipboard.writeText(url).then(() => {
-                                        toast.success('Enlace copiado al portapapeles');
+                                        toast({ title: 'Enlace copiado al portapapeles' });
                                     }).catch(() => {
-                                        toast.error('No se pudo copiar el enlace');
+                                        toast({ title: 'No se pudo copiar el enlace', variant: 'destructive' });
                                     });
                                 } else {
                                     const ta = document.createElement('textarea');
@@ -341,9 +338,9 @@ export default function ColdQuestionnairePage({
                                     ta.select();
                                     try {
                                         document.execCommand('copy');
-                                        toast.success('Enlace copiado al portapapeles');
+                                        toast({ title: 'Enlace copiado al portapapeles' });
                                     } catch {
-                                        toast.error('No se pudo copiar el enlace');
+                                        toast({ title: 'No se pudo copiar el enlace', variant: 'destructive' });
                                     }
                                     document.body.removeChild(ta);
                                 }
@@ -431,8 +428,9 @@ export default function ColdQuestionnairePage({
                 <CardContent className="space-y-6">
                     {responses.map((question) => (
                         <div key={question.id} className="space-y-3">
-                            <Label className="text-base font-semibold">{question.question_text}</Label>
+                            <Label id={`p-${question.id}`} className="text-base font-semibold">{question.question_text}</Label>
                             <RadioGroup
+                                aria-labelledby={`p-${question.id}`}
                                 value={question.percentage_value?.toString() || ''}
                                 onValueChange={(value) => updateResponse(question.question_key, parseInt(value))}
                                 disabled={!canEdit}

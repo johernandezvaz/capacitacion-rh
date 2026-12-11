@@ -6,7 +6,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
 import { FileText, Download, AlertCircle, Search } from 'lucide-react';
-import { toast } from 'sonner';
+import { toast } from '@/hooks/use-toast';
 import { useAuth } from '@/contexts/auth-context';
 import { useTrainingYears } from '@/hooks/use-training-years';
 import { PageHeader } from '@/components/page-header';
@@ -62,7 +62,7 @@ export default function ReportsPage() {
             setReportStatuses(statuses);
         } catch (error) {
             console.error('Error loading courses:', error);
-            toast.error('Error al cargar cursos');
+            toast({ title: 'Error al cargar cursos', variant: 'destructive' });
         } finally {
             setLoading(false);
         }
@@ -92,10 +92,10 @@ export default function ReportsPage() {
             window.URL.revokeObjectURL(url);
             document.body.removeChild(a);
 
-            toast.success(`Reporte ${type === 'hot' ? 'empleado' : 'evaluador'} generado exitosamente`);
+            toast({ title: `Reporte ${type === 'hot' ? 'empleado' : 'evaluador'} generado exitosamente` });
         } catch (error: any) {
             console.error('Error downloading report:', error);
-            toast.error(error.message || 'Error al descargar reporte');
+            toast({ title: error.message || 'Error al descargar reporte', variant: 'destructive' });
         }
     }
 
@@ -205,7 +205,7 @@ export default function ReportsPage() {
                         </div>
                     </div>
                     {searchTerm && (
-                        <p className="text-sm text-muted-foreground mb-6">
+                        <p role="status" className="text-sm text-muted-foreground mb-6">
                             Mostrando {filteredCourses.length} de {courses.length} cursos
                         </p>
                     )}

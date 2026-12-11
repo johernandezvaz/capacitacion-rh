@@ -485,8 +485,8 @@ export function CreateCourseModal({
                   />
                   </div>
 
-                  <div className="space-y-3">
-                    <Label>Tipo de Capacitación</Label>
+                  <div role="group" aria-labelledby="dnc-tipo-label" className="space-y-3">
+                    <Label id="dnc-tipo-label">Tipo de Capacitación</Label>
                     {[
                       { id: 'dnc-desarrollo-personal', label: 'Desarrollo Personal y Académico', value: desarrolloPersonal, setter: setDesarrolloPersonal },
                       { id: 'dnc-habilidades-blandas', label: 'Habilidades Blandas', value: habilidadesBlandas, setter: setHabilidadesBlandas },

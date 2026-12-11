@@ -3,7 +3,6 @@ import type { Metadata } from 'next';
 import { Inter } from 'next/font/google';
 import { ClientLayout } from '@/components/client-layout';
 import { Toaster } from '@/components/ui/toaster';
-import { Toaster as SonnerToaster } from '@/components/ui/sonner';
 
 const inter = Inter({ subsets: ['latin'] });
 
@@ -46,7 +45,6 @@ export default function RootLayout({
           {children}
         </ClientLayout>
         <Toaster />
-        <SonnerToaster richColors position="top-center" />
       </body>
     </html>
   );

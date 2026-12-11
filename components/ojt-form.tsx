@@ -450,28 +450,34 @@ export function OjtForm({ recordId, plantId }: OjtFormProps) {
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           <div className="space-y-1 sm:col-span-2 lg:col-span-3">
-            <Label>
+            <Label htmlFor="ojt-titulo">
               Nombre del Entrenamiento<span aria-hidden="true" className="ml-0.5 text-critical">*</span>
             </Label>
             <Input
+              id="ojt-titulo"
               value={titulo}
+
               onChange={e => setTitulo(e.target.value)}
               placeholder="Nombre del entrenamiento"
             />
           </div>
           <div className="space-y-1">
-            <Label>
+            <Label htmlFor="ojt-puesto">
               Puesto<span aria-hidden="true" className="ml-0.5 text-critical">*</span>
             </Label>
             <Input
+              id="ojt-puesto"
               value={puesto}
+
               onChange={e => setPuesto(e.target.value)}
               placeholder="Puesto de trabajo"
             />
           </div>
           <div className="space-y-1">
-            <Label>Período de Entrenamiento</Label>
+            <Label htmlFor="ojt-periodo">Período de Entrenamiento</Label>
             <Input
+              id="ojt-periodo"
+
               value={periodo}
               onChange={e => setPeriodo(e.target.value)}
               placeholder="Ej: Semana 1–4"
@@ -559,7 +565,8 @@ export function OjtForm({ recordId, plantId }: OjtFormProps) {
                         <div className="flex items-center justify-between gap-2">
                           {section.tipo === 'actividad' ? (
                             <input
-                              className="font-semibold text-foreground bg-transparent border-none outline-none w-full text-xs"
+                              aria-label="Nombre de la actividad"
+                              className="font-semibold text-foreground bg-transparent border-none outline-none w-full text-xs rounded-sm focus-visible:bg-canvas focus-visible:ring-2 focus-visible:ring-ring"
                               value={section.nombre || ''}
                               onChange={e => updateSectionName(section.id, e.target.value)}
                               placeholder="Nombre de la actividad..."
@@ -623,6 +630,7 @@ export function OjtForm({ recordId, plantId }: OjtFormProps) {
                               <td key={col.key} className="border border-hairline-soft px-1 py-0.5">
                                 <div className="flex items-start gap-0.5">
                                   <textarea
+                                    aria-label={col.label}
                                     value={rawVal}
                                     onChange={e => {
                                       e.target.style.height = 'auto';

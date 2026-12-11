@@ -9,7 +9,7 @@ import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Textarea } from '@/components/ui/textarea';
 import { ArrowLeft, Lock, Download, Link as LinkIcon } from 'lucide-react';
 import { format } from 'date-fns';
-import { toast } from 'sonner';
+import { toast } from '@/hooks/use-toast';
 import { Input } from '@/components/ui/input';
 import { PageHeader } from '@/components/page-header';
 import { PageShell } from '@/components/page-shell';
@@ -109,7 +109,7 @@ export default function HotQuestionnairePage({
             }
         } catch (error: any) {
             console.error('Error fetching questionnaire:', error);
-            toast.error(error?.message || 'Error al cargar el cuestionario');
+            toast({ title: error?.message || 'Error al cargar el cuestionario', variant: 'destructive' });
         } finally {
             setLoading(false);
         }
@@ -131,7 +131,7 @@ export default function HotQuestionnairePage({
             });
 
             if (!res.ok) {
-                toast.error('Error al guardar la respuesta');
+                toast({ title: 'Error al guardar la respuesta', variant: 'destructive' });
                 return;
             }
 
@@ -154,7 +154,7 @@ export default function HotQuestionnairePage({
             );
         } catch (error) {
             console.error('Error updating response:', error);
-            toast.error('Error al guardar la respuesta');
+            toast({ title: 'Error al guardar la respuesta', variant: 'destructive' });
         }
     };
 
@@ -163,7 +163,7 @@ export default function HotQuestionnairePage({
         const allEvaluationAnswered = evaluationResponses.every(r => r.percentage_value !== null);
 
         if (!allEvaluationAnswered) {
-            toast.error('Por favor responda todas las preguntas de evaluación');
+            toast({ title: 'Por favor responda todas las preguntas de evaluación', variant: 'destructive' });
             return false;
         }
 
@@ -171,7 +171,7 @@ export default function HotQuestionnairePage({
         const allFeedbackAnswered = feedbackResponses.every(r => r.yes_no_value !== null);
 
         if (!allFeedbackAnswered) {
-            toast.error('Por favor responda todas las preguntas de retroalimentación');
+            toast({ title: 'Por favor responda todas las preguntas de retroalimentación', variant: 'destructive' });
             return false;
         }
 
@@ -179,7 +179,7 @@ export default function HotQuestionnairePage({
         const problemsDetail = responses.find(r => r.question_key === 'problems_detail');
 
         if (hasProblems?.yes_no_value === true && !problemsDetail?.text_value?.trim()) {
-            toast.error('Por favor especifique el problema que debe abordarse');
+            toast({ title: 'Por favor especifique el problema que debe abordarse', variant: 'destructive' });
             return false;
         }
 
@@ -188,7 +188,7 @@ export default function HotQuestionnairePage({
 
     const validateEmployeeForm = () => {
         if (!employeeName.trim()) {
-            toast.error('Por favor ingrese su nombre para firmar');
+            toast({ title: 'Por favor ingrese su nombre para firmar', variant: 'destructive' });
             return false;
         }
         return true;
@@ -220,14 +220,14 @@ export default function HotQuestionnairePage({
                 throw new Error(errData.error || 'Error al enviar la firma');
             }
 
-            toast.success('Cuestionario firmado y enviado exitosamente');
+            toast({ title: 'Cuestionario firmado y enviado exitosamente' });
 
             setTimeout(() => {
                 router.push(`/course/${questionnaire?.course_participant.course_id}`);
             }, 1500);
         } catch (error: any) {
             console.error('Error submitting questionnaire:', error);
-            toast.error(error?.message || 'Error al enviar el cuestionario');
+            toast({ title: error?.message || 'Error al enviar el cuestionario', variant: 'destructive' });
         } finally {
             setSaving(false);
         }
@@ -235,7 +235,7 @@ export default function HotQuestionnairePage({
 
     const handleDownloadPDF = async () => {
         if (!questionnaire?.submitted_at) {
-            toast.error('El cuestionario debe estar completado para descargar el PDF');
+            toast({ title: 'El cuestionario debe estar completado para descargar el PDF', variant: 'destructive' });
             return;
         }
 
@@ -258,10 +258,10 @@ export default function HotQuestionnairePage({
             window.URL.revokeObjectURL(url);
             document.body.removeChild(a);
 
-            toast.success('PDF descargado exitosamente');
+            toast({ title: 'PDF descargado exitosamente' });
         } catch (error: any) {
             console.error('Error downloading PDF:', error);
-            toast.error(error.message || 'Error al descargar el PDF');
+            toast({ title: error.message || 'Error al descargar el PDF', variant: 'destructive' });
         } finally {
             setDownloadingPDF(false);
         }
@@ -317,9 +317,9 @@ export default function HotQuestionnairePage({
                                 const url = `${window.location.origin}/public/questionnaire/${questionnaire.id}`;
                                 if (navigator.clipboard) {
                                     navigator.clipboard.writeText(url).then(() => {
-                                        toast.success('Enlace copiado al portapapeles');
+                                        toast({ title: 'Enlace copiado al portapapeles' });
                                     }).catch(() => {
-                                        toast.error('No se pudo copiar el enlace');
+                                        toast({ title: 'No se pudo copiar el enlace', variant: 'destructive' });
                                     });
                                 } else {
                                     const ta = document.createElement('textarea');
@@ -331,9 +331,9 @@ export default function HotQuestionnairePage({
                                     ta.select();
                                     try {
                                         document.execCommand('copy');
-                                        toast.success('Enlace copiado al portapapeles');
+                                        toast({ title: 'Enlace copiado al portapapeles' });
                                     } catch {
-                                        toast.error('No se pudo copiar el enlace');
+                                        toast({ title: 'No se pudo copiar el enlace', variant: 'destructive' });
                                     }
                                     document.body.removeChild(ta);
                                 }
@@ -417,8 +417,9 @@ export default function HotQuestionnairePage({
                 <CardContent className="space-y-6">
                     {evaluationQuestions.map((q) => (
                         <div key={q.id} className="space-y-3">
-                            <Label className="text-base font-semibold">{q.question_text}</Label>
+                            <Label id={`p-${q.id}`} className="text-base font-semibold">{q.question_text}</Label>
                             <RadioGroup
+                                aria-labelledby={`p-${q.id}`}
                                 disabled={isLocked}
                                 value={q.percentage_value?.toString() || ''}
                                 onValueChange={(val) => updateResponse(q.question_key, parseInt(val), 'percentage')}
@@ -450,8 +451,9 @@ export default function HotQuestionnairePage({
                         if (q.response_type === 'yes_no') {
                             return (
                                 <div key={q.id} className="space-y-3">
-                                    <Label className="text-base font-semibold">{q.question_text}</Label>
+                                    <Label id={`p-${q.id}`} className="text-base font-semibold">{q.question_text}</Label>
                                     <RadioGroup
+                                        aria-labelledby={`p-${q.id}`}
                                         disabled={isLocked}
                                         value={q.yes_no_value === null ? '' : q.yes_no_value ? 'true' : 'false'}
                                         onValueChange={(val) => updateResponse(q.question_key, val === 'true', 'yes_no')}
@@ -476,8 +478,9 @@ export default function HotQuestionnairePage({
 
                         return (
                             <div key={q.id} className="space-y-3">
-                                <Label className="text-base font-semibold">{q.question_text}</Label>
+                                <Label id={`p-${q.id}`} className="text-base font-semibold">{q.question_text}</Label>
                                 <Textarea
+                                    aria-labelledby={`p-${q.id}`}
                                     disabled={isLocked}
                                     value={q.text_value || ''}
                                     onChange={(e) => updateResponse(q.question_key, e.target.value, 'text')}
@@ -490,8 +493,9 @@ export default function HotQuestionnairePage({
 
                     {/* Comentarios adicionales */}
                     <div className="space-y-3">
-                        <Label className="text-base font-semibold">Comentarios adicionales</Label>
+                        <Label htmlFor="comentarios-adicionales" className="text-base font-semibold">Comentarios adicionales</Label>
                         <Textarea
+                            id="comentarios-adicionales"
                             disabled={isLocked}
                             value={additionalComments}
                             onChange={(e) => setAdditionalComments(e.target.value)}

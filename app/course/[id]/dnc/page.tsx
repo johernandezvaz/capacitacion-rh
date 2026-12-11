@@ -364,8 +364,8 @@ export default function CourseDncPage() {
                         </div>
 
                         <div className="sm:col-span-2 space-y-2">
-                            <Label>Tipo de Capacitación</Label>
-                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+                            <Label id="dnc-tipo-label">Tipo de Capacitación</Label>
+<div role="group" aria-labelledby="dnc-tipo-label" className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
                                 {checkboxFields.map(({ key, label }) => (
                                     <label key={key} className="flex items-center gap-2.5 cursor-pointer group">
                                         <input

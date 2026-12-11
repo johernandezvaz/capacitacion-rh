@@ -233,8 +233,9 @@ export function OjtInstanceForm({ instanceId, templateId, plantId: propPlantId, 
       }
     } catch (err) {
       console.error('Error saving instance entry field:', err);
+      toast({ title: 'Error', description: 'No se pudo guardar el cambio', variant: 'destructive' });
     }
-  }, [groups, instanceApiUrl]);
+  }, [groups, instanceApiUrl, toast]);
 
   const updateRowLocal = (gIdx: number, rIdx: number, field: string, value: string | null) =>
     setGroups(prev => prev.map((g, gi) => gi !== gIdx ? g : {
@@ -274,6 +275,7 @@ export function OjtInstanceForm({ instanceId, templateId, plantId: propPlantId, 
       }
     } catch (err) {
       console.error('Error guardando firma responsable:', err);
+      toast({ title: 'Error', description: 'No se pudo guardar la firma del responsable', variant: 'destructive' });
     }
   };
 
@@ -309,6 +311,7 @@ export function OjtInstanceForm({ instanceId, templateId, plantId: propPlantId, 
       }
     } catch (err) {
       console.error('Error guardando firma empleado:', err);
+      toast({ title: 'Error', description: 'No se pudo guardar la firma del empleado', variant: 'destructive' });
     }
   };
 
@@ -366,6 +369,7 @@ export function OjtInstanceForm({ instanceId, templateId, plantId: propPlantId, 
       }
     } catch (err) {
       console.error('Error guardando firma de liberación:', err);
+      toast({ title: 'Error', description: 'No se pudo guardar la firma de liberación', variant: 'destructive' });
     }
   };
 
@@ -393,6 +397,7 @@ export function OjtInstanceForm({ instanceId, templateId, plantId: propPlantId, 
       }
     } catch (err) {
       console.error('Error guardando firma de liberación:', err);
+      toast({ title: 'Error', description: 'No se pudo guardar la firma de liberación', variant: 'destructive' });
     }
   };
 
@@ -478,8 +483,9 @@ export function OjtInstanceForm({ instanceId, templateId, plantId: propPlantId, 
         <h2 className="text-section-title text-ink mb-4 pb-2 border-b border-hairline-soft">Datos del Empleado</h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <div className="space-y-1">
-            <Label>Empleado</Label>
-            <OjtEmployeeSelect
+            <Label htmlFor="inst-empleado">Empleado</Label>
+              <OjtEmployeeSelect
+                id="inst-empleado"
               value={employeeLabel}
               placeholder="Buscar empleado..."
               employees={employees}
@@ -490,8 +496,9 @@ export function OjtInstanceForm({ instanceId, templateId, plantId: propPlantId, 
             />
           </div>
           <div className="space-y-1">
-            <Label>Jefe Directo</Label>
-            <OjtEmployeeSelect
+            <Label htmlFor="inst-jefe">Jefe Directo</Label>
+              <OjtEmployeeSelect
+                id="inst-jefe"
               value={jefeDirectoLabel}
               placeholder="Buscar jefe directo..."
               employees={employees}
@@ -502,16 +509,16 @@ export function OjtInstanceForm({ instanceId, templateId, plantId: propPlantId, 
             />
           </div>
           <div className="space-y-1">
-            <Label>Nombre</Label>
-            <Input value={nombre} onChange={e => setNombre(e.target.value)} placeholder="Nombre completo" className="h-9 text-sm" />
+            <Label htmlFor="inst-nombre">Nombre</Label>
+            <Input id="inst-nombre" value={nombre} onChange={e => setNombre(e.target.value)} placeholder="Nombre completo" />
           </div>
           <div className="space-y-1">
-            <Label>Fecha Inicio</Label>
-            <Input type="date" value={fechaInicio} onChange={e => setFechaInicio(e.target.value)} className="h-9 text-sm" />
+            <Label htmlFor="inst-inicio">Fecha Inicio</Label>
+            <Input id="inst-inicio"  type="date" value={fechaInicio} onChange={e => setFechaInicio(e.target.value)} />
           </div>
           <div className="space-y-1">
-            <Label>Fecha Término</Label>
-            <Input type="date" value={fechaTermino} onChange={e => setFechaTermino(e.target.value)} className="h-9 text-sm" />
+            <Label htmlFor="inst-termino">Fecha Término</Label>
+            <Input id="inst-termino"  type="date" value={fechaTermino} onChange={e => setFechaTermino(e.target.value)} />
           </div>
         </div>
       </div>
@@ -589,6 +596,7 @@ export function OjtInstanceForm({ instanceId, templateId, plantId: propPlantId, 
                       })}
                       <td className="border border-hairline-soft px-1 py-0.5">
                         <input type="date" value={row.fecha_planeada_terminacion || ''}
+                          aria-label="Fecha planeada de terminación"
                           onChange={e => updateRowLocal(gIdx, rIdx, 'fecha_planeada_terminacion', e.target.value)}
                           onBlur={e => saveInstanceEntryField(gIdx, rIdx, 'fecha_planeada_terminacion', e.target.value)}
                           className="w-full h-7 px-1.5 text-xs bg-transparent border-none outline-none focus:bg-background focus:border focus:border-ring rounded"
@@ -596,6 +604,7 @@ export function OjtInstanceForm({ instanceId, templateId, plantId: propPlantId, 
                       </td>
                       <td className="border border-hairline-soft px-1 py-0.5">
                         <input type="date" value={row.fecha_real_inicio}
+                          aria-label="Fecha real de inicio"
                           onChange={e => updateRowLocal(gIdx, rIdx, 'fecha_real_inicio', e.target.value)}
                           onBlur={e => saveInstanceEntryField(gIdx, rIdx, 'fecha_real_inicio', e.target.value)}
                           className="w-full h-7 px-1.5 text-xs bg-transparent border-none outline-none focus:bg-background focus:border focus:border-ring rounded"
@@ -603,6 +612,7 @@ export function OjtInstanceForm({ instanceId, templateId, plantId: propPlantId, 
                       </td>
                       <td className="border border-hairline-soft px-1 py-0.5">
                         <input type="date" value={row.fecha_real_termino}
+                          aria-label="Fecha real de término"
                           onChange={e => updateRowLocal(gIdx, rIdx, 'fecha_real_termino', e.target.value)}
                           onBlur={e => saveInstanceEntryField(gIdx, rIdx, 'fecha_real_termino', e.target.value)}
                           className="w-full h-7 px-1.5 text-xs bg-transparent border-none outline-none focus:bg-background focus:border focus:border-ring rounded"
@@ -610,6 +620,7 @@ export function OjtInstanceForm({ instanceId, templateId, plantId: propPlantId, 
                       </td>
                       <td className="border border-hairline-soft px-1 py-0.5">
                         <input type="number" min="0" max="100" value={row.efectividad}
+                          aria-label="Efectividad"
                           onChange={e => updateRowLocal(gIdx, rIdx, 'efectividad', e.target.value)}
                           onBlur={e => saveInstanceEntryField(gIdx, rIdx, 'efectividad', e.target.value)}
                           placeholder="0-100"
@@ -633,6 +644,7 @@ export function OjtInstanceForm({ instanceId, templateId, plantId: propPlantId, 
                           type="text"
                           value={row.puesto_responsable || ''}
                           placeholder="Puesto responsable..."
+                          aria-label="Puesto responsable"
                           onChange={e => updateRowLocal(gIdx, rIdx, 'puesto_responsable', e.target.value)}
                           onBlur={e => saveInstanceEntryField(gIdx, rIdx, 'puesto_responsable', e.target.value)}
                           className="w-full h-7 px-1.5 text-xs bg-transparent border-none outline-none focus:bg-background focus:border focus:border-ring rounded border border-border"
@@ -651,6 +663,7 @@ export function OjtInstanceForm({ instanceId, templateId, plantId: propPlantId, 
                             type="text"
                             value={row.responsable_nombre}
                             placeholder="Nombre..."
+                            aria-label="Nombre del responsable"
                             onChange={e => updateRowLocal(gIdx, rIdx, 'responsable_nombre', e.target.value)}
                             onBlur={e => saveInstanceEntryField(gIdx, rIdx, 'responsable_nombre', e.target.value)}
                             className="w-full h-6 px-1.5 text-xs bg-transparent border-none outline-none focus:bg-background focus:border focus:border-ring rounded border border-border"
@@ -674,6 +687,7 @@ export function OjtInstanceForm({ instanceId, templateId, plantId: propPlantId, 
                             saveInstanceEntryField(gIdx, rIdx, 'comentarios', e.target.value);
                           }}
                           placeholder="Comentarios..."
+                          aria-label="Comentarios"
                           className="w-full min-h-[28px] px-1.5 py-1 text-xs bg-transparent border-none outline-none focus:bg-background focus:border focus:border-ring rounded resize-none overflow-hidden"
                           style={{ height: '28px' }}
                         />
@@ -700,8 +714,9 @@ export function OjtInstanceForm({ instanceId, templateId, plantId: propPlantId, 
                 onSave={url => updateSigFirmaUrl(type, url)}
               />
               <div className="space-y-1">
-                <Label>Nombre</Label>
+                <Label htmlFor={`firma-nombre-${type}`}>Nombre</Label>
                 <Input
+                  id={`firma-nombre-${type}`}
                   value={sigNames[type]}
                   onChange={e => setSigNames(prev => ({ ...prev, [type]: e.target.value }))}
                   onBlur={() => saveSignature(type)}
@@ -709,8 +724,9 @@ export function OjtInstanceForm({ instanceId, templateId, plantId: propPlantId, 
                 />
               </div>
               <div className="space-y-1">
-                <Label>Fecha de Firma</Label>
+                <Label htmlFor={`firma-fecha-${type}`}>Fecha de Firma</Label>
                 <Input
+                  id={`firma-fecha-${type}`}
                   type="date"
                   value={sigDates[type]}
                   onChange={e => setSigDates(prev => ({ ...prev, [type]: e.target.value }))}

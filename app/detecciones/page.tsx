@@ -172,7 +172,10 @@ export default function DeteccionesPage() {
 
             const sorted = Object.values(areaGroupMap).sort((a, b) => a.area.localeCompare(b.area));
             setGroups(sorted);
-        } catch (err) { console.error(err); } finally { setIsLoading(false); }
+        } catch (err) {
+            console.error(err);
+            toast({ title: 'Error', description: 'No se pudieron cargar las detecciones', variant: 'destructive' });
+        } finally { setIsLoading(false); }
     };
 
     const [confirmDeleteDet, setConfirmDeleteDet] = useState<string | null>(null);

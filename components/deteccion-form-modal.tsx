@@ -500,7 +500,7 @@ export function DeteccionFormModal({ open, onOpenChange, onSaved, plantId, yearI
               </div>
 
               <div className="space-y-1.5">
-                <Label>Vincular a curso existente <span className="text-muted-foreground font-normal text-xs">(opcional)</span></Label>
+                <Label htmlFor={`det-curso-${activeTab.id}`}>Vincular a curso existente <span className="text-muted-foreground font-normal text-xs">(opcional)</span></Label>
                 <div
                   className="relative"
                   onBlur={() => { courseBlurRef.current[activeTab.id] = setTimeout(() => updateTab(activeTab.id, { showCourseSuggestions: false }), 150); }}
@@ -510,6 +510,7 @@ export function DeteccionFormModal({ open, onOpenChange, onSaved, plantId, yearI
                     <div className="relative flex-1">
                       <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted-foreground pointer-events-none" />
                       <Input
+                        id={`det-curso-${activeTab.id}`}
                         value={!!(editingId && editingData?.course_id) ? (editingData.course_name ?? '') : activeTab.courseSearch}
                         onChange={e => handleCourseSearchChange(activeTab.id, e.target.value)}
                         placeholder="Buscar curso por nombre..."
@@ -549,12 +550,13 @@ export function DeteccionFormModal({ open, onOpenChange, onSaved, plantId, yearI
 
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between">
-                  <Label>Empleados</Label>
+                  <Label htmlFor={`det-emp-${activeTab.id}`}>Empleados</Label>
                   {activeTab.selEmps.size > 0 && (
-                    <span className="text-xs text-primary font-medium">{activeTab.selEmps.size} seleccionado{activeTab.selEmps.size > 1 ? 's' : ''}</span>
+                    <span aria-live="polite" className="text-xs text-primary font-medium">{activeTab.selEmps.size} seleccionado{activeTab.selEmps.size > 1 ? 's' : ''}</span>
                   )}
                 </div>
                 <Input
+                  id={`det-emp-${activeTab.id}`}
                   placeholder="Buscar por nombre, puesto, área o # empleado..."
                   value={activeTab.empSearch}
                   onChange={e => updateTab(activeTab.id, { empSearch: e.target.value })}
@@ -608,8 +610,8 @@ export function DeteccionFormModal({ open, onOpenChange, onSaved, plantId, yearI
               </div>
 
               <div className="space-y-2">
-                <Label>Tipo de Capacitación</Label>
-                <div className="grid grid-cols-2 gap-2 pt-1">
+                <Label id={`det-tipo-${activeTab.id}`}>Tipo de Capacitación</Label>
+<div role="group" aria-labelledby={`det-tipo-${activeTab.id}`} className="grid grid-cols-2 gap-2 pt-1">
                   {CB.map(({ key, label }) => (
                     <label key={key} className="flex items-center gap-2 cursor-pointer">
                       <input type="checkbox" checked={activeTab[key]} onChange={e => updateTab(activeTab.id, { [key]: e.target.checked })} className="h-[18px] w-[18px] rounded-sm border-hairline accent-primary" />

@@ -6,7 +6,7 @@ import { Link as LinkIcon } from 'lucide-react';
 import { OjtInstanceForm } from '@/components/ojt-instance-form';
 import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
-import { toast } from 'sonner';
+import { toast } from '@/hooks/use-toast';
 import { PageHeader } from '@/components/page-header';
 import { PageShell } from '@/components/page-shell';
 
@@ -44,7 +44,7 @@ export default function OjtInstancePage() {
             className="gap-2 text-primary border-primary hover:bg-primary/5 shrink-0"
             onClick={() => {
               if (!publicToken) {
-                toast.error('No se pudo obtener el enlace público');
+                toast({ title: 'No se pudo obtener el enlace público', variant: 'destructive' });
                 return;
               }
               const url = `${window.location.origin}/public/ojt/${publicToken}`;
@@ -62,8 +62,8 @@ export default function OjtInstancePage() {
                 return Promise.resolve();
               };
               copyToClipboard(url)
-                .then(() => toast.success('Enlace copiado al portapapeles'))
-                .catch(() => toast.error('No se pudo copiar el enlace'));
+                .then(() => toast({ title: 'Enlace copiado al portapapeles' }))
+                .catch(() => toast({ title: 'No se pudo copiar el enlace', variant: 'destructive' }));
             }}
             title="Copiar enlace público de esta instancia"
             aria-label="Copiar enlace público de esta instancia"

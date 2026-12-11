@@ -142,3 +142,22 @@ Commits: base común, Capacitaciones, Empleados, Detecciones y DNC, Reportes, OJ
 - El chip "Promovido desde detección" en `/dnc/general` y el hover de filas de `/dnc` siguen con hex en línea; el segundo vive en un handler.
 - Los checkbox nativos (tipos de capacitación, empleados en el modal de detección) siguen nativos con `accent-primary` y 18 px; pasarlos a Radix cambiaría el `onChange`.
 - Las confirmaciones en línea de `/detecciones` ("¿Quitar?") conservan el color de advertencia: no es borrar.
+
+## Fase 7: contraste, accesibilidad y toasts
+
+**Decisiones confirmadas**
+- D4: el sistema único de toasts es `useToast` (Radix). Sonner deja de montarse en `app/layout.tsx`.
+- D1 y D2 ya estaban aplicados: `--destructive` es `#b83838` y "En Curso" usa badge suave `success` con punto `#379777`.
+
+**Decisiones de implementación**
+- `readableTextOn()` (`lib/status-presentation.ts`) elige texto blanco o `ink` sobre un color de datos; lo usan los números de día del calendario `/dnc`. El color guardado no cambia. Sobre `#ef4444` el blanco da 3.76:1, el mejor posible con esos dos tonos.
+- Promedios mensuales: el ícono de la tarjeta usa el par suave de su variante y el porcentaje lleva la etiqueta del semáforo (`StatusBadge`).
+- `/detecciones` (✓ de habilidades) y `/dnc/general` dejan de pintar texto con `success` sobre fondos donde no alcanza contraste.
+- Las 38 llamadas de sonner pasan a `toast({ title })`; los errores llevan `variant: 'destructive'`. El aviso de "observación requerida" conserva sus 5 s; el resto usa los 3 s del `Toaster`. La posición pasa a la de useToast: abajo a la derecha en escritorio, arriba en móvil.
+- `OjtEmployeeSelect` recibe un `id` opcional para asociar su etiqueta; no cambia ningún prop existente.
+- Las celdas editables de las tablas (OJT, `/dnc`, área de `/employees`) llevan `aria-label`.
+- Los `focus:outline-none` restantes tienen anillo de reemplazo; el único sin él (nombre de actividad en OJT) recibió uno.
+
+**Pendiente o fuera de alcance**
+- `components/ui/sonner.tsx` y la dependencia `sonner` siguen en el proyecto sin uso; quitarlos toca `package.json`.
+- Toast de autoguardado OJT: solo se muestra cuando falla la red (el `catch`). Una respuesta HTTP de error no lanza excepción y sigue sin aviso; cambiarlo es lógica.
