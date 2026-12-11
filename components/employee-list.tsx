@@ -47,7 +47,7 @@ export function EmployeeList({ employees, onRefresh }: EmployeeListProps) {
         if (employee.hot_questionnaire.submitted_at !== null) {
             return {
                 label: 'Completado',
-                color: 'bg-green-100 text-green-800',
+                color: 'bg-success-soft-bg text-success-soft-text',
                 icon: <CheckCircle2 className="w-4 h-4" />,
                 canClick: true,
                 url: `/questionnaire/hot/${employee.hot_questionnaire.id}`,
@@ -56,7 +56,7 @@ export function EmployeeList({ employees, onRefresh }: EmployeeListProps) {
 
         return {
             label: 'Pendiente',
-            color: 'bg-amber-100 text-amber-800',
+            color: 'bg-warning-soft-bg text-warning-soft-text',
             icon: <Clock className="w-4 h-4" />,
             canClick: true,
             url: `/questionnaire/hot/${employee.hot_questionnaire.id}`,
@@ -174,7 +174,7 @@ export function EmployeeList({ employees, onRefresh }: EmployeeListProps) {
         if (employee.cold_questionnaire.submitted_at !== null) {
             return {
                 label: 'Completado',
-                color: 'bg-green-100 text-green-800',
+                color: 'bg-success-soft-bg text-success-soft-text',
                 icon: <CheckCircle2 className="w-4 h-4" />,
                 canClick: true,
                 url: `/questionnaire/cold/${employee.cold_questionnaire.id}`,
@@ -194,7 +194,7 @@ export function EmployeeList({ employees, onRefresh }: EmployeeListProps) {
 
         return {
             label: 'Pendiente',
-            color: 'bg-amber-100 text-amber-800',
+            color: 'bg-warning-soft-bg text-warning-soft-text',
             icon: <Clock className="w-4 h-4" />,
             canClick: true,
             url: `/questionnaire/cold/${employee.cold_questionnaire.id}`,
@@ -240,7 +240,7 @@ export function EmployeeList({ employees, onRefresh }: EmployeeListProps) {
 
                             return (
                                 <TableRow key={employee.id} className="hover:bg-slate-50">
-                                    <TableCell className="font-mono font-semibold text-blue-600">
+                                    <TableCell className="font-mono font-semibold text-primary">
                                         {employee.employee_number}
                                     </TableCell>
                                     <TableCell className="font-medium">{employee.nombre}</TableCell>
@@ -330,7 +330,7 @@ export function EmployeeList({ employees, onRefresh }: EmployeeListProps) {
                                                 })
                                             }
                                         >
-                                            <Trash2 className="w-4 h-4 text-red-600" />
+                                            <Trash2 className="w-4 h-4 text-destructive" />
                                         </Button>
                                     </TableCell>
                                 </TableRow>
@@ -349,7 +349,7 @@ export function EmployeeList({ employees, onRefresh }: EmployeeListProps) {
                         <div key={employee.id} className="bg-white rounded-lg border p-4 space-y-3">
                             <div className="flex items-start justify-between">
                                 <div className="flex-1 min-w-0">
-                                    <p className="font-semibold text-sm text-blue-600 mb-1">
+                                    <p className="font-semibold text-sm text-primary mb-1">
                                         {employee.employee_number}
                                     </p>
                                     <p className="font-medium text-base mb-1 break-words">
@@ -371,7 +371,7 @@ export function EmployeeList({ employees, onRefresh }: EmployeeListProps) {
                                     }
                                     className="flex-shrink-0"
                                 >
-                                    <Trash2 className="w-4 h-4 text-red-600" />
+                                    <Trash2 className="w-4 h-4 text-destructive" />
                                 </Button>
                             </div>
 

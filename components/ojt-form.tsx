@@ -430,7 +430,7 @@ export function OjtForm({ recordId, plantId }: OjtFormProps) {
           variant="outline"
           onClick={handleExportPdf}
           disabled={isExporting}
-          className="border-[#2166be] text-[#2166be] hover:bg-[#2166be]/5 text-xs"
+          className="border-primary text-primary hover:bg-primary/5 text-xs"
         >
           <FileDown className="w-4 h-4 mr-1.5" />
           {isExporting ? 'Generando PDF...' : 'Vista previa PDF'}
@@ -439,7 +439,7 @@ export function OjtForm({ recordId, plantId }: OjtFormProps) {
           type="button"
           onClick={handleSave}
           disabled={isSaving}
-          className="bg-[#2166be] hover:bg-[#1a5299] text-white text-xs"
+          className="text-xs"
         >
           <Save className="w-4 h-4 mr-1.5" />
           {isSaving ? 'Guardando...' : 'Guardar Plantilla'}
@@ -560,7 +560,7 @@ export function OjtForm({ recordId, plantId }: OjtFormProps) {
                 sections.map(section => (
                   <React.Fragment key={section.id}>
                     {/* Fila de cabecera de sección */}
-                    <tr className="bg-[#192b52]/5">
+                    <tr className="bg-ink-button/5">
                       <td colSpan={ENTRY_COLS.length + 1} className="border border-border px-3 py-1.5">
                         <div className="flex items-center justify-between gap-2">
                           {section.tipo === 'actividad' ? (
@@ -579,7 +579,7 @@ export function OjtForm({ recordId, plantId }: OjtFormProps) {
                             <button
                               type="button"
                               onClick={() => addEntry(section.id)}
-                              className="text-[#2166be] hover:text-[#1a5299] text-xs font-medium flex items-center gap-1"
+                              className="text-primary hover:text-primary-deep text-xs font-medium flex items-center gap-1"
                             >
                               <Plus className="w-3 h-3" /> Agregar fila
                             </button>
@@ -587,7 +587,7 @@ export function OjtForm({ recordId, plantId }: OjtFormProps) {
                               <button
                                 type="button"
                                 onClick={() => deleteSection(section.id)}
-                                className="text-red-500 hover:text-red-700 ml-1"
+                                className="text-destructive hover:text-destructive/80 ml-1"
                                 title="Eliminar actividad"
                               >
                                 <Trash2 className="w-3.5 h-3.5" />
@@ -608,7 +608,7 @@ export function OjtForm({ recordId, plantId }: OjtFormProps) {
                           Sin filas. Haz clic en{' '}
                           <span
                             onClick={() => addEntry(section.id)}
-                            className="font-semibold text-[#2166be] cursor-pointer hover:underline"
+                            className="font-semibold text-primary cursor-pointer hover:underline"
                           >
                             + Agregar fila
                           </span>{' '}
@@ -653,7 +653,7 @@ export function OjtForm({ recordId, plantId }: OjtFormProps) {
                                           target="_blank"
                                           rel="noopener noreferrer"
                                           title={`Abrir: ${url}`}
-                                          className="text-[#2166be] hover:text-[#1a5299] transition-colors"
+                                          className="text-primary hover:text-primary-deep transition-colors"
                                         >
                                           <ExternalLink className="w-3.5 h-3.5" />
                                         </a>
@@ -668,7 +668,7 @@ export function OjtForm({ recordId, plantId }: OjtFormProps) {
                             <button
                               type="button"
                               onClick={() => deleteEntry(section.id, entry.id)}
-                              className="text-red-400 hover:text-red-600"
+                              className="text-destructive/70 hover:text-destructive"
                               title="Eliminar fila"
                             >
                               <Trash2 className="w-3.5 h-3.5" />
@@ -691,7 +691,7 @@ export function OjtForm({ recordId, plantId }: OjtFormProps) {
             variant="outline"
             size="sm"
             onClick={addActivity}
-            className="text-[#2166be] border-[#2166be] hover:bg-[#2166be]/5"
+            className="text-primary border-primary hover:bg-primary/5"
           >
             <Plus className="w-4 h-4 mr-1" /> Agregar Actividad
           </Button>

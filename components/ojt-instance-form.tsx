@@ -444,7 +444,7 @@ export function OjtInstanceForm({ instanceId, templateId, plantId: propPlantId, 
         <div className="flex items-center gap-3">
           {avgEfectividad != null && (
             <span className="text-sm font-semibold text-foreground border border-border rounded-md px-3 py-1.5">
-              Efectividad Promedio: <span className="text-[#2166be]">{avgEfectividad}%</span>
+              Efectividad Promedio: <span className="text-primary">{avgEfectividad}%</span>
             </span>
           )}
         </div>
@@ -453,7 +453,7 @@ export function OjtInstanceForm({ instanceId, templateId, plantId: propPlantId, 
             <FileDown className="w-4 h-4" />
             {isExporting ? 'Generando...' : 'Exportar PDF'}
           </Button>
-          <Button onClick={handleSave} disabled={isSaving} className="bg-[#2166be] hover:bg-[#1a5299] text-white">
+          <Button onClick={handleSave} disabled={isSaving}>
             <Save className="w-4 h-4 mr-2" />
             {isSaving ? 'Guardando...' : 'Guardar'}
           </Button>
@@ -537,7 +537,7 @@ export function OjtInstanceForm({ instanceId, templateId, plantId: propPlantId, 
             <tbody>
               {groups.map((group, gIdx) => (
                 <React.Fragment key={group.section_id}>
-                  <tr className="bg-[#192b52]/5">
+                  <tr className="bg-ink-button/5">
                     <td colSpan={14} className="border border-border px-3 py-1.5">
                       <span className="font-semibold text-foreground text-xs uppercase tracking-wide">
                         {group.section_nombre}
@@ -566,7 +566,7 @@ export function OjtInstanceForm({ instanceId, templateId, plantId: propPlantId, 
                                         href={part}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="inline-flex items-center gap-0.5 text-[#2166be] hover:text-[#1a5299] transition-colors font-medium mx-0.5"
+                                        className="inline-flex items-center gap-0.5 text-primary hover:text-primary-deep transition-colors font-medium mx-0.5"
                                         title={`Abrir: ${part}`}
                                       >
                                         <span className="underline max-w-[150px] truncate align-bottom inline-block">{part}</span>

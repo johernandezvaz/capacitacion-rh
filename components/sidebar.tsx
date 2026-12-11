@@ -73,7 +73,7 @@ export function Sidebar() {
     <>
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="lg:hidden fixed top-4 left-4 z-50 p-2 rounded-lg bg-[#192b52] text-white shadow-lg"
+        className="lg:hidden fixed top-4 left-4 z-50 p-2 rounded-lg bg-sidebar text-white shadow-lg"
         aria-label="Toggle menu"
       >
         {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -88,7 +88,7 @@ export function Sidebar() {
 
       <aside
         className={`
-          fixed left-0 top-0 h-screen w-64 bg-[#192b52] flex flex-col z-40
+          fixed left-0 top-0 h-screen w-64 bg-sidebar flex flex-col z-40
           transform transition-transform duration-300 ease-in-out
           ${isOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}
         `}
@@ -117,7 +117,7 @@ export function Sidebar() {
                       flex items-center gap-3 px-4 py-3 rounded-lg
                       transition-all duration-200
                       ${item.active
-                        ? 'bg-[#2166be] text-white shadow-md'
+                        ? 'bg-primary text-white shadow-md'
                         : 'text-white/80 hover:bg-white/5 hover:text-white'
                       }
                     `}

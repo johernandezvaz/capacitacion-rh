@@ -143,7 +143,7 @@ export function EmployeeSearcher({ courseId, onEmployeeAdded, existingEmployeeId
                 >
                   <div className="flex-1" onClick={() => addEmployeeToCourse(employee.id)}>
                     <div className="flex items-center gap-3 mb-1">
-                      <span className="font-mono text-sm font-semibold text-blue-600">
+                      <span className="font-mono text-sm font-semibold text-primary">
                         {employee.employee_number}
                       </span>
                       <span className="font-semibold text-foreground">
@@ -160,7 +160,6 @@ export function EmployeeSearcher({ courseId, onEmployeeAdded, existingEmployeeId
                     size="sm"
                     onClick={() => addEmployeeToCourse(employee.id)}
                     disabled={isAddingEmployee === employee.id}
-                    className="bg-[#2166be] hover:bg-[#1a5299] text-white"
                   >
                     {isAddingEmployee === employee.id ? (
                       'Agregando...'
@@ -184,7 +183,6 @@ export function EmployeeSearcher({ courseId, onEmployeeAdded, existingEmployeeId
               </p>
               <Button
                 onClick={() => setIsCreateModalOpen(true)}
-                className="bg-[#2166be] hover:bg-[#1a5299] text-white"
               >
                 <Plus className="w-4 h-4 mr-2" />
                 Crear Nuevo Empleado

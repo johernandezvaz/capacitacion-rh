@@ -374,7 +374,7 @@ export function CreateCourseModal({
                         key={det.id}
                         type="button"
                         onClick={() => applyDeteccion(det)}
-                        className={`w-full text-left px-3 py-2 text-sm hover:bg-blue-50 transition-colors ${selectedDeteccionId === det.id ? 'bg-blue-50 font-medium text-[#2166be]' : ''}`}
+                        className={`w-full text-left px-3 py-2 text-sm hover:bg-primary-soft transition-colors ${selectedDeteccionId === det.id ? 'bg-primary-soft font-medium text-primary' : ''}`}
                       >
                         {det.nombre}
                       </button>
@@ -497,7 +497,7 @@ export function CreateCourseModal({
                           type="checkbox"
                           checked={value}
                           onChange={(e) => setter(e.target.checked)}
-                          className="w-4 h-4 rounded border-gray-300 text-[#2166be] focus:ring-[#2166be]"
+                          className="w-4 h-4 rounded border-gray-300 text-primary focus:ring-primary"
                         />
                         <span className="text-sm">{label}</span>
                       </label>
@@ -520,7 +520,6 @@ export function CreateCourseModal({
             <Button
               type="submit"
               disabled={isLoading}
-              className="bg-[#2166be] hover:bg-[#1a5299] text-white"
             >
               {isLoading ? 'Guardando...' : 'Guardar'}
             </Button>

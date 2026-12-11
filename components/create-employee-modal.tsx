@@ -227,7 +227,6 @@ export function CreateEmployeeModal({
             <Button
               type="submit"
               disabled={isLoading}
-              className="bg-[#2166be] hover:bg-[#1a5299] text-white"
             >
               {isLoading ? 'Creando...' : 'Crear Empleado'}
             </Button>

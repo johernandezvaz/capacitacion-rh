@@ -121,7 +121,7 @@ export function OjtSignatureCanvas({ currentUrl, instanceId, fieldKey, onSave, d
         type="button"
         onClick={() => !disabled && setOpen(true)}
         disabled={disabled}
-        className="flex flex-col items-center justify-center w-full min-h-[48px] border border-dashed border-border rounded hover:border-[#2166be] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+        className="flex flex-col items-center justify-center w-full min-h-[48px] border border-dashed border-border rounded hover:border-primary transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
         title={currentUrl ? 'Cambiar firma' : 'Agregar firma'}
       >
         {currentUrl && !currentUrl.startsWith('blob:') ? (
@@ -168,7 +168,6 @@ export function OjtSignatureCanvas({ currentUrl, instanceId, fieldKey, onSave, d
                 size="sm"
                 onClick={handleSave}
                 disabled={isUploading}
-                className="bg-[#2166be] hover:bg-[#1a5299] text-white"
               >
                 {isUploading ? 'Guardando...' : 'Guardar firma'}
               </Button>

@@ -42,7 +42,7 @@ export function StatusCombo({
             <select
                 value={value ?? ''}
                 onChange={e => onChange((e.target.value || null) as DeteccionStatus)}
-                className="border border-gray-200 rounded-md px-2 py-1 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-[#2166be] pr-6"
+                className="border border-gray-200 rounded-md px-2 py-1 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-primary pr-6"
                 style={{ color: cfg?.color ?? '#6b7280' }}
             >
                 <option value="">Sin status</option>

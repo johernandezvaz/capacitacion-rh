@@ -407,7 +407,7 @@ export function DeteccionFormModal({ open, onOpenChange, onSaved, plantId, yearI
             <div
               key={tab.id}
               className={`flex items-center gap-1.5 px-3 py-2 text-sm cursor-pointer border-b-2 whitespace-nowrap flex-shrink-0 transition-colors ${tab.id === activeTabId
-                ? 'border-[#2166be] text-[#2166be] font-semibold bg-blue-50/60'
+                ? 'border-primary text-primary font-semibold bg-primary-soft/60'
                 : 'border-transparent text-muted-foreground hover:text-foreground hover:bg-muted/40'
                 }`}
               onClick={() => setActiveTabId(tab.id)}
@@ -418,7 +418,7 @@ export function DeteccionFormModal({ open, onOpenChange, onSaved, plantId, yearI
               {!isEditMode && tabs.length > 1 && (
                 <button
                   type="button"
-                  className="ml-1 rounded-full hover:bg-red-100 hover:text-red-500 p-0.5 transition-colors"
+                  className="ml-1 rounded-full hover:bg-destructive/10 hover:text-destructive p-0.5 transition-colors"
                   onClick={e => { e.stopPropagation(); removeTab(tab.id); }}
                   title="Eliminar pestaña"
                 >
@@ -431,7 +431,7 @@ export function DeteccionFormModal({ open, onOpenChange, onSaved, plantId, yearI
             <button
               type="button"
               onClick={addTab}
-              className="flex items-center gap-1 px-2 py-2 text-sm text-muted-foreground hover:text-[#2166be] hover:bg-blue-50/60 rounded transition-colors flex-shrink-0"
+              className="flex items-center gap-1 px-2 py-2 text-sm text-muted-foreground hover:text-primary hover:bg-primary-soft/60 rounded transition-colors flex-shrink-0"
               title="Agregar detección"
             >
               <Plus className="w-4 h-4" />
@@ -443,12 +443,12 @@ export function DeteccionFormModal({ open, onOpenChange, onSaved, plantId, yearI
           <form onSubmit={handleSave}>
             <div className="space-y-5 py-4">
               {activeTab.isEditingExisting && (
-                <div className="flex items-center justify-between gap-2 bg-yellow-50 border border-yellow-300 rounded-md px-3 py-2 text-sm text-yellow-800">
+                <div className="flex items-center justify-between gap-2 bg-warning-soft-bg border border-warning/30 rounded-md px-3 py-2 text-sm text-warning-soft-text">
                   <span className="font-medium truncate">Editando detección existente: {activeTab.nombre}</span>
                   <button
                     type="button"
                     onClick={() => updateTab(activeTab.id, { suggestionEditId: null, isEditingExisting: false })}
-                    className="flex-shrink-0 text-yellow-700 hover:text-yellow-900 font-semibold"
+                    className="flex-shrink-0 text-warning hover:text-warning-soft-text font-semibold"
                   >
                     ✕ Crear nueva en su lugar
                   </button>
@@ -456,17 +456,17 @@ export function DeteccionFormModal({ open, onOpenChange, onSaved, plantId, yearI
               )}
 
               {editingId && editingData?.course_id && (
-                <div className="flex items-center gap-2 rounded-md bg-green-50 border border-green-200 px-3 py-2 text-sm text-green-800">
+                <div className="flex items-center gap-2 rounded-md bg-success-soft-bg border border-success/30 px-3 py-2 text-sm text-success-soft-text">
                   <span className="text-base">📘</span>
                   <div className="flex flex-col">
-                    <span className="font-semibold text-xs text-green-700">Curso vinculado</span>
+                    <span className="font-semibold text-xs text-success-soft-text">Curso vinculado</span>
                     <span className="font-medium">{editingData.course_name}</span>
                   </div>
                 </div>
               )}
 
               <div className="space-y-1.5">
-                <Label>Nombre <span className="text-red-500">*</span></Label>
+                <Label>Nombre <span className="text-destructive">*</span></Label>
                 <div
                   className="relative"
                   onBlur={() => { blurRef.current[activeTab.id] = setTimeout(() => updateTab(activeTab.id, { showSuggestions: false }), 150); }}
@@ -487,7 +487,7 @@ export function DeteccionFormModal({ open, onOpenChange, onSaved, plantId, yearI
                           className="w-full flex items-center gap-2.5 px-3 py-2 text-sm hover:bg-slate-50 text-left transition-colors border-b last:border-0"
                         >
                           <span className="w-3 h-3 rounded-full flex-shrink-0" style={{ background: sug.color || '#2166be' }} />
-                          <span className="flex-1 font-medium text-[#192b52] truncate">{sug.nombre}</span>
+                          <span className="flex-1 font-medium text-ink-button truncate">{sug.nombre}</span>
                           <span className="text-xs text-muted-foreground flex-shrink-0">Detección existente — click para editar</span>
                         </button>
                       ))}
@@ -529,7 +529,7 @@ export function DeteccionFormModal({ open, onOpenChange, onSaved, plantId, yearI
                           onMouseDown={e => { e.preventDefault(); handleSelectCourse(activeTab.id, opt); }}
                           className="w-full flex items-center gap-2 px-3 py-2 text-sm hover:bg-slate-50 text-left transition-colors border-b last:border-0"
                         >
-                          <span className="flex-1 font-medium text-[#192b52] truncate">{opt.name}</span>
+                          <span className="flex-1 font-medium text-ink-button truncate">{opt.name}</span>
                           {opt.year && <span className="text-xs text-muted-foreground flex-shrink-0">{opt.year}</span>}
                         </button>
                       ))}
@@ -548,7 +548,7 @@ export function DeteccionFormModal({ open, onOpenChange, onSaved, plantId, yearI
                 <div className="flex items-center justify-between">
                   <Label>Empleados</Label>
                   {activeTab.selEmps.size > 0 && (
-                    <span className="text-xs text-[#2166be] font-medium">{activeTab.selEmps.size} seleccionado{activeTab.selEmps.size > 1 ? 's' : ''}</span>
+                    <span className="text-xs text-primary font-medium">{activeTab.selEmps.size} seleccionado{activeTab.selEmps.size > 1 ? 's' : ''}</span>
                   )}
                 </div>
                 <Input
@@ -563,7 +563,7 @@ export function DeteccionFormModal({ open, onOpenChange, onSaved, plantId, yearI
                     <p className="text-xs text-muted-foreground p-2">Sin resultados</p>
                   ) : (
                     filteredEmps.map(emp => (
-                      <label key={emp.id} className={`flex items-start gap-2 cursor-pointer rounded px-2 py-1.5 text-sm transition-colors ${activeTab.selEmps.has(emp.id) ? 'bg-blue-50 text-[#2166be]' : 'hover:bg-muted/50'}`}>
+                      <label key={emp.id} className={`flex items-start gap-2 cursor-pointer rounded px-2 py-1.5 text-sm transition-colors ${activeTab.selEmps.has(emp.id) ? 'bg-primary-soft text-primary' : 'hover:bg-muted/50'}`}>
                         <input type="checkbox" checked={activeTab.selEmps.has(emp.id)} onChange={() => toggleEmp(activeTab.id, emp.id)} className="w-4 h-4 rounded mt-0.5 flex-shrink-0" />
                         <div className="min-w-0">
                           {emp.numero_empleado && (
@@ -618,7 +618,7 @@ export function DeteccionFormModal({ open, onOpenChange, onSaved, plantId, yearI
             </div>
             <DialogFooter>
               <Button type="button" variant="outline" onClick={() => onOpenChange(false)} disabled={isSaving}>Cancelar</Button>
-              <Button type="submit" disabled={isSaving} className="bg-[#2166be] hover:bg-[#1a5299] text-white">
+              <Button type="submit" disabled={isSaving}>
                 {isSaving ? 'Guardando...' : isEditMode ? 'Guardar' : `Guardar ${tabs.length > 1 ? `(${tabs.length})` : ''}`}
               </Button>
             </DialogFooter>

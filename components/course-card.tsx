@@ -38,8 +38,8 @@ export function CourseCard({ course }: CourseCardProps) {
     >
       <div className="flex items-start justify-between">
         <div className="flex gap-4 flex-1">
-          <div className="w-12 h-12 rounded-lg bg-[#2166be]/10 flex items-center justify-center flex-shrink-0">
-            <BookOpen className="w-6 h-6 text-[#2166be]" />
+          <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
+            <BookOpen className="w-6 h-6 text-primary" />
           </div>
 
           <div className="flex-1 min-w-0">

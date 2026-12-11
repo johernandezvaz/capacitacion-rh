@@ -106,7 +106,6 @@ export function EstadoIndividualModal({
           <Button
             onClick={handleSave}
             disabled={isSaving}
-            className="bg-[#2166be] hover:bg-[#1a5299] text-white"
           >
             {isSaving ? 'Guardando...' : 'Guardar'}
           </Button>

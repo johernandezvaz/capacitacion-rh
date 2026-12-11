@@ -122,7 +122,7 @@ export function EditCourseModal({
         <div className="space-y-4 py-4">
           <div className="space-y-2">
             <Label htmlFor="name">
-              Nombre del Curso <span className="text-red-500">*</span>
+              Nombre del Curso <span className="text-destructive">*</span>
             </Label>
             <Input
               id="name"
@@ -133,13 +133,13 @@ export function EditCourseModal({
               placeholder="Ej: Seguridad Industrial"
             />
             {errors.name && (
-              <p className="text-sm text-red-600">{errors.name}</p>
+              <p className="text-sm text-destructive">{errors.name}</p>
             )}
           </div>
 
           <div className="space-y-2">
             <Label htmlFor="date">
-              Fecha del Curso <span className="text-red-500">*</span>
+              Fecha del Curso <span className="text-destructive">*</span>
             </Label>
             <Input
               id="date"
@@ -150,13 +150,13 @@ export function EditCourseModal({
               }
             />
             {errors.date && (
-              <p className="text-sm text-red-600">{errors.date}</p>
+              <p className="text-sm text-destructive">{errors.date}</p>
             )}
           </div>
 
           <div className="space-y-2">
             <Label htmlFor="duration">
-              Duración (horas) <span className="text-red-500">*</span>
+              Duración (horas) <span className="text-destructive">*</span>
             </Label>
             <Input
               id="duration"
@@ -173,7 +173,7 @@ export function EditCourseModal({
               placeholder="Ej: 8"
             />
             {errors.duration_hours && (
-              <p className="text-sm text-red-600">{errors.duration_hours}</p>
+              <p className="text-sm text-destructive">{errors.duration_hours}</p>
             )}
           </div>
         </div>
