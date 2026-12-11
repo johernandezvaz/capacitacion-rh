@@ -443,7 +443,7 @@ export function OjtInstanceForm({ instanceId, templateId, plantId: propPlantId, 
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
           {avgEfectividad != null && (
-            <span className="text-sm font-semibold text-foreground border border-border rounded-md px-3 py-1.5">
+            <span className="rounded-pill bg-surface-soft px-3 py-1.5 text-body-sm-bold text-ink tabular-nums">
               Efectividad Promedio: <span className="text-primary">{avgEfectividad}%</span>
             </span>
           )}
@@ -460,8 +460,8 @@ export function OjtInstanceForm({ instanceId, templateId, plantId: propPlantId, 
         </div>
       </div>
 
-      <div className="bg-card border border-border rounded-lg p-5">
-        <h2 className="text-base font-semibold text-foreground mb-3 pb-2 border-b border-border">
+      <div className="bg-card border border-hairline-soft rounded-xl p-4 sm:p-6">
+        <h2 className="text-section-title text-ink mb-3 pb-2 border-b border-hairline-soft">
           Datos de la Plantilla <span className="text-xs font-normal text-muted-foreground">(solo lectura)</span>
         </h2>
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
@@ -474,11 +474,11 @@ export function OjtInstanceForm({ instanceId, templateId, plantId: propPlantId, 
         </div>
       </div>
 
-      <div className="bg-card border border-border rounded-lg p-5">
-        <h2 className="text-base font-semibold text-foreground mb-4 pb-2 border-b border-border">Datos del Empleado</h2>
+      <div className="bg-card border border-hairline-soft rounded-xl p-4 sm:p-6">
+        <h2 className="text-section-title text-ink mb-4 pb-2 border-b border-hairline-soft">Datos del Empleado</h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <div className="space-y-1">
-            <Label className="text-xs text-muted-foreground">Empleado</Label>
+            <Label>Empleado</Label>
             <OjtEmployeeSelect
               value={employeeLabel}
               placeholder="Buscar empleado..."
@@ -490,7 +490,7 @@ export function OjtInstanceForm({ instanceId, templateId, plantId: propPlantId, 
             />
           </div>
           <div className="space-y-1">
-            <Label className="text-xs text-muted-foreground">Jefe Directo</Label>
+            <Label>Jefe Directo</Label>
             <OjtEmployeeSelect
               value={jefeDirectoLabel}
               placeholder="Buscar jefe directo..."
@@ -502,22 +502,22 @@ export function OjtInstanceForm({ instanceId, templateId, plantId: propPlantId, 
             />
           </div>
           <div className="space-y-1">
-            <Label className="text-xs text-muted-foreground">Nombre</Label>
+            <Label>Nombre</Label>
             <Input value={nombre} onChange={e => setNombre(e.target.value)} placeholder="Nombre completo" className="h-9 text-sm" />
           </div>
           <div className="space-y-1">
-            <Label className="text-xs text-muted-foreground">Fecha Inicio</Label>
+            <Label>Fecha Inicio</Label>
             <Input type="date" value={fechaInicio} onChange={e => setFechaInicio(e.target.value)} className="h-9 text-sm" />
           </div>
           <div className="space-y-1">
-            <Label className="text-xs text-muted-foreground">Fecha Término</Label>
+            <Label>Fecha Término</Label>
             <Input type="date" value={fechaTermino} onChange={e => setFechaTermino(e.target.value)} className="h-9 text-sm" />
           </div>
         </div>
       </div>
 
-      <div className="bg-card border border-border rounded-lg p-5">
-        <h2 className="text-base font-semibold text-foreground mb-4 pb-2 border-b border-border">Tabla de Evaluación</h2>
+      <div className="bg-card border border-hairline-soft rounded-xl p-4 sm:p-6">
+        <h2 className="text-section-title text-ink mb-4 pb-2 border-b border-hairline-soft">Tabla de Evaluación</h2>
         <DataTableShell density="compact" rows="custom">
           <table className="w-full border-collapse text-xs" style={{ minWidth: '1700px' }}>
             <thead>
@@ -687,12 +687,12 @@ export function OjtInstanceForm({ instanceId, templateId, plantId: propPlantId, 
         </DataTableShell>
       </div>
 
-      <div className="bg-card border border-border rounded-lg p-5">
-        <h2 className="text-base font-semibold text-foreground mb-4 pb-2 border-b border-border">Firmas de Liberación</h2>
+      <div className="bg-card border border-hairline-soft rounded-xl p-4 sm:p-6">
+        <h2 className="text-section-title text-ink mb-4 pb-2 border-b border-hairline-soft">Firmas de Liberación</h2>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
           {sigTypes.map(type => (
-            <div key={type} className="space-y-3 border border-border rounded-md p-4">
-              <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">{sigLabels[type]}</p>
+            <div key={type} className="space-y-4 border border-hairline-soft rounded-lg p-4">
+              <p className="text-caption-bold text-muted-foreground uppercase tracking-wide">{sigLabels[type]}</p>
               <OjtSignatureCanvas
                 currentUrl={sigUrls[type] || null}
                 instanceId={instanceId}
@@ -700,23 +700,21 @@ export function OjtInstanceForm({ instanceId, templateId, plantId: propPlantId, 
                 onSave={url => updateSigFirmaUrl(type, url)}
               />
               <div className="space-y-1">
-                <Label className="text-xs text-muted-foreground">Nombre</Label>
+                <Label>Nombre</Label>
                 <Input
                   value={sigNames[type]}
                   onChange={e => setSigNames(prev => ({ ...prev, [type]: e.target.value }))}
                   onBlur={() => saveSignature(type)}
                   placeholder="Nombre completo"
-                  className="h-9 text-sm"
                 />
               </div>
               <div className="space-y-1">
-                <Label className="text-xs text-muted-foreground">Fecha de Firma</Label>
+                <Label>Fecha de Firma</Label>
                 <Input
                   type="date"
                   value={sigDates[type]}
                   onChange={e => setSigDates(prev => ({ ...prev, [type]: e.target.value }))}
                   onBlur={() => saveSignature(type)}
-                  className="h-9 text-sm"
                 />
               </div>
             </div>

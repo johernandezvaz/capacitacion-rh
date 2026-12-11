@@ -422,22 +422,21 @@ export function OjtForm({ recordId, plantId }: OjtFormProps) {
   return (
     <div className="space-y-8">
       {/* Barra de Acciones */}
-      <div className="flex items-center justify-end gap-2">
+      <div className="flex flex-wrap items-center justify-end gap-3">
         <Button
           type="button"
           variant="outline"
           onClick={handleExportPdf}
           disabled={isExporting}
-          className="border-primary text-primary hover:bg-primary/5 text-xs"
+          className="gap-1.5"
         >
-          <FileDown className="w-4 h-4 mr-1.5" />
+          <FileDown className="w-4 h-4" />
           {isExporting ? 'Generando PDF...' : 'Vista previa PDF'}
         </Button>
         <Button
           type="button"
           onClick={handleSave}
           disabled={isSaving}
-          className="text-xs"
         >
           <Save className="w-4 h-4 mr-1.5" />
           {isSaving ? 'Guardando...' : 'Guardar Plantilla'}
@@ -445,40 +444,37 @@ export function OjtForm({ recordId, plantId }: OjtFormProps) {
       </div>
 
       {/* Datos Generales de la Plantilla */}
-      <div className="bg-card border border-border rounded-lg p-6">
-        <h2 className="text-base font-semibold text-foreground mb-4 pb-2 border-b border-border">
+      <div className="bg-card border border-hairline-soft rounded-xl p-4 sm:p-6">
+        <h2 className="text-section-title text-ink mb-4 pb-2 border-b border-hairline-soft">
           Datos Generales de la Plantilla
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           <div className="space-y-1 sm:col-span-2 lg:col-span-3">
-            <Label className="text-xs text-muted-foreground">
-              Nombre del Entrenamiento <span className="text-destructive">*</span>
+            <Label>
+              Nombre del Entrenamiento<span aria-hidden="true" className="ml-0.5 text-critical">*</span>
             </Label>
             <Input
               value={titulo}
               onChange={e => setTitulo(e.target.value)}
               placeholder="Nombre del entrenamiento"
-              className="h-9 text-sm"
             />
           </div>
           <div className="space-y-1">
-            <Label className="text-xs text-muted-foreground">
-              Puesto <span className="text-destructive">*</span>
+            <Label>
+              Puesto<span aria-hidden="true" className="ml-0.5 text-critical">*</span>
             </Label>
             <Input
               value={puesto}
               onChange={e => setPuesto(e.target.value)}
               placeholder="Puesto de trabajo"
-              className="h-9 text-sm"
             />
           </div>
           <div className="space-y-1">
-            <Label className="text-xs text-muted-foreground">Período de Entrenamiento</Label>
+            <Label>Período de Entrenamiento</Label>
             <Input
               value={periodo}
               onChange={e => setPeriodo(e.target.value)}
               placeholder="Ej: Semana 1–4"
-              className="h-9 text-sm"
             />
           </div>
 
@@ -492,13 +488,13 @@ export function OjtForm({ recordId, plantId }: OjtFormProps) {
                   if (!v) setPilotoCodigo('');
                 }}
               />
-              <Label htmlFor="piloto" className="text-sm cursor-pointer">
+              <Label htmlFor="piloto" className="cursor-pointer">
                 ¿Es Piloto de Proceso?
               </Label>
             </div>
             {esPiloto && (
               <Select value={pilotoCodigo} onValueChange={setPilotoCodigo}>
-                <SelectTrigger className="h-9 text-xs bg-background">
+                <SelectTrigger>
                   <SelectValue placeholder="Seleccionar proceso..." />
                 </SelectTrigger>
                 <SelectContent>
@@ -518,7 +514,7 @@ export function OjtForm({ recordId, plantId }: OjtFormProps) {
               checked={esBrigada}
               onCheckedChange={v => setEsBrigada(!!v)}
             />
-            <Label htmlFor="brigada" className="text-sm cursor-pointer">
+            <Label htmlFor="brigada" className="cursor-pointer">
               ¿Es Integrante de Brigada?
             </Label>
           </div>
@@ -526,8 +522,8 @@ export function OjtForm({ recordId, plantId }: OjtFormProps) {
       </div>
 
       {/* Tabla Unificada de Conocimientos y Actividades */}
-      <div className="bg-card border border-border rounded-lg p-6">
-        <h2 className="text-base font-semibold text-foreground mb-4 pb-2 border-b border-border">
+      <div className="bg-card border border-hairline-soft rounded-xl p-4 sm:p-6">
+        <h2 className="text-section-title text-ink mb-4 pb-2 border-b border-hairline-soft">
           Conocimientos y Actividades
         </h2>
 
@@ -577,7 +573,7 @@ export function OjtForm({ recordId, plantId }: OjtFormProps) {
                             <button
                               type="button"
                               onClick={() => addEntry(section.id)}
-                              className="text-primary hover:text-primary-deep text-xs font-medium flex items-center gap-1"
+                              className="text-primary hover:text-primary-deep text-xs font-medium flex items-center gap-1 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                             >
                               <Plus className="w-3 h-3" /> Agregar fila
                             </button>
@@ -587,6 +583,7 @@ export function OjtForm({ recordId, plantId }: OjtFormProps) {
                                 onClick={() => deleteSection(section.id)}
                                 className="text-destructive hover:text-destructive/80 ml-1"
                                 title="Eliminar actividad"
+                                aria-label="Eliminar actividad"
                               >
                                 <Trash2 className="w-3.5 h-3.5" />
                               </button>
@@ -668,6 +665,7 @@ export function OjtForm({ recordId, plantId }: OjtFormProps) {
                               onClick={() => deleteEntry(section.id, entry.id)}
                               className="text-destructive/70 hover:text-destructive"
                               title="Eliminar fila"
+                              aria-label="Eliminar fila"
                             >
                               <Trash2 className="w-3.5 h-3.5" />
                             </button>

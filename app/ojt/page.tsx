@@ -72,27 +72,27 @@ export default function OjtPage() {
         description="Registro de Entrenamiento en el Puesto (OJT) — Plantillas"
         actions={
           <Link href="/ojt/new">
-            <Button className="w-full sm:w-auto" size="lg">
-              <Plus className="w-5 h-5 mr-2" />
+            <Button className="w-full sm:w-auto">
+              <Plus className="w-4 h-4 mr-2" />
               Nueva Plantilla
             </Button>
           </Link>
         }
       />
 
-      <div className="flex flex-col sm:flex-row gap-3 mb-6">
+      <div className="flex flex-col sm:flex-row gap-3 mb-8">
         <div className="relative flex-1">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground pointer-events-none" />
+          <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground pointer-events-none" />
           <Input
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Buscar por nombre de entrenamiento..."
-            className="pl-9 h-10 w-full"
+            className="pl-10 w-full rounded-pill"
           />
         </div>
         <div className="w-full sm:w-64">
           <Select value={selectedPuesto} onValueChange={setSelectedPuesto}>
-            <SelectTrigger className="h-10 w-full bg-background border border-input text-sm">
+            <SelectTrigger aria-label="Filtrar por puesto" className="w-full">
               <SelectValue placeholder="Todos los puestos" />
             </SelectTrigger>
             <SelectContent>
@@ -115,8 +115,8 @@ export default function OjtPage() {
           description="Crea la primera plantilla de entrenamiento en el puesto"
           action={
             <Link href="/ojt/new">
-              <Button size="lg">
-                <Plus className="w-5 h-5 mr-2" />
+              <Button>
+                <Plus className="w-4 h-4 mr-2" />
                 Nueva Plantilla
               </Button>
             </Link>

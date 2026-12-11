@@ -157,17 +157,17 @@ export default function OjtInstanciasPage() {
               <StatusBadge status={getOjtInstanceStatus(inst.status)} />
             )}
             {inst.average_efectividad != null && (
-              <span className="text-xs text-muted-foreground border border-border rounded-sm px-2 py-0.5">
+              <span className="rounded-pill bg-surface-soft px-2.5 py-0.5 text-caption text-ink tabular-nums">
                 Efectividad: <strong>{Math.round(inst.average_efectividad)}%</strong>
               </span>
             )}
             {inst.es_baja && (
-              <span className="inline-flex items-center px-2 py-0.5 rounded-sm text-xs font-medium bg-gray-100 text-gray-500 border border-gray-200">
+              <span className="inline-flex items-center rounded-pill bg-surface-soft px-2.5 py-0.5 text-caption-bold text-muted-foreground">
                 Baja
               </span>
             )}
           </div>
-          <h2 className="text-sm font-semibold text-foreground truncate">
+          <h2 className="text-subtitle text-ink truncate">
             {inst.nombre || inst.empleado_nombre || 'Sin nombre'}
           </h2>
           <p className="text-xs text-muted-foreground">
@@ -186,7 +186,7 @@ export default function OjtInstanciasPage() {
           <Button
             size="sm"
             variant="outline"
-            className="w-full sm:w-auto text-gray-400 border-gray-200 hover:text-gray-600 hover:bg-gray-50"
+            className="w-full sm:w-auto"
             onClick={() => handleToggleBaja(inst.id, Boolean(inst.es_baja))}
           >
             {inst.es_baja ? 'Reactivar' : 'Marcar baja'}
@@ -222,7 +222,7 @@ export default function OjtInstanciasPage() {
         actions={
           <>
             <Link href={`/ojt/${templateId}`}>
-              <Button variant="outline" size="sm" className="gap-2 text-muted-foreground">
+              <Button variant="outline" className="gap-2">
                 <ChevronLeft className="w-4 h-4" />
                 Editar plantilla
               </Button>
@@ -241,24 +241,28 @@ export default function OjtInstanciasPage() {
       />
 
       {!isLoading && (
-        <div className="mb-6">
-          <div className="flex gap-1 border-b border-border">
+        <div className="mb-8">
+          <div role="tablist" className="flex flex-wrap gap-2">
             <button
               onClick={() => setActiveTab('activos')}
-              className={`px-4 py-2 text-sm font-medium border-b-2 transition-colors ${
+              role="tab"
+              aria-selected={activeTab === 'activos'}
+              className={`inline-flex items-center rounded-pill border px-4 py-2 text-body-sm-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
                 activeTab === 'activos'
-                  ? 'border-primary text-primary'
-                  : 'border-transparent text-muted-foreground hover:text-foreground'
+                  ? 'border-ink-button bg-ink-button text-ink-button-foreground'
+                  : 'border-hairline bg-canvas text-ink hover:bg-primary-soft'
               }`}
             >
               Activos ({instanciasActivas.length})
             </button>
             <button
               onClick={() => setActiveTab('bajas')}
-              className={`px-4 py-2 text-sm font-medium border-b-2 transition-colors ${
+              role="tab"
+              aria-selected={activeTab === 'bajas'}
+              className={`inline-flex items-center rounded-pill border px-4 py-2 text-body-sm-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
                 activeTab === 'bajas'
-                  ? 'border-primary text-primary'
-                  : 'border-transparent text-muted-foreground hover:text-foreground'
+                  ? 'border-ink-button bg-ink-button text-ink-button-foreground'
+                  : 'border-hairline bg-canvas text-ink hover:bg-primary-soft'
               }`}
             >
               Bajas ({instanciasBajas.length})
@@ -277,7 +281,7 @@ export default function OjtInstanciasPage() {
             title="No hay instancias activas"
             description="Agrega el primer empleado para crear una instancia de esta plantilla"
             action={
-              <Button size="lg" onClick={() => { resetModal(); setShowModal(true); }}>
+              <Button onClick={() => { resetModal(); setShowModal(true); }}>
                 <Plus className="w-4 h-4 mr-2" /> Agregar empleado
               </Button>
             }

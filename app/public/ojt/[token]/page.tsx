@@ -55,7 +55,7 @@ export default function PublicOjtPage({
   if (state.notFound || !state.instanceId || !state.templateId) {
     return (
       <div className="min-h-screen bg-page flex items-center justify-center p-4">
-        <div className="bg-white border border-border rounded-xl shadow-sm p-8 max-w-sm w-full text-center space-y-3">
+        <div className="bg-canvas border border-hairline-soft rounded-2xl p-6 sm:p-8 max-w-sm w-full text-center space-y-3">
           <div className="text-4xl">⚠️</div>
           <h1 className="text-lg font-semibold text-ink">Enlace no válido</h1>
           <p className="text-muted-foreground text-sm">

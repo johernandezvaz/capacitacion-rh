@@ -73,7 +73,7 @@ export function OjtEmployeeSelect({
         className="h-9 text-sm"
       />
       {showDropdown && filtered.length > 0 && (
-        <Card className="absolute z-50 w-full mt-1 max-h-60 overflow-auto border shadow-md">
+        <Card className="absolute z-50 w-full mt-1 max-h-60 overflow-auto border shadow-elevation-2">
           <div className="divide-y">
             {filtered.map((emp) => (
               <div

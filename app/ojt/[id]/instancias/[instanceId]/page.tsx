@@ -66,6 +66,7 @@ export default function OjtInstancePage() {
                 .catch(() => toast.error('No se pudo copiar el enlace'));
             }}
             title="Copiar enlace público de esta instancia"
+            aria-label="Copiar enlace público de esta instancia"
           >
             <LinkIcon className="w-4 h-4" />
             Compartir

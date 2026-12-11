@@ -121,8 +121,9 @@ export function OjtSignatureCanvas({ currentUrl, instanceId, fieldKey, onSave, d
         type="button"
         onClick={() => !disabled && setOpen(true)}
         disabled={disabled}
-        className="flex flex-col items-center justify-center w-full min-h-[48px] border border-dashed border-border rounded hover:border-primary transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+        className="flex flex-col items-center justify-center w-full min-h-[48px] border border-dashed border-hairline rounded-field bg-canvas hover:border-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50 disabled:cursor-not-allowed"
         title={currentUrl ? 'Cambiar firma' : 'Agregar firma'}
+        aria-label={currentUrl ? 'Cambiar firma' : 'Agregar firma'}
       >
         {currentUrl && !currentUrl.startsWith('blob:') ? (
           <img src={currentUrl} alt="Firma" className="max-h-[44px] max-w-[110px] object-contain" />
@@ -140,7 +141,7 @@ export function OjtSignatureCanvas({ currentUrl, instanceId, fieldKey, onSave, d
             <DialogTitle>Capturar Firma</DialogTitle>
           </DialogHeader>
 
-          <div className="border border-border rounded-lg overflow-hidden bg-white">
+          <div className="border-2 border-dashed border-hairline rounded-lg overflow-hidden bg-canvas">
             <canvas
               ref={canvasRef}
               width={600}
@@ -156,16 +157,15 @@ export function OjtSignatureCanvas({ currentUrl, instanceId, fieldKey, onSave, d
             />
           </div>
 
-          <div className="flex justify-between pt-1">
-            <Button type="button" variant="outline" size="sm" onClick={clearCanvas} className="gap-2 text-muted-foreground">
+          <div className="flex flex-wrap justify-between gap-3 pt-1">
+            <Button type="button" variant="ghost" onClick={clearCanvas} className="gap-2">
               <Trash2 className="w-3.5 h-3.5" />
               Limpiar
             </Button>
-            <div className="flex gap-2">
-              <Button type="button" variant="outline" size="sm" onClick={() => setOpen(false)}>Cancelar</Button>
+            <div className="flex gap-3">
+              <Button type="button" variant="outline" onClick={() => setOpen(false)}>Cancelar</Button>
               <Button
                 type="button"
-                size="sm"
                 onClick={handleSave}
                 disabled={isUploading}
               >
