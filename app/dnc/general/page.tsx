@@ -14,6 +14,7 @@ import { PageHeader } from '@/components/page-header';
 import { PageShell } from '@/components/page-shell';
 import { EmptyState } from '@/components/empty-state';
 import { LoadingState } from '@/components/loading-state';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 
 type Empleado = { nombre: string; puesto: string };
 
@@ -173,38 +174,40 @@ export default function DncGeneralPage() {
                 description="Vista unificada de cursos y detecciones del año"
                 actions={
                     years.length > 0 && (
-                        <select
-                            value={selectedYearId}
-                            onChange={e => setSelectedYearId(e.target.value)}
-                            className="border border-gray-200 rounded-lg px-4 py-2 text-sm bg-white shadow-sm focus:outline-none focus:ring-2 focus:ring-primary w-fit"
-                        >
-                            {years.map(y => <option key={y.id} value={y.id}>{y.year}</option>)}
-                        </select>
+                        <Select value={selectedYearId} onValueChange={v => setSelectedYearId(v)}>
+                                <SelectTrigger aria-label="Año" className="w-fit min-w-[120px]">
+                                    <SelectValue />
+                                </SelectTrigger>
+                                <SelectContent>
+                                    {years.map(y => <SelectItem key={y.id} value={y.id}>{y.year}</SelectItem>)}
+                                </SelectContent>
+                            </Select>
                     )
                 }
             />
 
-            <Card className="border-none shadow-md mb-6">
+            <Card className="mb-8">
                 <CardContent className="pt-5 pb-4">
-                    <div className="flex gap-2">
+                    <div className="flex gap-3">
                         <div className="relative flex-1">
-                            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+                            <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
                             <Input
                                 placeholder="Buscar por nombre..."
                                 value={searchName}
                                 onChange={e => setSearchName(e.target.value)}
-                                className="pl-9"
+                                className="pl-10 rounded-pill"
                             />
                         </div>
-                        <button
+                        <Button
+                            variant="outline"
                             onClick={() => setSortAsc(prev => !prev)}
                             title={sortAsc ? 'Orden ascendente — clic para invertir' : 'Orden descendente — clic para invertir'}
-                            className="flex items-center gap-1.5 px-3 py-2 text-sm rounded-md border border-gray-200 bg-white hover:bg-slate-50 text-ink-button font-medium transition-colors whitespace-nowrap"
+                            className="h-11 flex items-center gap-1.5 whitespace-nowrap"
                         >
                             {sortAsc
                                 ? <><ArrowUp className="w-4 h-4" /> Fecha ASC</>
                                 : <><ArrowDown className="w-4 h-4" /> Fecha DESC</>}
-                        </button>
+                        </Button>
                     </div>
                 </CardContent>
             </Card>
@@ -221,7 +224,7 @@ export default function DncGeneralPage() {
                 <div className="space-y-8">
                     {groupedItems.map(group => (
                         <div key={group.sortKey} className="space-y-3">
-                            <h2 className="text-base font-semibold text-ink-button border-b border-gray-200 pb-2">
+                            <h2 className="text-subtitle text-ink border-b border-hairline-soft pb-2">
                                 {group.label}
                                 <span className="ml-2 text-xs font-normal text-muted-foreground">({group.items.length})</span>
                             </h2>
@@ -238,9 +241,9 @@ export default function DncGeneralPage() {
                                         : `/detecciones/${item.id}`;
 
                                     return (
-                                        <div key={`${item._type}-${item.id}`} className="border border-gray-200 rounded-lg overflow-hidden bg-white shadow-sm">
+                                        <div key={`${item._type}-${item.id}`} className="border border-hairline-soft rounded-xl overflow-hidden bg-canvas">
 
-                                            <div className="flex items-center justify-between gap-3 px-4 py-3 bg-slate-50 border-b">
+                                            <div className="flex items-center justify-between gap-3 px-4 py-3 bg-surface-soft border-b border-hairline-soft">
                                                 <div className="flex items-center gap-2.5 min-w-0 flex-1">
                                                     <span
                                                         className="w-3.5 h-3.5 rounded-full flex-shrink-0"
@@ -265,7 +268,7 @@ export default function DncGeneralPage() {
                                                 <Button
                                                     size="sm"
                                                     variant="outline"
-                                                    className="border-primary text-primary hover:bg-primary hover:text-white flex-shrink-0"
+                                                    className="flex-shrink-0"
                                                     onClick={() => router.push(href)}
                                                 >
                                                     <ExternalLink className="w-3.5 h-3.5 mr-1.5" />

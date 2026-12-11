@@ -13,6 +13,8 @@ import { DETECCION_STATUSES, getDeteccionStatus, getDeteccionStatusByColor } fro
 import { DataTableShell } from '@/components/data-table-shell';
 import { EmptyState } from '@/components/empty-state';
 import { LoadingState } from '@/components/loading-state';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Button } from '@/components/ui/button';
 
 const MONTHS = ['ENE', 'FEB', 'MAR', 'ABR', 'MAY', 'JUN', 'JUL', 'AGO', 'SEP', 'OCT', 'NOV', 'DIC'];
 const TOTAL_COLS = 14;
@@ -295,24 +297,24 @@ export default function DncPage() {
                 actions={
                     <>
                         {years.length > 0 && (
-                            <select
-                                value={selectedYearId}
-                                onChange={e => setSelectedYearId(e.target.value)}
-                                className="border border-gray-200 rounded-lg px-4 py-2 text-sm bg-white shadow-sm focus:outline-none focus:ring-2 focus:ring-primary w-fit"
-                            >
-                                {years.map(y => (
-                                    <option key={y.id} value={y.id}>{y.year}</option>
-                                ))}
-                            </select>
+                            <Select value={selectedYearId} onValueChange={v => setSelectedYearId(v)}>
+                                <SelectTrigger aria-label="Año" className="w-fit min-w-[120px]">
+                                    <SelectValue />
+                                </SelectTrigger>
+                                <SelectContent>
+                                    {years.map(y => <SelectItem key={y.id} value={y.id}>{y.year}</SelectItem>)}
+                                </SelectContent>
+                            </Select>
                         )}
-                        <button
+                        <Button
+                            variant="outline"
                             onClick={handleExportPdf}
                             disabled={isLoading || isEmpty || isPdfLoading}
-                            className="flex items-center gap-1.5 px-3 py-2 text-sm rounded-lg border border-gray-200 bg-white shadow-sm hover:bg-slate-50 disabled:opacity-50 disabled:cursor-not-allowed transition-colors font-medium text-ink-button"
+                            className="flex items-center gap-1.5"
                         >
                             <FileDown className="w-4 h-4" />
                             {isPdfLoading ? 'Generando...' : 'Exportar PDF'}
-                        </button>
+                        </Button>
                     </>
                 }
             />
@@ -403,7 +405,7 @@ export default function DncPage() {
                                                             ({ ...prev, [course.id]: e.target.value }))}
                                                         onBlur={() => handleDncCommentBlur(course.id)}
                                                         placeholder="Comentario..."
-                                                        className="w-full text-xs bg-transparent border-0 outline-none focus:bg-white focus:ring-1 focus:ring-primary rounded px-1 py-0.5 placeholder:text-gray-300 transition-all"
+                                                        className="w-full text-xs bg-transparent border-0 outline-none focus:bg-canvas focus:ring-1 focus:ring-primary rounded-sm px-1 py-0.5 placeholder:text-muted-foreground transition-all"
                                                     />
                                                 </div>
                                             </td>
@@ -465,7 +467,7 @@ export default function DncPage() {
                                                             });
                                                         }}
                                                         placeholder="Comentario..."
-                                                        className="w-full text-xs bg-transparent border-0 outline-none focus:bg-white focus:ring-1 focus:ring-primary rounded px-1 py-0.5 placeholder:text-gray-300 transition-all"
+                                                        className="w-full text-xs bg-transparent border-0 outline-none focus:bg-canvas focus:ring-1 focus:ring-primary rounded-sm px-1 py-0.5 placeholder:text-muted-foreground transition-all"
                                                     />
                                                 </div>
                                             </td>

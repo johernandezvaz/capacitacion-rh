@@ -421,6 +421,7 @@ export function DeteccionFormModal({ open, onOpenChange, onSaved, plantId, yearI
                   className="ml-1 rounded-full hover:bg-destructive/10 hover:text-destructive p-0.5 transition-colors"
                   onClick={e => { e.stopPropagation(); removeTab(tab.id); }}
                   title="Eliminar pestaña"
+                  aria-label="Eliminar pestaña"
                 >
                   <X className="w-3 h-3" />
                 </button>
@@ -433,6 +434,7 @@ export function DeteccionFormModal({ open, onOpenChange, onSaved, plantId, yearI
               onClick={addTab}
               className="flex items-center gap-1 px-2 py-2 text-sm text-muted-foreground hover:text-primary hover:bg-primary-soft/60 rounded transition-colors flex-shrink-0"
               title="Agregar detección"
+              aria-label="Agregar detección"
             >
               <Plus className="w-4 h-4" />
             </button>
@@ -466,25 +468,26 @@ export function DeteccionFormModal({ open, onOpenChange, onSaved, plantId, yearI
               )}
 
               <div className="space-y-1.5">
-                <Label>Nombre <span className="text-destructive">*</span></Label>
+                <Label htmlFor={`det-nombre-${activeTab.id}`}>Nombre<span aria-hidden="true" className="ml-0.5 text-critical">*</span></Label>
                 <div
                   className="relative"
                   onBlur={() => { blurRef.current[activeTab.id] = setTimeout(() => updateTab(activeTab.id, { showSuggestions: false }), 150); }}
                   onFocus={() => { if (blurRef.current[activeTab.id]) clearTimeout(blurRef.current[activeTab.id]); }}
                 >
                   <Input
+                    id={`det-nombre-${activeTab.id}`}
                     value={activeTab.nombre}
                     onChange={e => handleNombreChange(activeTab.id, e.target.value)}
                     placeholder="Nombre de la detección"
                   />
                   {activeTab.showSuggestions && activeTab.suggestions.length > 0 && (
-                    <div className="absolute z-50 left-0 right-0 top-full mt-1 bg-white border border-gray-200 rounded-md shadow-lg overflow-hidden">
+                    <div className="absolute z-50 left-0 right-0 top-full mt-1 bg-canvas border border-hairline-soft rounded-field shadow-elevation-2 overflow-hidden">
                       {activeTab.suggestions.map(sug => (
                         <button
                           key={sug.id}
                           type="button"
                           onMouseDown={e => { e.preventDefault(); handleSelectSuggestion(activeTab.id, sug); }}
-                          className="w-full flex items-center gap-2.5 px-3 py-2 text-sm hover:bg-slate-50 text-left transition-colors border-b last:border-0"
+                          className="w-full flex items-center gap-2.5 px-3 py-2 text-sm hover:bg-surface-soft text-left transition-colors border-b last:border-0"
                         >
                           <span className="w-3 h-3 rounded-full flex-shrink-0" style={{ background: sug.color || '#2166be' }} />
                           <span className="flex-1 font-medium text-ink-button truncate">{sug.nombre}</span>
@@ -515,19 +518,19 @@ export function DeteccionFormModal({ open, onOpenChange, onSaved, plantId, yearI
                       />
                     </div>
                     {activeTab.linkedCourseId && !(editingId && editingData?.course_id) && (
-                      <button type="button" onClick={() => clearCourse(activeTab.id)} className="p-2 rounded-md hover:bg-muted text-muted-foreground hover:text-foreground transition-colors" title="Limpiar">
+                      <button type="button" onClick={() => clearCourse(activeTab.id)} className="p-2 rounded-md hover:bg-muted text-muted-foreground hover:text-foreground transition-colors" title="Limpiar" aria-label="Limpiar">
                         <X className="w-4 h-4" />
                       </button>
                     )}
                   </div>
                   {activeTab.showCourseSuggestions && activeTab.courseSuggestions.length > 0 && (
-                    <div className="absolute z-50 left-0 right-0 top-full mt-1 bg-white border border-gray-200 rounded-md shadow-lg overflow-hidden">
+                    <div className="absolute z-50 left-0 right-0 top-full mt-1 bg-canvas border border-hairline-soft rounded-field shadow-elevation-2 overflow-hidden">
                       {activeTab.courseSuggestions.map(opt => (
                         <button
                           key={opt.id}
                           type="button"
                           onMouseDown={e => { e.preventDefault(); handleSelectCourse(activeTab.id, opt); }}
-                          className="w-full flex items-center gap-2 px-3 py-2 text-sm hover:bg-slate-50 text-left transition-colors border-b last:border-0"
+                          className="w-full flex items-center gap-2 px-3 py-2 text-sm hover:bg-surface-soft text-left transition-colors border-b last:border-0"
                         >
                           <span className="flex-1 font-medium text-ink-button truncate">{opt.name}</span>
                           {opt.year && <span className="text-xs text-muted-foreground flex-shrink-0">{opt.year}</span>}
@@ -537,8 +540,8 @@ export function DeteccionFormModal({ open, onOpenChange, onSaved, plantId, yearI
                   )}
                 </div>
                 {activeTab.linkedCourseId && (
-                  <p className="text-xs text-[#22c55e] font-medium flex items-center gap-1">
-                    <span className="inline-block w-2 h-2 rounded-full bg-[#22c55e]" />
+                  <p className="text-caption-bold text-success-soft-text flex items-center gap-1.5">
+                    <span aria-hidden="true" className="inline-block w-2 h-2 rounded-full bg-success" />
                     Curso vinculado: {activeTab.selectedCourseName}
                   </p>
                 )}
@@ -556,7 +559,7 @@ export function DeteccionFormModal({ open, onOpenChange, onSaved, plantId, yearI
                   value={activeTab.empSearch}
                   onChange={e => updateTab(activeTab.id, { empSearch: e.target.value })}
                 />
-                <div className="border rounded-md p-2 max-h-52 overflow-y-auto space-y-0.5 bg-white">
+                <div className="border border-hairline-soft rounded-field p-2 max-h-52 overflow-y-auto space-y-0.5 bg-canvas">
                   {allEmps.length === 0 ? (
                     <p role="status" className="text-xs text-muted-foreground p-2">Cargando empleados...</p>
                   ) : filteredEmps.length === 0 ? (
@@ -564,7 +567,7 @@ export function DeteccionFormModal({ open, onOpenChange, onSaved, plantId, yearI
                   ) : (
                     filteredEmps.map(emp => (
                       <label key={emp.id} className={`flex items-start gap-2 cursor-pointer rounded px-2 py-1.5 text-sm transition-colors ${activeTab.selEmps.has(emp.id) ? 'bg-primary-soft text-primary' : 'hover:bg-muted/50'}`}>
-                        <input type="checkbox" checked={activeTab.selEmps.has(emp.id)} onChange={() => toggleEmp(activeTab.id, emp.id)} className="w-4 h-4 rounded mt-0.5 flex-shrink-0" />
+                        <input type="checkbox" checked={activeTab.selEmps.has(emp.id)} onChange={() => toggleEmp(activeTab.id, emp.id)} className="h-[18px] w-[18px] rounded-sm mt-0.5 flex-shrink-0 accent-primary" />
                         <div className="min-w-0">
                           {emp.numero_empleado && (
                             <span className="text-[10px] font-mono text-muted-foreground mr-1.5">#{emp.numero_empleado}</span>
@@ -597,11 +600,11 @@ export function DeteccionFormModal({ open, onOpenChange, onSaved, plantId, yearI
                   <Label htmlFor={`inst_externo_${activeTab.id}`} className="cursor-pointer">Inst. Externo</Label>
                 </div>
 
-                <div className="space-y-1.5"><Label>Proveedor Sugerido</Label><Input value={activeTab.proveedor_sugerido} onChange={e => updateTab(activeTab.id, { proveedor_sugerido: e.target.value })} placeholder="—" /></div>
-                <div className="space-y-1.5"><Label>Costo</Label><Input type="number" min="0" step="any" value={activeTab.costo} onChange={e => updateTab(activeTab.id, { costo: e.target.value })} placeholder="0.00" /></div>
-                <div className="space-y-1.5"><Label>Duración (hrs)</Label><Input type="number" min="0" step="0.5" value={activeTab.duration_hours} onChange={e => updateTab(activeTab.id, { duration_hours: e.target.value })} placeholder="0" /></div>
-                <div className="space-y-1.5"><Label>Fecha Programada</Label><Input type="date" value={activeTab.fecha_programada} onChange={e => updateTab(activeTab.id, { fecha_programada: e.target.value })} /></div>
-                <div className="space-y-1.5"><Label>Fecha Real</Label><Input type="date" value={activeTab.fecha_real} onChange={e => updateTab(activeTab.id, { fecha_real: e.target.value })} /></div>
+                <div className="space-y-1.5"><Label htmlFor={`det-proveedor-${activeTab.id}`}>Proveedor Sugerido</Label><Input id={`det-proveedor-${activeTab.id}`}  value={activeTab.proveedor_sugerido} onChange={e => updateTab(activeTab.id, { proveedor_sugerido: e.target.value })} placeholder="—" /></div>
+                <div className="space-y-1.5"><Label htmlFor={`det-costo-${activeTab.id}`}>Costo</Label><Input id={`det-costo-${activeTab.id}`}  type="number" min="0" step="any" value={activeTab.costo} onChange={e => updateTab(activeTab.id, { costo: e.target.value })} placeholder="0.00" /></div>
+                <div className="space-y-1.5"><Label htmlFor={`det-duracion-${activeTab.id}`}>Duración (hrs)</Label><Input id={`det-duracion-${activeTab.id}`}  type="number" min="0" step="0.5" value={activeTab.duration_hours} onChange={e => updateTab(activeTab.id, { duration_hours: e.target.value })} placeholder="0" /></div>
+                <div className="space-y-1.5"><Label htmlFor={`det-fecha-prog-${activeTab.id}`}>Fecha Programada</Label><Input id={`det-fecha-prog-${activeTab.id}`}  type="date" value={activeTab.fecha_programada} onChange={e => updateTab(activeTab.id, { fecha_programada: e.target.value })} /></div>
+                <div className="space-y-1.5"><Label htmlFor={`det-fecha-real-${activeTab.id}`}>Fecha Real</Label><Input id={`det-fecha-real-${activeTab.id}`}  type="date" value={activeTab.fecha_real} onChange={e => updateTab(activeTab.id, { fecha_real: e.target.value })} /></div>
               </div>
 
               <div className="space-y-2">
@@ -609,7 +612,7 @@ export function DeteccionFormModal({ open, onOpenChange, onSaved, plantId, yearI
                 <div className="grid grid-cols-2 gap-2 pt-1">
                   {CB.map(({ key, label }) => (
                     <label key={key} className="flex items-center gap-2 cursor-pointer">
-                      <input type="checkbox" checked={activeTab[key]} onChange={e => updateTab(activeTab.id, { [key]: e.target.checked })} className="w-4 h-4 rounded border-gray-300" />
+                      <input type="checkbox" checked={activeTab[key]} onChange={e => updateTab(activeTab.id, { [key]: e.target.checked })} className="h-[18px] w-[18px] rounded-sm border-hairline accent-primary" />
                       <span className="text-sm">{label}</span>
                     </label>
                   ))}

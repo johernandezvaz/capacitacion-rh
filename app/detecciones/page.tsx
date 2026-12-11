@@ -16,6 +16,8 @@ import { getDeteccionStatus, getDeteccionStatusByColor } from '@/lib/status-pres
 import { DataTableShell } from '@/components/data-table-shell';
 import { EmptyState } from '@/components/empty-state';
 import { LoadingState } from '@/components/loading-state';
+import { Input, fieldClassName } from '@/components/ui/input';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 
 export { STATUS_CONFIG, fmtDate } from '@/lib/detecciones-utils';
 export type { DeteccionStatus } from '@/lib/detecciones-utils';
@@ -332,24 +334,30 @@ export default function DeteccionesPage() {
                 actions={
                     <>
                         {years.length > 0 && (
-                            <select value={selectedYearId} onChange={e => setSelectedYearId(e.target.value)}
-                                className="border border-gray-200 rounded-lg px-3 py-2 text-sm bg-white shadow-sm focus:outline-none focus:ring-2 focus:ring-primary">
-                                {years.map(y => <option key={y.id} value={y.id}>{y.year}</option>)}
-                            </select>
+                            <Select value={selectedYearId} onValueChange={v => setSelectedYearId(v)}>
+                                <SelectTrigger aria-label="Año" className="w-fit min-w-[120px]">
+                                    <SelectValue />
+                                </SelectTrigger>
+                                <SelectContent>
+                                    {years.map(y => <SelectItem key={y.id} value={y.id}>{y.year}</SelectItem>)}
+                                </SelectContent>
+                            </Select>
                         )}
                         <div className="relative">
-                            <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted-foreground pointer-events-none" />
-                            <input
+                            <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground pointer-events-none" />
+                            <Input
                                 type="text"
                                 value={searchTerm}
                                 onChange={e => setSearchTerm(e.target.value)}
                                 placeholder="Buscar empleado o detección..."
-                                className="pl-8 pr-3 py-2 text-sm border border-gray-200 rounded-lg bg-white shadow-sm focus:outline-none focus:ring-2 focus:ring-primary w-56"
+                                aria-label="Buscar empleado o detección"
+                                className="pl-10 rounded-pill w-full sm:w-64"
                             />
                         </div>
                         {groups.length > 0 && (
                             <select value={filterArea} onChange={e => setFilterArea(e.target.value)}
-                                className="border border-gray-200 rounded-lg px-3 py-2 text-sm bg-white shadow-sm focus:outline-none focus:ring-2 focus:ring-primary">
+                                aria-label="Filtrar por área"
+                                className={`h-11 ${fieldClassName}`}>
                                 <option value="">Todas las áreas</option>
                                 {groups.map(g => <option key={g.area} value={g.area}>{g.area}</option>)}
                             </select>
@@ -363,23 +371,27 @@ export default function DeteccionesPage() {
                 }
             />
 
-            <div className="flex gap-1 border-b border-border mb-6">
+            <div role="tablist" className="flex flex-wrap gap-2 mb-8">
                 <button
                     onClick={() => setActiveTab('activos')}
-                    className={`px-4 py-2 text-sm font-medium border-b-2 transition-colors ${
+                    role="tab"
+                    aria-selected={activeTab === 'activos'}
+                    className={`inline-flex items-center rounded-pill border px-4 py-2 text-body-sm-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
                         activeTab === 'activos'
-                            ? 'border-primary text-primary'
-                            : 'border-transparent text-muted-foreground hover:text-foreground'
+                            ? 'border-ink-button bg-ink-button text-ink-button-foreground'
+                            : 'border-hairline bg-canvas text-ink hover:bg-primary-soft'
                     }`}
                 >
                     Activos
                 </button>
                 <button
                     onClick={() => setActiveTab('bajas')}
-                    className={`px-4 py-2 text-sm font-medium border-b-2 transition-colors ${
+                    role="tab"
+                    aria-selected={activeTab === 'bajas'}
+                    className={`inline-flex items-center rounded-pill border px-4 py-2 text-body-sm-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
                         activeTab === 'bajas'
-                            ? 'border-primary text-primary'
-                            : 'border-transparent text-muted-foreground hover:text-foreground'
+                            ? 'border-ink-button bg-ink-button text-ink-button-foreground'
+                            : 'border-hairline bg-canvas text-ink hover:bg-primary-soft'
                     }`}
                 >
                     Bajas
@@ -395,7 +407,7 @@ export default function DeteccionesPage() {
                         ? `No hay detecciones activas para ${selectedYear?.year}`
                         : 'No hay empleados de baja con detecciones registradas'}
                     action={activeTab === 'activos' && (
-                        <Button size="lg" onClick={openCreate}>
+                        <Button onClick={openCreate}>
                             <Plus className="w-4 h-4 mr-1" />Nueva Detección
                         </Button>
                     )}
@@ -408,20 +420,20 @@ export default function DeteccionesPage() {
                                 <span className="font-bold text-sm text-white">{grp.area}</span>
                                 <button
                                     onClick={() => handleExportAreaPdf(grp)}
-                                    className="flex items-center gap-1.5 text-xs font-medium text-white/80 hover:text-white bg-white/10 hover:bg-white/20 rounded px-2.5 py-1 transition-colors"
+                                    className="flex items-center gap-1.5 text-caption-bold text-white/80 hover:text-white bg-white/10 hover:bg-white/20 rounded-pill px-3 py-1 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                                     title={`Exportar PDF — ${grp.area}`}
                                 >
                                     <FileDown className="w-3.5 h-3.5" />
                                     Exportar PDF — {grp.area}
                                 </button>
                             </div>
-                            <div className="space-y-4 border border-t-0 rounded-b-lg overflow-hidden bg-white">
+                            <div className="space-y-4 border border-t-0 rounded-b-lg border-hairline-soft overflow-hidden bg-canvas">
                                 {grp.empleados.map((emp, empIdx) => (
                                     <div key={emp.id}>
                                         <div className={`px-4 py-2 text-sm font-semibold text-white flex items-center gap-3 ${empIdx % 2 === 0 ? 'bg-ink-button' : 'bg-ink-button'}`}>
                                             <span>{emp.nombre}</span>
                                             {activeTab === 'bajas' && (
-                                                <span className="inline-flex items-center px-1.5 py-0.5 rounded-sm text-[10px] font-medium bg-gray-200 text-gray-600 ml-2">
+                                                <span className="inline-flex items-center rounded-pill bg-white/15 px-2 py-0.5 text-micro font-semibold text-white ml-2">
                                                     Baja
                                                 </span>
                                             )}
@@ -444,8 +456,7 @@ export default function DeteccionesPage() {
                                                             {etiquetas.map((e, i) => e && <StatusBadge key={i} status={e} />)}
                                                             {det.course_id && (
                                                                 <span
-                                                                    className="text-[10px] px-1.5 py-0.5 rounded-full font-medium flex items-center gap-1 text-success-soft-text"
-                                                                    style={{ background: '#22c55e22', border: '1px solid #22c55e44' }}
+                                                                    className="text-[10px] px-1.5 py-0.5 rounded-full font-medium flex items-center gap-1 text-success-soft-text bg-success-soft-bg border border-success/30"
                                                                 >
                                                                     <svg width="8" height="8" viewBox="0 0 8 8" fill="currentColor">
                                                                         <circle cx="4" cy="4" r="4"/>
@@ -473,10 +484,11 @@ export default function DeteccionesPage() {
                                                                         className="h-6 px-2 text-[10px] rounded bg-warning hover:bg-warning/90 text-warning-foreground font-semibold"
                                                                         onClick={() => handleRemoveEmpleado(det.id, emp.id, det._emp_key)}
                                                                     >¿Quitar?</button>
-                                                                    <button
-                                                                        className="h-6 px-2 text-[10px] rounded bg-ink/10 hover:bg-ink/20 text-ink"
+                                                                    <Button
+                                                                        size="sm" variant="outline"
+                                                                        className="h-6 px-2 text-[10px]"
                                                                         onClick={() => setConfirmRemoveEmp(null)}
-                                                                    >Cancelar</button>
+                                                                    >Cancelar</Button>
                                                                 </div>
                                                             ) : (
                                                                 <Button
@@ -492,14 +504,16 @@ export default function DeteccionesPage() {
 
                                                             {confirmDeleteDet === det.id ? (
                                                                 <div className="flex items-center gap-1">
-                                                                    <button
-                                                                        className="h-6 px-2 text-[10px] rounded bg-destructive hover:bg-destructive/90 text-destructive-foreground font-semibold"
+                                                                    <Button
+                                                                        size="sm" variant="destructive"
+                                                                        className="h-6 px-2 text-[10px]"
                                                                         onClick={() => handleDeleteDeteccion(det.id)}
-                                                                    >¿Eliminar?</button>
-                                                                    <button
-                                                                        className="h-6 px-2 text-[10px] rounded bg-ink/10 hover:bg-ink/20 text-ink"
+                                                                    >¿Eliminar?</Button>
+                                                                    <Button
+                                                                        size="sm" variant="outline"
+                                                                        className="h-6 px-2 text-[10px]"
                                                                         onClick={() => setConfirmDeleteDet(null)}
-                                                                    >Cancelar</button>
+                                                                    >Cancelar</Button>
                                                                 </div>
                                                             ) : (
                                                                 <Button
@@ -549,6 +563,7 @@ export default function DeteccionesPage() {
                                                                                     className="h-7 px-2 hover:bg-black/10"
                                                                                     style={{ color: rowColor.text }}
                                                                                     title={`Estado de ${emp.nombre} — ${det.nombre}`}
+                                                                                    aria-label={`Estado de ${emp.nombre} — ${det.nombre}`}
                                                                                     onClick={() => openEstadoIndividual(emp, det)}
                                                                                 >
                                                                                     <PencilLine className="w-3.5 h-3.5" />

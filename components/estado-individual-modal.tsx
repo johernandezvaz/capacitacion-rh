@@ -84,7 +84,8 @@ export function EstadoIndividualModal({
                 key={c.hex}
                 type="button"
                 onClick={() => setColor(c.hex)}
-                className={`flex flex-col items-center gap-1.5 rounded-lg border-2 p-2 transition-all ${active ? 'border-gray-800 bg-gray-50 shadow-sm' : 'border-gray-200 hover:border-gray-400'
+                aria-pressed={active}
+                className={`flex flex-col items-center gap-1.5 rounded-lg border-2 p-2 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${active ? 'border-primary bg-primary-soft' : 'border-hairline-soft hover:border-ink'
                   }`}
               >
                 <div className="relative w-8 h-8">
