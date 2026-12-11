@@ -61,7 +61,7 @@ export default function HomePage() {
           </div>
           <Button
             onClick={() => setIsCreateModalOpen(true)}
-            className="bg-[#2166be] hover:bg-[#1a5299] text-white w-full sm:w-auto"
+            className="w-full sm:w-auto"
             size="lg"
           >
             <Plus className="w-5 h-5 mr-2" />
@@ -91,7 +91,6 @@ export default function HomePage() {
             </p>
             <Button
               onClick={() => setIsCreateModalOpen(true)}
-              className="bg-[#2166be] hover:bg-[#1a5299] text-white"
             >
               <Plus className="w-5 h-5 mr-2" />
               Crear Año

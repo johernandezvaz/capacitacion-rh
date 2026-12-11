@@ -70,7 +70,7 @@ export default function ChangePasswordPage() {
   if (isChecking) {
     return (
       <div className="min-h-screen flex items-center justify-center">
-        <div className="w-8 h-8 border-4 border-[#2166be] border-t-transparent rounded-full animate-spin" />
+        <div className="w-8 h-8 border-4 border-primary border-t-transparent rounded-full animate-spin" />
       </div>
     );
   }
@@ -79,7 +79,7 @@ export default function ChangePasswordPage() {
     <div className="min-h-screen bg-slate-50 flex items-center justify-center p-4">
       <div className="w-full max-w-sm">
         <div className="flex flex-col items-center mb-8">
-          <div className="bg-[#192b52] rounded-xl p-4 mb-4 flex items-center justify-center w-20 h-20">
+          <div className="bg-ink-button rounded-xl p-4 mb-4 flex items-center justify-center w-20 h-20">
             <Image
               src="/safe-demo_logo-blc-Photoroom.png"
               alt="Safe Demo Logo"
@@ -97,8 +97,8 @@ export default function ChangePasswordPage() {
         </div>
 
         <div className="bg-white border border-border rounded-xl shadow-sm p-6 space-y-5">
-          <div className="rounded-md bg-amber-50 border border-amber-200 px-3 py-2">
-            <p className="text-sm text-amber-800">
+          <div className="rounded-md bg-warning-soft-bg border border-warning/30 px-3 py-2">
+            <p className="text-sm text-warning-soft-text">
               Por seguridad, debes cambiar tu contraseña temporal antes de continuar.
             </p>
           </div>
@@ -116,7 +116,7 @@ export default function ChangePasswordPage() {
                 value={currentPassword}
                 onChange={(e) => setCurrentPassword(e.target.value)}
                 placeholder="Contraseña temporal"
-                className="w-full h-10 px-3 rounded-md border border-input bg-background text-sm ring-offset-background placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-[#2166be] focus:border-transparent transition-all"
+                className="w-full h-10 px-3 rounded-md border border-input bg-background text-sm ring-offset-background placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all"
               />
             </div>
             <div className="space-y-1.5">
@@ -131,7 +131,7 @@ export default function ChangePasswordPage() {
                 value={newPassword}
                 onChange={(e) => setNewPassword(e.target.value)}
                 placeholder="Mínimo 8 caracteres"
-                className="w-full h-10 px-3 rounded-md border border-input bg-background text-sm ring-offset-background placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-[#2166be] focus:border-transparent transition-all"
+                className="w-full h-10 px-3 rounded-md border border-input bg-background text-sm ring-offset-background placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all"
               />
             </div>
 
@@ -147,20 +147,20 @@ export default function ChangePasswordPage() {
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
                 placeholder="Repite la nueva contraseña"
-                className="w-full h-10 px-3 rounded-md border border-input bg-background text-sm ring-offset-background placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-[#2166be] focus:border-transparent transition-all"
+                className="w-full h-10 px-3 rounded-md border border-input bg-background text-sm ring-offset-background placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all"
               />
             </div>
 
             {error && (
-              <div className="rounded-md bg-red-50 border border-red-200 px-3 py-2">
-                <p className="text-sm text-red-700">{error}</p>
+              <div className="rounded-md bg-destructive/10 border border-destructive/30 px-3 py-2">
+                <p className="text-sm text-destructive">{error}</p>
               </div>
             )}
 
             <button
               type="submit"
               disabled={isLoading}
-              className="w-full h-10 bg-[#2166be] hover:bg-[#1a5299] disabled:opacity-60 text-white font-medium rounded-md text-sm transition-colors duration-200 flex items-center justify-center gap-2"
+              className="w-full h-10 bg-primary hover:bg-primary-deep disabled:opacity-60 text-white font-medium rounded-md text-sm transition-colors duration-200 flex items-center justify-center gap-2"
             >
               {isLoading ? (
                 <>
