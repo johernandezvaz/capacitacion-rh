@@ -141,7 +141,7 @@ export function OjtSignatureCanvas({ currentUrl, instanceId, fieldKey, onSave, d
             <DialogTitle>Capturar Firma</DialogTitle>
           </DialogHeader>
 
-          <div className="border-2 border-dashed border-hairline rounded-lg overflow-hidden bg-canvas">
+          <div className="border-2 border-dashed border-hairline rounded-field overflow-hidden bg-canvas">
             <canvas
               ref={canvasRef}
               width={600}

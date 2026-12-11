@@ -439,7 +439,7 @@ export default function ColdQuestionnairePage({
                                 className="flex flex-wrap gap-4"
                             >
                                 {COLD_PERCENTAGE_OPTIONS.map((option) => (
-                                    <div key={option.value} className="relative flex min-h-11 items-center gap-3 rounded-lg border border-hairline bg-canvas px-4 transition-colors hover:border-ink [&:has([data-state=checked])]:border-primary [&:has([data-state=checked])]:bg-primary-soft [&:has([data-state=checked])]:ring-1 [&:has([data-state=checked])]:ring-primary">
+                                    <div key={option.value} className="relative flex min-h-11 items-center gap-3 rounded-field border border-hairline bg-canvas px-4 transition-colors hover:border-ink [&:has([data-state=checked])]:border-primary [&:has([data-state=checked])]:bg-primary-soft [&:has([data-state=checked])]:ring-1 [&:has([data-state=checked])]:ring-primary">
                                         <RadioGroupItem value={option.value.toString()} id={`${question.id}-${option.value}`} />
                                         <Label
                                             htmlFor={`${question.id}-${option.value}`}

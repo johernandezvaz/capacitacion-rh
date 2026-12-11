@@ -424,7 +424,7 @@ export default function HotQuestionnairePage({
                                 onValueChange={(val) => updateResponse(q.question_key, parseInt(val), 'percentage')}
                             >
                                 {PERCENTAGE_OPTIONS.map(opt => (
-                                    <div key={opt.value} className="relative flex min-h-11 items-center gap-3 rounded-lg border border-hairline bg-canvas px-4 transition-colors hover:border-ink [&:has([data-state=checked])]:border-primary [&:has([data-state=checked])]:bg-primary-soft [&:has([data-state=checked])]:ring-1 [&:has([data-state=checked])]:ring-primary">
+                                    <div key={opt.value} className="relative flex min-h-11 items-center gap-3 rounded-field border border-hairline bg-canvas px-4 transition-colors hover:border-ink [&:has([data-state=checked])]:border-primary [&:has([data-state=checked])]:bg-primary-soft [&:has([data-state=checked])]:ring-1 [&:has([data-state=checked])]:ring-primary">
                                         <RadioGroupItem value={opt.value.toString()} id={`${q.id}-${opt.value}`} />
                                         <Label
                                             htmlFor={`${q.id}-${opt.value}`}
@@ -457,11 +457,11 @@ export default function HotQuestionnairePage({
                                         onValueChange={(val) => updateResponse(q.question_key, val === 'true', 'yes_no')}
                                         className="flex gap-4"
                                     >
-                                        <div className="relative flex min-h-11 items-center gap-3 rounded-lg border border-hairline bg-canvas px-4 transition-colors hover:border-ink [&:has([data-state=checked])]:border-primary [&:has([data-state=checked])]:bg-primary-soft [&:has([data-state=checked])]:ring-1 [&:has([data-state=checked])]:ring-primary min-w-28">
+                                        <div className="relative flex min-h-11 items-center gap-3 rounded-field border border-hairline bg-canvas px-4 transition-colors hover:border-ink [&:has([data-state=checked])]:border-primary [&:has([data-state=checked])]:bg-primary-soft [&:has([data-state=checked])]:ring-1 [&:has([data-state=checked])]:ring-primary min-w-28">
                                             <RadioGroupItem value="true" id={`${q.id}-yes`} />
                                             <Label htmlFor={`${q.id}-yes`} className="flex-1 cursor-pointer py-3 font-normal">Sí</Label>
                                         </div>
-                                        <div className="relative flex min-h-11 items-center gap-3 rounded-lg border border-hairline bg-canvas px-4 transition-colors hover:border-ink [&:has([data-state=checked])]:border-primary [&:has([data-state=checked])]:bg-primary-soft [&:has([data-state=checked])]:ring-1 [&:has([data-state=checked])]:ring-primary min-w-28">
+                                        <div className="relative flex min-h-11 items-center gap-3 rounded-field border border-hairline bg-canvas px-4 transition-colors hover:border-ink [&:has([data-state=checked])]:border-primary [&:has([data-state=checked])]:bg-primary-soft [&:has([data-state=checked])]:ring-1 [&:has([data-state=checked])]:ring-primary min-w-28">
                                             <RadioGroupItem value="false" id={`${q.id}-no`} />
                                             <Label htmlFor={`${q.id}-no`} className="flex-1 cursor-pointer py-3 font-normal">No</Label>
                                         </div>
