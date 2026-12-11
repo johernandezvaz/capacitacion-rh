@@ -302,8 +302,8 @@ export default function DncPage() {
             <div className="max-w-full">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
                     <div className="flex items-center gap-3">
-                        <div className="flex items-center justify-center w-12 h-12 rounded-full bg-blue-100 flex-shrink-0">
-                            <CalendarDays className="w-6 h-6 text-[#2166be]" />
+                        <div className="flex items-center justify-center w-12 h-12 rounded-full bg-primary-soft flex-shrink-0">
+                            <CalendarDays className="w-6 h-6 text-primary" />
                         </div>
                         <div>
                             <h1 className="text-2xl sm:text-3xl font-bold">Calendario de Capacitación</h1>
@@ -315,7 +315,7 @@ export default function DncPage() {
                             <select
                                 value={selectedYearId}
                                 onChange={e => setSelectedYearId(e.target.value)}
-                                className="border border-gray-200 rounded-lg px-4 py-2 text-sm bg-white shadow-sm focus:outline-none focus:ring-2 focus:ring-[#2166be] w-fit"
+                                className="border border-gray-200 rounded-lg px-4 py-2 text-sm bg-white shadow-sm focus:outline-none focus:ring-2 focus:ring-primary w-fit"
                             >
                                 {years.map(y => (
                                     <option key={y.id} value={y.id}>{y.year}</option>
@@ -325,7 +325,7 @@ export default function DncPage() {
                         <button
                             onClick={handleExportPdf}
                             disabled={isLoading || isEmpty || isPdfLoading}
-                            className="flex items-center gap-1.5 px-3 py-2 text-sm rounded-lg border border-gray-200 bg-white shadow-sm hover:bg-slate-50 disabled:opacity-50 disabled:cursor-not-allowed transition-colors font-medium text-[#192b52]"
+                            className="flex items-center gap-1.5 px-3 py-2 text-sm rounded-lg border border-gray-200 bg-white shadow-sm hover:bg-slate-50 disabled:opacity-50 disabled:cursor-not-allowed transition-colors font-medium text-ink-button"
                         >
                             <FileDown className="w-4 h-4" />
                             {isPdfLoading ? 'Generando...' : 'Exportar PDF'}
@@ -345,9 +345,9 @@ export default function DncPage() {
                     <div className="overflow-x-auto overflow-y-auto" style={{ maxHeight: 'calc(100vh - 220px)' }}>
                         <table className="border-collapse w-full" style={{ minWidth: '1000px' }}>
                             <thead className="sticky top-0 z-30" style={{ boxShadow: '0 1px 0 0 #e5e7eb' }}>
-                                <tr style={{ background: '#192b52' }}>
-                                    <th className="sticky left-0 z-40 text-left px-3 py-3 text-xs font-semibold text-white border-r"
-                                        style={{ width: 240, minWidth: 240, background: '#192b52', borderColor: 'rgba(255,255,255,0.15)' }}>
+                                <tr className="bg-ink-button">
+                                    <th className="sticky left-0 z-40 bg-ink-button text-left px-3 py-3 text-xs font-semibold text-white border-r"
+                                        style={{ width: 240, minWidth: 240, borderColor: 'rgba(255,255,255,0.15)' }}>
                                         TEMA
                                     </th>
                                     {MONTHS.map(m => (
@@ -380,7 +380,7 @@ export default function DncPage() {
                                                     <td className="sticky left-0 z-10 px-3 py-2 border-r border-b border-gray-100 text-sm"
                                                         style={{ width: 240, minWidth: 240, background: 'inherit' }}>
                                                         <Link href={`/course/${course.id}`}
-                                                            className="text-[#2166be] hover:text-[#1a5299] hover:underline font-medium leading-snug">
+                                                            className="text-primary hover:text-primary-deep hover:underline font-medium leading-snug">
                                                             {course.name}
                                                         </Link>
                                                     </td>
@@ -426,7 +426,7 @@ export default function DncPage() {
                                                                     ({ ...prev, [course.id]: e.target.value }))}
                                                                 onBlur={() => handleDncCommentBlur(course.id)}
                                                                 placeholder="Comentario..."
-                                                                className="w-full text-xs bg-transparent border-0 outline-none focus:bg-white focus:ring-1 focus:ring-[#2166be] rounded px-1 py-0.5 placeholder:text-gray-300 transition-all"
+                                                                className="w-full text-xs bg-transparent border-0 outline-none focus:bg-white focus:ring-1 focus:ring-primary rounded px-1 py-0.5 placeholder:text-gray-300 transition-all"
                                                             />
                                                         </div>
                                                     </td>
@@ -494,7 +494,7 @@ export default function DncPage() {
                                                                     });
                                                                 }}
                                                                 placeholder="Comentario..."
-                                                                className="w-full text-xs bg-transparent border-0 outline-none focus:bg-white focus:ring-1 focus:ring-[#2166be] rounded px-1 py-0.5 placeholder:text-gray-300 transition-all"
+                                                                className="w-full text-xs bg-transparent border-0 outline-none focus:bg-white focus:ring-1 focus:ring-primary rounded px-1 py-0.5 placeholder:text-gray-300 transition-all"
                                                             />
                                                         </div>
                                                     </td>

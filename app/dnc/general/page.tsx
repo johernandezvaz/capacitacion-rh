@@ -167,11 +167,11 @@ export default function DncGeneralPage() {
             <div className="max-w-5xl mx-auto">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
                     <div className="flex items-center gap-3">
-                        <div className="flex items-center justify-center w-12 h-12 rounded-full bg-blue-100 flex-shrink-0">
-                            <FileBarChart2 className="w-6 h-6 text-[#2166be]" />
+                        <div className="flex items-center justify-center w-12 h-12 rounded-full bg-primary-soft flex-shrink-0">
+                            <FileBarChart2 className="w-6 h-6 text-primary" />
                         </div>
                         <div>
-                            <h1 className="text-2xl sm:text-3xl font-bold text-[#192b52]">DNC General</h1>
+                            <h1 className="text-2xl sm:text-3xl font-bold text-foreground">DNC General</h1>
                             <p className="text-muted-foreground text-sm">Vista unificada de cursos y detecciones del año</p>
                         </div>
                     </div>
@@ -179,7 +179,7 @@ export default function DncGeneralPage() {
                         <select
                             value={selectedYearId}
                             onChange={e => setSelectedYearId(e.target.value)}
-                            className="border border-gray-200 rounded-lg px-4 py-2 text-sm bg-white shadow-sm focus:outline-none focus:ring-2 focus:ring-[#2166be] w-fit"
+                            className="border border-gray-200 rounded-lg px-4 py-2 text-sm bg-white shadow-sm focus:outline-none focus:ring-2 focus:ring-primary w-fit"
                         >
                             {years.map(y => <option key={y.id} value={y.id}>{y.year}</option>)}
                         </select>
@@ -201,7 +201,7 @@ export default function DncGeneralPage() {
                             <button
                                 onClick={() => setSortAsc(prev => !prev)}
                                 title={sortAsc ? 'Orden ascendente — clic para invertir' : 'Orden descendente — clic para invertir'}
-                                className="flex items-center gap-1.5 px-3 py-2 text-sm rounded-md border border-gray-200 bg-white hover:bg-slate-50 text-[#192b52] font-medium transition-colors whitespace-nowrap"
+                                className="flex items-center gap-1.5 px-3 py-2 text-sm rounded-md border border-gray-200 bg-white hover:bg-slate-50 text-ink-button font-medium transition-colors whitespace-nowrap"
                             >
                                 {sortAsc
                                     ? <><ArrowUp className="w-4 h-4" /> Fecha ASC</>
@@ -228,7 +228,7 @@ export default function DncGeneralPage() {
                     <div className="space-y-8">
                         {groupedItems.map(group => (
                             <div key={group.sortKey} className="space-y-3">
-                                <h2 className="text-base font-semibold text-[#192b52] border-b border-gray-200 pb-2">
+                                <h2 className="text-base font-semibold text-ink-button border-b border-gray-200 pb-2">
                                     {group.label}
                                     <span className="ml-2 text-xs font-normal text-muted-foreground">({group.items.length})</span>
                                 </h2>
@@ -253,7 +253,7 @@ export default function DncGeneralPage() {
                                                             className="w-3.5 h-3.5 rounded-full flex-shrink-0"
                                                             style={{ background: dotColor }}
                                                         />
-                                                        <span className="font-semibold text-sm text-[#192b52] truncate">
+                                                        <span className="font-semibold text-sm text-ink-button truncate">
                                                             {displayName}
                                                         </span>
                                                         {isCourse && (item as CourseItem).deteccion_id && (
@@ -272,7 +272,7 @@ export default function DncGeneralPage() {
                                                     <Button
                                                         size="sm"
                                                         variant="outline"
-                                                        className="border-[#2166be] text-[#2166be] hover:bg-[#2166be] hover:text-white flex-shrink-0"
+                                                        className="border-primary text-primary hover:bg-primary hover:text-white flex-shrink-0"
                                                         onClick={() => router.push(href)}
                                                     >
                                                         <ExternalLink className="w-3.5 h-3.5 mr-1.5" />
@@ -288,7 +288,7 @@ export default function DncGeneralPage() {
                                                             <div key={col.key}>
                                                                 <span className="text-muted-foreground">{col.label}:</span>
                                                                 <br />
-                                                                <span className={`font-medium ${isBool && val === '✓' ? 'text-green-600' : isBool ? 'text-muted-foreground' : ''}`}>
+                                                                <span className={`font-medium ${isBool && val === '✓' ? 'text-success' : isBool ? 'text-muted-foreground' : ''}`}>
                                                                     {val}
                                                                 </span>
                                                             </div>
@@ -303,8 +303,8 @@ export default function DncGeneralPage() {
                                                         </p>
                                                         <div className="flex flex-wrap gap-2">
                                                             {item.empleados.map((emp, ei) => (
-                                                                <div key={ei} className="bg-blue-50 border border-blue-100 rounded-md px-2 py-1 text-xs">
-                                                                    <span className="font-medium text-[#192b52]">{emp.nombre}</span>
+                                                                <div key={ei} className="bg-info-soft-bg border border-info/30 rounded-md px-2 py-1 text-xs">
+                                                                    <span className="font-medium text-ink-button">{emp.nombre}</span>
                                                                     <span className="text-muted-foreground ml-1">· {emp.puesto}</span>
                                                                 </div>
                                                             ))}
