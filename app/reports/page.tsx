@@ -162,7 +162,7 @@ export default function ReportsPage() {
                     <select
                         value={selectedYearId}
                         onChange={e => setSelectedYearId(e.target.value)}
-                        className="border border-gray-200 rounded-lg px-4 py-2 text-sm bg-white shadow-sm focus:outline-none focus:ring-2 focus:ring-[#2166be] w-fit"
+                        className="border border-gray-200 rounded-lg px-4 py-2 text-sm bg-white shadow-sm focus:outline-none focus:ring-2 focus:ring-primary w-fit"
                     >
                         {years.map(y => (
                             <option key={y.id} value={y.id}>{y.year}</option>
@@ -254,11 +254,11 @@ export default function ReportsPage() {
 
                                                                     <div className="mb-4">
                                                                         {status.hotReportAvailable ? (
-                                                                            <Badge variant="default" className="bg-green-500">
+                                                                            <Badge variant="success">
                                                                                 {status.hotReportMessage}
                                                                             </Badge>
                                                                         ) : (
-                                                                            <div className="flex items-start gap-2 text-sm text-amber-600">
+                                                                            <div className="flex items-start gap-2 text-sm text-warning">
                                                                                 <AlertCircle className="h-4 w-4 mt-0.5 flex-shrink-0" />
                                                                                 <span>{status.hotReportMessage}</span>
                                                                             </div>
@@ -283,15 +283,15 @@ export default function ReportsPage() {
 
                                                                     <div className="mb-4">
                                                                         {status.completedCold === status.totalParticipants ? (
-                                                                            <Badge variant="default" className="bg-green-500">
+                                                                            <Badge variant="success">
                                                                                 {status.coldReportMessage}
                                                                             </Badge>
                                                                         ) : status.completedCold > 0 ? (
-                                                                            <Badge variant="default" className="bg-blue-500">
+                                                                            <Badge variant="info">
                                                                                 {status.coldReportMessage}
                                                                             </Badge>
                                                                         ) : (
-                                                                            <div className="flex items-start gap-2 text-sm text-amber-600">
+                                                                            <div className="flex items-start gap-2 text-sm text-warning">
                                                                                 <AlertCircle className="h-4 w-4 mt-0.5 flex-shrink-0" />
                                                                                 <span>{status.coldReportMessage}</span>
                                                                             </div>

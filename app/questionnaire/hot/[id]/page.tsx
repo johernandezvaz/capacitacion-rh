@@ -510,10 +510,10 @@ export default function HotQuestionnairePage({
                         </CardHeader>
                         <CardContent className="space-y-4">
                             {employeeSignature && (
-                                <div className="flex items-center justify-between p-4 bg-green-50 rounded-lg">
+                                <div className="flex items-center justify-between p-4 bg-success-soft-bg rounded-lg">
                                     <div>
-                                        <p className="font-semibold text-green-900">Participante</p>
-                                        <p className="text-green-700">{employeeSignature.signer_name}</p>
+                                        <p className="font-semibold text-success-soft-text">Participante</p>
+                                        <p className="text-success-soft-text">{employeeSignature.signer_name}</p>
                                     </div>
                                 </div>
                             )}

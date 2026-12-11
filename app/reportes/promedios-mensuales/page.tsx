@@ -73,7 +73,7 @@ function FilterSelect({ id, value, onChange, options, label }: FilterSelectProps
         id={id}
         value={value}
         onChange={e => onChange(Number(e.target.value))}
-        className="border border-gray-200 rounded-lg px-3 py-2 text-sm bg-white shadow-sm focus:outline-none focus:ring-2 focus:ring-[#2166be] w-fit"
+        className="border border-gray-200 rounded-lg px-3 py-2 text-sm bg-white shadow-sm focus:outline-none focus:ring-2 focus:ring-primary w-fit"
       >
         {options.map(o => (
           <option key={o.value} value={o.value}>{o.label}</option>
@@ -170,7 +170,7 @@ function DetalleTable({ rows }: DetalleTableProps) {
       <div className="overflow-x-auto">
         <table className="w-full text-sm">
           <thead>
-            <tr style={{ background: '#192b52' }}>
+            <tr className="bg-ink-button">
               <th className="text-left px-4 py-3 text-xs font-semibold text-white">Empleado</th>
               <th className="text-left px-4 py-3 text-xs font-semibold text-white">Curso</th>
               <th className="text-center px-4 py-3 text-xs font-semibold text-white">Promedio (%)</th>
@@ -188,7 +188,7 @@ function DetalleTable({ rows }: DetalleTableProps) {
                   onMouseLeave={e => (e.currentTarget.style.background = rowBg)}
                   className="transition-colors"
                 >
-                  <td className="px-4 py-3 border-b border-gray-100 font-medium text-[#192b52]">
+                  <td className="px-4 py-3 border-b border-gray-100 font-medium text-ink-button">
                     {row.employee_name}
                   </td>
                   <td className="px-4 py-3 border-b border-gray-100 text-muted-foreground">
@@ -297,7 +297,7 @@ function TabPanel({ plantId, tipo, tabId }: TabPanelProps) {
           <button
             onClick={handleExportPdf}
             disabled={isLoading || noData || isPdfLoading}
-            className="flex items-center gap-1.5 px-3 py-2 text-sm rounded-lg border border-gray-200 bg-white shadow-sm hover:bg-slate-50 disabled:opacity-50 disabled:cursor-not-allowed transition-colors font-medium text-[#192b52]"
+            className="flex items-center gap-1.5 px-3 py-2 text-sm rounded-lg border border-gray-200 bg-white shadow-sm hover:bg-slate-50 disabled:opacity-50 disabled:cursor-not-allowed transition-colors font-medium text-ink-button"
           >
             <FileDown className="w-4 h-4" />
             {isPdfLoading ? 'Generando...' : 'Exportar PDF'}
@@ -327,17 +327,17 @@ export default function PromediosMensualesPage() {
         <div className="mb-6">
 
           <nav className="flex items-center gap-1.5 text-xs text-muted-foreground mb-3">
-            <Link href="/" className="hover:text-[#2166be] transition-colors">Inicio</Link>
+            <Link href="/" className="hover:text-primary transition-colors">Inicio</Link>
             <ChevronRight className="w-3.5 h-3.5" />
-            <span className="text-[#192b52] font-medium">Promedios Mensuales</span>
+            <span className="text-ink-button font-medium">Promedios Mensuales</span>
           </nav>
 
           <div className="flex items-center gap-3">
-            <div className="flex items-center justify-center w-12 h-12 rounded-full bg-blue-100 flex-shrink-0">
-              <TrendingUp className="w-6 h-6 text-[#2166be]" />
+            <div className="flex items-center justify-center w-12 h-12 rounded-full bg-primary-soft flex-shrink-0">
+              <TrendingUp className="w-6 h-6 text-primary" />
             </div>
             <div>
-              <h1 className="text-2xl sm:text-3xl font-bold text-[#192b52]">
+              <h1 className="text-2xl sm:text-3xl font-bold text-foreground">
                 Promedios Mensuales de Capacitación
               </h1>
               <p className="text-muted-foreground text-sm">
@@ -357,13 +357,13 @@ export default function PromediosMensualesPage() {
             <TabsList className="bg-white border border-gray-200 shadow-sm h-auto p-1 gap-1">
               <TabsTrigger
                 value="hot"
-                className="px-5 py-2.5 text-sm font-medium data-[state=active]:bg-[#2166be] data-[state=active]:text-white data-[state=active]:shadow-md rounded-md transition-all"
+                className="px-5 py-2.5 text-sm font-medium data-[state=active]:bg-primary data-[state=active]:text-white data-[state=active]:shadow-md rounded-md transition-all"
               >
                 Evaluación Caliente
               </TabsTrigger>
               <TabsTrigger
                 value="cold"
-                className="px-5 py-2.5 text-sm font-medium data-[state=active]:bg-[#2166be] data-[state=active]:text-white data-[state=active]:shadow-md rounded-md transition-all"
+                className="px-5 py-2.5 text-sm font-medium data-[state=active]:bg-primary data-[state=active]:text-white data-[state=active]:shadow-md rounded-md transition-all"
               >
                 Evaluación Frío
               </TabsTrigger>

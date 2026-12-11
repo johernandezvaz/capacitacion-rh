@@ -312,7 +312,7 @@ export default function ColdQuestionnairePage({
                                 <CardTitle className="text-2xl mb-2">Cuestionario del Evaluador</CardTitle>
                                 <CardDescription>
                                     {!isAvailable ? (
-                                        <span className="flex items-center text-amber-600">
+                                        <span className="flex items-center text-warning">
                                             <AlertCircle className="mr-2 h-4 w-4" />
                                             Este cuestionario estará disponible hasta el {questionnaire.available_from ? format(new Date(questionnaire.available_from), 'dd/MM/yyyy') : '—'}
                                         </span>
@@ -483,10 +483,10 @@ export default function ColdQuestionnairePage({
                         </CardHeader>
                         <CardContent className="space-y-4">
                             {evaluatorSignature && (
-                                <div className="flex items-center justify-between p-4 bg-green-50 rounded-lg">
+                                <div className="flex items-center justify-between p-4 bg-success-soft-bg rounded-lg">
                                     <div>
-                                        <p className="font-semibold text-green-900">Evaluador</p>
-                                        <p className="text-green-700">{evaluatorSignature.signer_name}</p>
+                                        <p className="font-semibold text-success-soft-text">Evaluador</p>
+                                        <p className="text-success-soft-text">{evaluatorSignature.signer_name}</p>
                                     </div>
                                 </div>
                             )}
