@@ -134,7 +134,7 @@ export default function EmployeeDncPage({ params }: { params: Promise<{ id: stri
                 {isExporting ? 'Generando...' : 'Exportar PDF'}
               </Button>
             </div>
-            <p className="text-sm font-semibold text-[#192b52] mt-4">Cursos y Detecciones</p>
+            <p className="text-sm font-semibold text-ink-button mt-4">Cursos y Detecciones</p>
           </CardHeader>
           <CardContent>
             {rows.length === 0 ? (

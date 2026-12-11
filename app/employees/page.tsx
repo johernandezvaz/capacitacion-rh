@@ -265,7 +265,7 @@ export default function EmployeesPage() {
                     {activeTab === 'activos' && (
                         <Button
                             onClick={() => setIsCreateModalOpen(true)}
-                            className="bg-[#2166be] hover:bg-[#1a5299] text-white w-full sm:w-auto"
+                            className="w-full sm:w-auto"
                             size="lg"
                         >
                             <Plus className="w-5 h-5 mr-2" />
@@ -296,7 +296,7 @@ export default function EmployeesPage() {
                                 <select
                                     value={filterArea}
                                     onChange={e => setFilterArea(e.target.value)}
-                                    className="border border-gray-200 rounded-md px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#2166be] sm:min-w-[220px]"
+                                    className="border border-gray-200 rounded-md px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-primary sm:min-w-[220px]"
                                 >
                                     <option value="">Todas las áreas</option>
                                     {uniqueAreas.map(a => (
@@ -323,7 +323,7 @@ export default function EmployeesPage() {
                                 onClick={() => setActiveTab('activos')}
                                 className={`px-4 py-2 text-sm font-medium border-b-2 transition-colors ${
                                     activeTab === 'activos'
-                                        ? 'border-[#2166be] text-[#2166be]'
+                                        ? 'border-primary text-primary'
                                         : 'border-transparent text-muted-foreground hover:text-foreground'
                                 }`}
                             >
@@ -333,7 +333,7 @@ export default function EmployeesPage() {
                                 onClick={() => setActiveTab('bajas')}
                                 className={`px-4 py-2 text-sm font-medium border-b-2 transition-colors ${
                                     activeTab === 'bajas'
-                                        ? 'border-[#2166be] text-[#2166be]'
+                                        ? 'border-primary text-primary'
                                         : 'border-transparent text-muted-foreground hover:text-foreground'
                                 }`}
                             >
@@ -390,12 +390,12 @@ export default function EmployeesPage() {
                                                                 disabled={savingAreaId === employee.id}
                                                                 className={`
                                                                     h-8 w-full rounded border px-2 text-sm bg-white
-                                                                    border-[#2166be] ring-1 ring-[#2166be] outline-none
+                                                                    border-primary ring-1 ring-primary outline-none
                                                                     ${savingAreaId === employee.id ? 'opacity-50 cursor-not-allowed' : ''}
                                                                 `}
                                                             />
                                                         ) : (
-                                                            <span className="cursor-pointer rounded px-1 -mx-1 py-0.5 hover:bg-blue-50 hover:text-[#2166be] transition-colors">
+                                                            <span className="cursor-pointer rounded px-1 -mx-1 py-0.5 hover:bg-primary-soft hover:text-primary transition-colors">
                                                                 {employee.area || <span className="text-muted-foreground italic">—</span>}
                                                             </span>
                                                         )}
@@ -416,7 +416,7 @@ export default function EmployeesPage() {
                                                                 <Button
                                                                     variant="ghost"
                                                                     size="sm"
-                                                                    className="text-[#2166be] hover:text-[#1a5299] hover:bg-blue-50"
+                                                                    className="text-primary hover:text-primary-deep hover:bg-primary-soft"
                                                                     title="Ver DNC"
                                                                 >
                                                                     <BarChart2 className="w-4 h-4 mr-1" />
@@ -446,7 +446,7 @@ export default function EmployeesPage() {
                                                                         size="sm"
                                                                         onClick={() => handleDeleteClick(employee)}
                                                                     >
-                                                                        <Trash2 className="w-4 h-4 text-red-600" />
+                                                                        <Trash2 className="w-4 h-4 text-destructive" />
                                                                     </Button>
                                                                 </>
                                                             ) : (
@@ -474,7 +474,7 @@ export default function EmployeesPage() {
                                         <div key={employee.id} className="border rounded-lg p-4 space-y-2">
                                             <div className="flex items-start justify-between gap-2">
                                                 <div className="flex-1 min-w-0">
-                                                    <p className="text-xs text-blue-600 font-semibold mb-1">
+                                                    <p className="text-xs text-primary font-semibold mb-1">
                                                         {employee.employee_number}
                                                     </p>
                                                     <p className="font-medium text-sm mb-2 break-words">{employee.nombre}</p>
@@ -497,13 +497,13 @@ export default function EmployeesPage() {
                                                                     autoFocus
                                                                     className={`
                                                                         h-7 flex-1 rounded border px-2 text-xs bg-white
-                                                                        border-[#2166be] ring-1 ring-[#2166be] outline-none
+                                                                        border-primary ring-1 ring-primary outline-none
                                                                         ${savingAreaId === employee.id ? 'opacity-50 cursor-not-allowed' : ''}
                                                                     `}
                                                                 />
                                                             ) : (
                                                                 <span
-                                                                    className="cursor-pointer rounded px-1 -mx-1 py-0.5 hover:bg-blue-50 hover:text-[#2166be] transition-colors"
+                                                                    className="cursor-pointer rounded px-1 -mx-1 py-0.5 hover:bg-primary-soft hover:text-primary transition-colors"
                                                                     onClick={() => startEditArea(employee)}
                                                                 >
                                                                     {employee.area || <span className="italic">—</span>}
@@ -519,7 +519,7 @@ export default function EmployeesPage() {
                                                         <Button
                                                             variant="ghost"
                                                             size="sm"
-                                                            className="text-[#2166be] hover:text-[#1a5299] hover:bg-blue-50"
+                                                            className="text-primary hover:text-primary-deep hover:bg-primary-soft"
                                                             title="Ver DNC"
                                                         >
                                                             <BarChart2 className="w-4 h-4" />
@@ -548,7 +548,7 @@ export default function EmployeesPage() {
                                                                 size="sm"
                                                                 onClick={() => handleDeleteClick(employee)}
                                                             >
-                                                                <Trash2 className="w-4 h-4 text-red-600" />
+                                                                <Trash2 className="w-4 h-4 text-destructive" />
                                                             </Button>
                                                         </>
                                                     ) : (

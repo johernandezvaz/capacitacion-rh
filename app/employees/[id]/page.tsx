@@ -204,7 +204,7 @@ export default function EmployeeEditPage({ params }: { params: Promise<{ id: str
                     <CardContent className="space-y-6">
                         <div className="space-y-2">
                             <Label htmlFor="employee_number">
-                                Número de Empleado <span className="text-red-500">*</span>
+                                Número de Empleado <span className="text-destructive">*</span>
                             </Label>
                             <Input
                                 id="employee_number"
@@ -215,13 +215,13 @@ export default function EmployeeEditPage({ params }: { params: Promise<{ id: str
                                 placeholder="Ej: EMP001"
                             />
                             {errors.employee_number && (
-                                <p className="text-sm text-red-600">{errors.employee_number}</p>
+                                <p className="text-sm text-destructive">{errors.employee_number}</p>
                             )}
                         </div>
 
                         <div className="space-y-2">
                             <Label htmlFor="nombre">
-                                Nombre Completo <span className="text-red-500">*</span>
+                                Nombre Completo <span className="text-destructive">*</span>
                             </Label>
                             <Input
                                 id="nombre"
@@ -232,13 +232,13 @@ export default function EmployeeEditPage({ params }: { params: Promise<{ id: str
                                 placeholder="Ej: Juan Pérez García"
                             />
                             {errors.nombre && (
-                                <p className="text-sm text-red-600">{errors.nombre}</p>
+                                <p className="text-sm text-destructive">{errors.nombre}</p>
                             )}
                         </div>
 
                         <div className="space-y-2">
                             <Label htmlFor="area">
-                                Área <span className="text-red-500">*</span>
+                                Área <span className="text-destructive">*</span>
                             </Label>
                             <Input
                                 id="area"
@@ -249,13 +249,13 @@ export default function EmployeeEditPage({ params }: { params: Promise<{ id: str
                                 placeholder="Ej: Recursos Humanos"
                             />
                             {errors.area && (
-                                <p className="text-sm text-red-600">{errors.area}</p>
+                                <p className="text-sm text-destructive">{errors.area}</p>
                             )}
                         </div>
 
                         <div className="space-y-2">
                             <Label htmlFor="puesto">
-                                Puesto <span className="text-red-500">*</span>
+                                Puesto <span className="text-destructive">*</span>
                             </Label>
                             <Input
                                 id="puesto"
@@ -266,13 +266,13 @@ export default function EmployeeEditPage({ params }: { params: Promise<{ id: str
                                 placeholder="Ej: Analista"
                             />
                             {errors.puesto && (
-                                <p className="text-sm text-red-600">{errors.puesto}</p>
+                                <p className="text-sm text-destructive">{errors.puesto}</p>
                             )}
                         </div>
 
                         <div className="space-y-2">
                             <Label htmlFor="evaluador">
-                                Evaluador <span className="text-red-500">*</span>
+                                Evaluador <span className="text-destructive">*</span>
                             </Label>
                             <Input
                                 id="evaluador"
@@ -283,7 +283,7 @@ export default function EmployeeEditPage({ params }: { params: Promise<{ id: str
                                 placeholder="Ej: María González"
                             />
                             {errors.evaluador && (
-                                <p className="text-sm text-red-600">{errors.evaluador}</p>
+                                <p className="text-sm text-destructive">{errors.evaluador}</p>
                             )}
                         </div>
 
@@ -310,7 +310,7 @@ export default function EmployeeEditPage({ params }: { params: Promise<{ id: str
 
                 <Card className="border-none shadow-lg mt-8">
                     <CardHeader className="pb-4 border-b">
-                        <CardTitle className="text-lg font-semibold text-[#192b52]">Detecciones</CardTitle>
+                        <CardTitle className="text-lg font-semibold text-ink-button">Detecciones</CardTitle>
                         <CardDescription className="text-sm">
                             Detecciones de necesidad de capacitación asignadas a este empleado
                         </CardDescription>
@@ -324,7 +324,7 @@ export default function EmployeeEditPage({ params }: { params: Promise<{ id: str
                                     <thead>
                                         <tr className="border-b">
                                             {['Nombre', 'Status', 'Fecha Programada', 'Fecha Real', 'Ver'].map(h => (
-                                                <th key={h} className={`py-3 px-4 text-sm font-semibold text-[#192b52] ${h === 'Ver' ? 'text-right' : 'text-left'}`}>{h}</th>
+                                                <th key={h} className={`py-3 px-4 text-sm font-semibold text-ink-button ${h === 'Ver' ? 'text-right' : 'text-left'}`}>{h}</th>
                                             ))}
                                         </tr>
                                     </thead>
@@ -344,7 +344,7 @@ export default function EmployeeEditPage({ params }: { params: Promise<{ id: str
                                                     <td className="py-3 px-4 text-sm text-muted-foreground">{fmtDate(d.fecha_programada)}</td>
                                                     <td className="py-3 px-4 text-sm text-muted-foreground">{fmtDate(d.fecha_real)}</td>
                                                     <td className="py-3 px-4 text-right">
-                                                        <Button size="sm" variant="ghost" className="text-[#2166be] hover:text-[#1a5299] hover:bg-blue-50" onClick={() => router.push('/detecciones')}>
+                                                        <Button size="sm" variant="ghost" className="text-primary hover:text-primary-deep hover:bg-primary-soft" onClick={() => router.push('/detecciones')}>
                                                             <Eye className="w-3.5 h-3.5 mr-1" />Ver
                                                         </Button>
                                                     </td>
