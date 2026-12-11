@@ -27,7 +27,7 @@ export default function OjtDetailPage() {
             <p className="text-muted-foreground text-sm">Los cambios en la tabla se guardan automáticamente al salir de cada campo</p>
           </div>
           <Link href={`/ojt/${recordId}/instancias`}>
-            <Button variant="outline" className="gap-2 text-[#2166be] border-[#2166be] hover:bg-[#2166be]/5 shrink-0">
+            <Button variant="outline" className="gap-2 text-primary border-primary hover:bg-primary/5 shrink-0">
               <Users className="w-4 h-4" />
               Ver instancias
             </Button>

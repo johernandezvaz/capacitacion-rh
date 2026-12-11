@@ -50,7 +50,7 @@ export default function OjtInstancePage() {
           <Button
             variant="outline"
             size="sm"
-            className="gap-2 text-[#2166be] border-[#2166be] hover:bg-[#2166be]/5 shrink-0"
+            className="gap-2 text-primary border-primary hover:bg-primary/5 shrink-0"
             onClick={() => {
               if (!publicToken) {
                 toast.error('No se pudo obtener el enlace público');

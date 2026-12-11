@@ -74,7 +74,7 @@ export default function OjtPage() {
             </p>
           </div>
           <Link href="/ojt/new">
-            <Button className="bg-[#2166be] hover:bg-[#1a5299] text-white w-full sm:w-auto" size="lg">
+            <Button className="w-full sm:w-auto" size="lg">
               <Plus className="w-5 h-5 mr-2" />
               Nueva Plantilla
             </Button>
@@ -124,7 +124,7 @@ export default function OjtPage() {
               Crea la primera plantilla de entrenamiento en el puesto
             </p>
             <Link href="/ojt/new">
-              <Button className="bg-[#2166be] hover:bg-[#1a5299] text-white">
+              <Button>
                 <Plus className="w-5 h-5 mr-2" />
                 Nueva Plantilla
               </Button>
@@ -143,7 +143,7 @@ export default function OjtPage() {
               >
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2 mb-2">
-                    <span className="text-xs font-semibold uppercase tracking-wider text-[#2166be] bg-[#2166be]/10 px-2 py-0.5 rounded-sm">
+                    <span className="text-xs font-semibold uppercase tracking-wider text-primary bg-primary/10 px-2 py-0.5 rounded-sm">
                       {r.puesto || 'Sin puesto'}
                     </span>
                     <span className="text-xs text-muted-foreground border border-border rounded-sm px-2 py-0.5 flex items-center gap-1">
@@ -174,7 +174,7 @@ export default function OjtPage() {
                   <Link href={`/ojt/${r.id}/instancias`} className="w-full sm:w-auto">
                     <Button
                       size="sm"
-                      className="w-full sm:w-auto gap-2 bg-[#2166be] hover:bg-[#1a5299] text-white"
+                      className="w-full sm:w-auto gap-2"
                     >
                       <Users className="w-3.5 h-3.5" />
                       Ver instancias

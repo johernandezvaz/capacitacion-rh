@@ -23,9 +23,9 @@ const STATUS_LABEL: Record<string, string> = {
 };
 const STATUS_CLASS: Record<string, string> = {
   draft: 'bg-muted text-muted-foreground border',
-  in_progress: 'bg-blue-100 text-blue-800 border-blue-200',
-  completed: 'bg-green-100 text-green-800 border-green-200',
-  locked: 'bg-red-100 text-red-800 border-red-200',
+  in_progress: 'bg-info-soft-bg text-info-soft-text border-info/30',
+  completed: 'bg-success-soft-bg text-success-soft-text border-success/30',
+  locked: 'bg-critical-soft-bg text-critical-soft-text border-destructive/30',
 };
 
 export default function OjtInstanciasPage() {
@@ -184,7 +184,7 @@ export default function OjtInstanciasPage() {
         </div>
         <div className="flex flex-col sm:flex-row items-center gap-2 shrink-0 w-full sm:w-auto">
           <Link href={`/ojt/${templateId}/instancias/${inst.id}`} className="w-full sm:w-auto">
-            <Button size="sm" className="w-full sm:w-auto gap-2 bg-[#2166be] hover:bg-[#1a5299] text-white">
+            <Button size="sm" className="w-full sm:w-auto gap-2">
               Abrir
               <ChevronRight className="w-3.5 h-3.5" />
             </Button>
@@ -242,7 +242,7 @@ export default function OjtInstanciasPage() {
             </Link>
             {activeTab === 'activos' && (
               <Button
-                className="bg-[#2166be] hover:bg-[#1a5299] text-white gap-2"
+                className="gap-2"
                 onClick={() => { resetModal(); setShowModal(true); }}
               >
                 <Plus className="w-4 h-4" />
@@ -259,7 +259,7 @@ export default function OjtInstanciasPage() {
                 onClick={() => setActiveTab('activos')}
                 className={`px-4 py-2 text-sm font-medium border-b-2 transition-colors ${
                   activeTab === 'activos'
-                    ? 'border-[#2166be] text-[#2166be]'
+                    ? 'border-primary text-primary'
                     : 'border-transparent text-muted-foreground hover:text-foreground'
                 }`}
               >
@@ -269,7 +269,7 @@ export default function OjtInstanciasPage() {
                 onClick={() => setActiveTab('bajas')}
                 className={`px-4 py-2 text-sm font-medium border-b-2 transition-colors ${
                   activeTab === 'bajas'
-                    ? 'border-[#2166be] text-[#2166be]'
+                    ? 'border-primary text-primary'
                     : 'border-transparent text-muted-foreground hover:text-foreground'
                 }`}
               >
@@ -291,7 +291,7 @@ export default function OjtInstanciasPage() {
               </div>
               <h3 className="text-lg font-semibold text-foreground mb-2">No hay instancias activas</h3>
               <p className="text-muted-foreground mb-6 text-sm">Agrega el primer empleado para crear una instancia de esta plantilla</p>
-              <Button className="bg-[#2166be] hover:bg-[#1a5299] text-white" onClick={() => { resetModal(); setShowModal(true); }}>
+              <Button onClick={() => { resetModal(); setShowModal(true); }}>
                 <Plus className="w-4 h-4 mr-2" /> Agregar empleado
               </Button>
             </div>
@@ -377,7 +377,7 @@ export default function OjtInstanciasPage() {
           </div>
           <DialogFooter>
             <Button variant="outline" onClick={() => setShowModal(false)} disabled={isCreating}>Cancelar</Button>
-            <Button onClick={handleCreateInstance} disabled={isCreating} className="bg-[#2166be] hover:bg-[#1a5299] text-white">
+            <Button onClick={handleCreateInstance} disabled={isCreating}>
               {isCreating ? 'Creando...' : 'Crear instancia'}
             </Button>
           </DialogFooter>
