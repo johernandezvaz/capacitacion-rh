@@ -109,3 +109,36 @@ Se reemplazaron 319 colores escritos a mano en 39 archivos. Quedan 39 a propósi
 - Modal de detección: si la planta no tiene empleados, "Cargando empleados..." no desaparece nunca.
 - `CourseCard`: un curso sin fecha de inicio muestra la fecha de hoy (DESIGN.md §7.3 propone "Sin fecha").
 - `/detecciones`: los ✓ de las cuatro columnas de habilidades casi no se distinguen sobre las filas de color.
+
+## Fase 6: DESIGN.md completo por módulo
+
+Commits: base común, Capacitaciones, Empleados, Detecciones y DNC, Reportes, OJT y Acceso. La rama de trabajo quedó integrada en `main` por el usuario a mitad de la fase; el resto se hizo sobre `main`.
+
+**Decisiones confirmadas**
+- Login en pantalla dividida: panel navy (`ink-button`, `rounded-3xl`) con el logo blanco y "Sistema de Capacitaciones"; formulario a la derecha. En móvil, el panel va arriba y es más bajo.
+- `/course/[id]`: "Guardar Cambios" del diálogo de fechas pasa a `default` y "Editar Fechas" a `ghost` neutro. Los círculos de íconos ámbar, verde y morado se quedan.
+
+**Decisiones de implementación**
+- "Cancelar" usa `variant="outline"`; `secondary` es un alias idéntico, así que cumple la regla.
+- `fieldClassName` (en `components/ui/input.tsx`) es el aspecto de campo; lo comparten `Input` y los `<select>`/`<input>` nativos.
+- `Label` pasa a `body-sm-bold` en `ink`. Asterisco de obligatorio: `<span aria-hidden className="text-critical">*</span>` después del texto.
+- Error de campo: `caption` en `critical-soft-text` con `AlertCircle` de 14 px y `role="alert"`.
+- Tarjetas sin sombra (`card-page`); los menús flotantes usan `shadow-elevation-2`.
+- Pestañas Activos/Bajas en forma de píldora (navy si está activa), con `role="tab"` y `aria-selected`.
+- Búsquedas en `rounded-pill` con la lupa a la izquierda.
+- Opciones de los cuestionarios como tarjetas radio (borde `primary` y fondo `primary-soft` al elegir).
+- OJT: el lienzo sigue en 600×220 con trazo `#192b52` de 2 px; el contenedor pasa a borde punteado `hairline`; "Limpiar" `ghost` y "Guardar firma" `default`. Las celdas siguen guardando en `onBlur`.
+
+**`<select>` que pasaron a Radix (cambio 1:1)**
+- Orden en `/year/[id]` y `/reports`; año en `/detecciones`, `/dnc`, `/dnc/general` y `/reports`. Mismo `value`; `onValueChange` recibe el mismo valor que antes daba `e.target.value`.
+
+**`<select>` que siguen nativos**
+- Filtro de área en `/course/[id]/dnc`, `/employees` y `/detecciones`: tienen `<option value="">` y Radix no admite valor vacío.
+- `FilterSelect` de Promedios mensuales: convierte con `Number()`; no es 1:1.
+- Todos quedan con el aspecto de campo (`fieldClassName`).
+
+**Pendiente o fuera de alcance**
+- La firma guardada no muestra la etiqueta "Firmado" que propone DESIGN.md: sería texto nuevo.
+- El chip "Promovido desde detección" en `/dnc/general` y el hover de filas de `/dnc` siguen con hex en línea; el segundo vive en un handler.
+- Los checkbox nativos (tipos de capacitación, empleados en el modal de detección) siguen nativos con `accent-primary` y 18 px; pasarlos a Radix cambiaría el `onChange`.
+- Las confirmaciones en línea de `/detecciones` ("¿Quitar?") conservan el color de advertencia: no es borrar.
