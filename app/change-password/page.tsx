@@ -4,6 +4,10 @@ import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import Image from 'next/image';
 import { LoadingState } from '@/components/loading-state';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { AlertCircle, Loader2 } from 'lucide-react';
 
 export default function ChangePasswordPage() {
   const router = useRouter();
@@ -76,7 +80,7 @@ export default function ChangePasswordPage() {
     <div className="min-h-screen bg-page flex items-center justify-center p-4">
       <div className="w-full max-w-sm">
         <div className="flex flex-col items-center mb-8">
-          <div className="bg-ink-button rounded-xl p-4 mb-4 flex items-center justify-center w-20 h-20">
+          <div className="bg-ink-button rounded-2xl p-4 mb-4 flex items-center justify-center w-20 h-20">
             <Image
               src="/safe-demo_logo-blc-Photoroom.png"
               alt="Safe Demo Logo"
@@ -85,27 +89,27 @@ export default function ChangePasswordPage() {
               className="w-auto h-10 object-contain"
             />
           </div>
-          <h1 className="text-2xl font-bold text-ink text-center">
+          <h1 className="text-page-title text-ink text-center">
             Cambiar Contraseña
           </h1>
-          <p className="text-muted-foreground text-sm text-center mt-1">
+          <p className="text-body-sm text-muted-foreground text-center mt-1">
             Debes establecer una nueva contraseña para continuar
           </p>
         </div>
 
-        <div className="bg-white border border-border rounded-xl shadow-sm p-6 space-y-5">
-          <div className="rounded-md bg-warning-soft-bg border border-warning/30 px-3 py-2">
-            <p className="text-sm text-warning-soft-text">
+        <div className="bg-canvas border border-hairline-soft rounded-xl p-4 sm:p-6 space-y-6">
+          <div className="rounded-lg bg-warning-soft-bg px-3 py-2">
+            <p className="text-body-sm text-warning-soft-text">
               Por seguridad, debes cambiar tu contraseña temporal antes de continuar.
             </p>
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-4">
-            <div className="space-y-1.5">
-              <label htmlFor="current-password" className="block text-sm font-medium text-foreground">
-                Contraseña actual
-              </label>
-              <input
+            <div className="space-y-2">
+              <Label htmlFor="current-password">
+                Contraseña actual<span aria-hidden="true" className="ml-0.5 text-critical">*</span>
+              </Label>
+              <Input
                 id="current-password"
                 type="password"
                 autoComplete="current-password"
@@ -113,14 +117,13 @@ export default function ChangePasswordPage() {
                 value={currentPassword}
                 onChange={(e) => setCurrentPassword(e.target.value)}
                 placeholder="Contraseña temporal"
-                className="w-full h-10 px-3 rounded-md border border-input bg-background text-sm ring-offset-background placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all"
               />
             </div>
-            <div className="space-y-1.5">
-              <label htmlFor="new-password" className="block text-sm font-medium text-foreground">
-                Nueva contraseña
-              </label>
-              <input
+            <div className="space-y-2">
+              <Label htmlFor="new-password">
+                Nueva contraseña<span aria-hidden="true" className="ml-0.5 text-critical">*</span>
+              </Label>
+              <Input
                 id="new-password"
                 type="password"
                 autoComplete="new-password"
@@ -128,15 +131,14 @@ export default function ChangePasswordPage() {
                 value={newPassword}
                 onChange={(e) => setNewPassword(e.target.value)}
                 placeholder="Mínimo 8 caracteres"
-                className="w-full h-10 px-3 rounded-md border border-input bg-background text-sm ring-offset-background placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all"
               />
             </div>
 
-            <div className="space-y-1.5">
-              <label htmlFor="confirm-password" className="block text-sm font-medium text-foreground">
-                Confirmar contraseña
-              </label>
-              <input
+            <div className="space-y-2">
+              <Label htmlFor="confirm-password">
+                Confirmar contraseña<span aria-hidden="true" className="ml-0.5 text-critical">*</span>
+              </Label>
+              <Input
                 id="confirm-password"
                 type="password"
                 autoComplete="new-password"
@@ -144,34 +146,35 @@ export default function ChangePasswordPage() {
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
                 placeholder="Repite la nueva contraseña"
-                className="w-full h-10 px-3 rounded-md border border-input bg-background text-sm ring-offset-background placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all"
               />
             </div>
 
             {error && (
-              <div className="rounded-md bg-destructive/10 border border-destructive/30 px-3 py-2">
-                <p className="text-sm text-destructive">{error}</p>
-              </div>
+              <div role="alert" className="flex items-start gap-2 rounded-lg bg-critical-soft-bg px-3 py-2 text-body-sm text-critical-soft-text">
+              <AlertCircle className="mt-0.5 h-3.5 w-3.5 flex-shrink-0" />
+              <span>{error}</span>
+            </div>
             )}
 
-            <button
+            <Button
               type="submit"
               disabled={isLoading}
-              className="w-full h-10 bg-primary hover:bg-primary-deep disabled:opacity-60 text-white font-medium rounded-md text-sm transition-colors duration-200 flex items-center justify-center gap-2"
+              size="lg"
+              className="w-full gap-2"
             >
               {isLoading ? (
                 <>
-                  <span className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                  <Loader2 className="h-4 w-4 animate-spin" />
                   Guardando...
                 </>
               ) : (
                 'Guardar contraseña'
               )}
-            </button>
+            </Button>
           </form>
         </div>
 
-        <p className="text-center text-xs text-muted-foreground mt-6">
+        <p className="text-center text-caption text-muted-foreground mt-8">
           Safe Demo — Sistema interno de gestión de capacitaciones
         </p>
       </div>

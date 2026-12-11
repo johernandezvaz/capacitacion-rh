@@ -2,6 +2,10 @@
 
 import { useState, useEffect } from 'react';
 import Image from 'next/image';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { AlertCircle, Loader2 } from 'lucide-react';
 
 export default function LoginPage() {
   const [email, setEmail] = useState('');
@@ -53,65 +57,72 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-page flex items-center justify-center p-4">
-      <div className="w-full max-w-sm">
-        <div className="flex flex-col items-center mb-8">
-          <div className="relative w-48 h-16 mb-4">
-            <Image
-              src="/safe-demo_logo-blc-Photoroom.png"
-              alt="Logo"
-              fill
-              className="object-contain"
-              priority
-            />
-          </div>
-          <h1 className="text-xl font-bold text-ink">Sistema de Capacitaciones</h1>
-          <p className="text-sm text-slate-500 mt-1">Ingresa tus credenciales para continuar</p>
+    <div className="min-h-screen bg-page flex flex-col lg:flex-row gap-4 p-4 lg:gap-8 lg:p-8">
+      {/* Panel de marca: el logo es blanco, así que va sobre navy. */}
+      <div className="flex flex-col items-center justify-center rounded-3xl bg-ink-button px-6 py-8 text-center lg:w-1/2 lg:py-16">
+        <div className="relative w-40 h-14 mb-4 lg:w-64 lg:h-24 lg:mb-6">
+          <Image
+            src="/safe-demo_logo-blc-Photoroom.png"
+            alt="Logo"
+            fill
+            className="object-contain"
+            priority
+          />
         </div>
+        <h1 className="text-section-title text-ink-button-foreground lg:text-page-title-lg">Sistema de Capacitaciones</h1>
+      </div>
 
-        <form onSubmit={handleSubmit} className="bg-white p-6 rounded-xl shadow-sm border border-slate-200 space-y-4">
-          {error && (
-            <div className="p-3 text-sm text-destructive bg-destructive/10 rounded-lg border border-destructive/30">
-              {error}
+      <div className="flex flex-1 items-center justify-center py-4 lg:py-0">
+        <div className="w-full max-w-sm">
+          <p className="text-body-md text-muted-foreground mb-6 text-center lg:text-left">Ingresa tus credenciales para continuar</p>
+
+          <form onSubmit={handleSubmit} className="space-y-4">
+            {error && (
+              <div role="alert" className="flex items-start gap-2 rounded-lg bg-critical-soft-bg px-3 py-2 text-body-sm text-critical-soft-text">
+              <AlertCircle className="mt-0.5 h-3.5 w-3.5 flex-shrink-0" />
+              <span>{error}</span>
             </div>
-          )}
+            )}
 
-          <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">
-              Correo electrónico
-            </label>
-            <input
-              type="email"
-              required
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="tu@correo.com"
-              className="w-full px-3 py-2 border border-slate-300 rounded-lg text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent text-sm"
-            />
-          </div>
+            <div className="space-y-2">
+              <Label htmlFor="login-email">
+                Correo electrónico<span aria-hidden="true" className="ml-0.5 text-critical">*</span>
+              </Label>
+              <Input
+                id="login-email"
+                type="email"
+                required
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="tu@correo.com"
+              />
+            </div>
 
-          <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">
-              Contraseña
-            </label>
-            <input
-              type="password"
-              required
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              placeholder="••••••••"
-              className="w-full px-3 py-2 border border-slate-300 rounded-lg text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent text-sm"
-            />
-          </div>
+            <div className="space-y-2">
+              <Label htmlFor="login-password">
+                Contraseña<span aria-hidden="true" className="ml-0.5 text-critical">*</span>
+              </Label>
+              <Input
+                id="login-password"
+                type="password"
+                required
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="••••••••"
+              />
+            </div>
 
-          <button
-            type="submit"
-            disabled={isLoading}
-            className="w-full py-2.5 px-4 bg-primary hover:bg-primary-deep disabled:bg-primary/50 text-primary-foreground font-medium rounded-lg text-sm transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2"
-          >
-            {isLoading ? 'Iniciando sesión...' : 'Iniciar sesión'}
-          </button>
-        </form>
+            <Button
+              type="submit"
+              disabled={isLoading}
+              size="lg"
+              className="w-full gap-2"
+            >
+              {isLoading && <Loader2 className="h-4 w-4 animate-spin" />}
+              {isLoading ? 'Iniciando sesión...' : 'Iniciar sesión'}
+            </Button>
+          </form>
+        </div>
       </div>
     </div>
   );
