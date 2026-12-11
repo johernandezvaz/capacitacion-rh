@@ -37,3 +37,27 @@ Hallazgos y decisiones por fase. Los bugs funcionales y de seguridad ya conocido
 - Los `<select>` nativos junto a un Input quedan más bajos que los 44 px del campo.
 - En `/year/[id]` la lupa de la búsqueda (`top-3`) queda 2 px por encima del centro.
 - Los botones `outline` con colores propios muestran el borde `ink` en hover.
+
+## Fase 3: colores a tokens
+
+Se reemplazaron 319 colores escritos a mano en 39 archivos. Quedan 39 a propósito.
+
+**Decisiones de implementación**
+- `h1` en `#192b52` pasa a `text-foreground` (DESIGN.md §12). El resto de textos navy usa `text-ink-button`.
+- `/detecciones`: `#0833a2` pasa a `bg-ink-button` y `#4b5563` a `bg-surface-soft text-ink` (§12). Como la segunda franja ahora es clara, su texto, sus botones y sus etiquetas pasan de blanco a oscuro. El fondo de las etiquetas de estado no cambia.
+- `blue-50` y `blue-100` de selección, hover e íconos usan `primary-soft`; los informativos usan `info`.
+- `red-100/800` de estado (curso finalizado, instancia bloqueada) usa `critical-soft` (§2.6); los demás rojos, `destructive`.
+- En `/reports`, los badges de estado usan las variantes `success` e `info`: fondo suave en lugar de relleno sólido.
+
+**Colores que se conservan**
+- Datos de detección: `lib/detecciones-utils.tsx`, `STATUS_DOTS` en `/year/[id]`, `getRowColor` en `/detecciones`, los mapas de `/dnc`, el color por defecto en `deteccion-form-modal` y dos `data/route.ts`.
+- `ojt-signature-canvas.tsx`: el trazo `#192b52` se dibuja en un canvas y se guarda dentro de la imagen de la firma.
+- `lib/*-pdf.ts`: fase aparte.
+- Colores decorativos sin equivalencia en el encargo: íconos ámbar, verde y morado de `/course/[id]`, ícono verde de `/course/[id]/dnc`, íconos naranja y azul de `/reports`, y los botones morados de fechas en `/course/[id]`.
+
+**Pendiente para las fases de páginas**
+- En `/detecciones`, la cabecera de área y la del empleado quedan en el mismo navy y se funden.
+- La pestaña activa de `/reportes/promedios-mensuales` usa `primary`; DESIGN.md la pide en navy.
+
+**Hallazgo no corregido**
+- `app/detecciones/page.tsx` re-exporta `STATUS_CONFIG`, `fmtDate` y `StatusCombo`, algo que Next no permite en una página. Mientras existan los tipos que genera `pnpm dev` en `.next/dev/types`, `pnpm build` falla. Sin ellos, pasa.
