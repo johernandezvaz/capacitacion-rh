@@ -15,6 +15,7 @@ import { CreateEmployeeModal } from '@/components/create-employee-modal';
 import { useAuth } from '@/contexts/auth-context';
 import { PageHeader } from '@/components/page-header';
 import { PageShell } from '@/components/page-shell';
+import { DataTableShell } from '@/components/data-table-shell';
 
 export default function EmployeesPage() {
     const router = useRouter();
@@ -344,32 +345,31 @@ export default function EmployeesPage() {
                     ) : (
                         <>
                             {/* ── Vista desktop ── */}
-                            <div className="hidden lg:block overflow-x-auto">
+                            <DataTableShell className="hidden lg:block">
                                 <table className="w-full">
                                     <thead>
-                                        <tr className="border-b">
-                                            <th className="text-left py-3 px-4 font-semibold text-sm">Número</th>
-                                            <th className="text-left py-3 px-4 font-semibold text-sm">Nombre</th>
-                                            <th className="text-left py-3 px-4 font-semibold text-sm">
+                                        <tr>
+                                            <th className="text-left">Número</th>
+                                            <th className="text-left">Nombre</th>
+                                            <th className="text-left">
                                                 Área
-                                                <span className="ml-1 text-xs font-normal text-muted-foreground">(click para editar)</span>
+                                                <span className="ml-1 font-normal text-ink-button-foreground/75">(click para editar)</span>
                                             </th>
-                                            <th className="text-left py-3 px-4 font-semibold text-sm">Puesto</th>
-                                            <th className="text-left py-3 px-4 font-semibold text-sm">Evaluador</th>
+                                            <th className="text-left">Puesto</th>
+                                            <th className="text-left">Evaluador</th>
                                             {activeTab === 'bajas' && (
-                                                <th className="text-left py-3 px-4 font-semibold text-sm">Fecha Baja</th>
+                                                <th className="text-left">Fecha Baja</th>
                                             )}
-                                            <th className="text-right py-3 px-4 font-semibold text-sm">Acciones</th>
+                                            <th className="text-right">Acciones</th>
                                         </tr>
                                     </thead>
                                     <tbody>
                                         {(activeTab === 'activos' ? empleadosActivos : empleadosBajas).map((employee) => (
-                                            <tr key={employee.id} className="border-b hover:bg-muted/50">
-                                                <td className="py-3 px-4 text-sm">{employee.employee_number}</td>
-                                                <td className="py-3 px-4 text-sm font-medium">{employee.nombre}</td>
+                                            <tr key={employee.id}>
+                                                <td>{employee.employee_number}</td>
+                                                <td className="font-medium">{employee.nombre}</td>
 
                                                 <td
-                                                    className="py-2 px-4 text-sm"
                                                     onClick={() => {
                                                         if (editingAreaId !== employee.id) startEditArea(employee);
                                                     }}
@@ -396,16 +396,16 @@ export default function EmployeesPage() {
                                                     )}
                                                 </td>
 
-                                                <td className="py-3 px-4 text-sm">{employee.puesto}</td>
-                                                <td className="py-3 px-4 text-sm">{employee.evaluador}</td>
+                                                <td>{employee.puesto}</td>
+                                                <td>{employee.evaluador}</td>
                                                 {activeTab === 'bajas' && (
-                                                    <td className="py-3 px-4 text-sm text-muted-foreground">
+                                                    <td className="text-muted-foreground">
                                                         {employee.fecha_baja
                                                             ? `Baja: ${new Date(employee.fecha_baja + 'T12:00:00').toLocaleDateString('es-MX')}`
                                                             : '—'}
                                                     </td>
                                                 )}
-                                                <td className="py-3 px-4 text-right">
+                                                <td className="text-right">
                                                     <div className="flex items-center justify-end gap-2">
                                                         <Link href={`/employees/${employee.id}/dnc`}>
                                                             <Button
@@ -461,7 +461,7 @@ export default function EmployeesPage() {
                                         ))}
                                     </tbody>
                                 </table>
-                            </div>
+                            </DataTableShell>
 
                             {/* ── Vista móvil ── */}
                             <div className="lg:hidden space-y-3">

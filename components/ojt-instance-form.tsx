@@ -11,6 +11,7 @@ import { useToast } from '@/hooks/use-toast';
 import { useAuth } from '@/contexts/auth-context';
 import { generateOjtInstancePdf } from '@/lib/ojt-pdf';
 import type { Employee, OjtRecord, OjtInstanceSignature } from '@/types/database';
+import { DataTableShell } from '@/components/data-table-shell';
 
 type InstanceEntryRow = {
   entry_id: string;
@@ -518,16 +519,16 @@ export function OjtInstanceForm({ instanceId, templateId, plantId: propPlantId, 
 
       <div className="bg-card border border-border rounded-lg p-5">
         <h2 className="text-base font-semibold text-foreground mb-4 pb-2 border-b border-border">Tabla de Evaluación</h2>
-        <div className="overflow-x-auto -mx-2 px-2">
+        <DataTableShell density="compact" rows="custom">
           <table className="w-full border-collapse text-xs" style={{ minWidth: '1700px' }}>
             <thead>
-              <tr className="bg-muted">
+              <tr>
                 {[
                   'Conocimiento Requerido', 'Habilidades', 'Fuentes de Información', 'Procedimientos Internos',
                   'Método de Entrenamiento', 'Duración', 'F. Planeada Terminación',
                   'F. Real Inicio', 'F. Real Término', 'Efectividad %', 'Firma Empleado', 'Puesto Responsable', 'Responsable', 'Comentarios',
                 ].map((h, i) => (
-                  <th key={i} className="border border-border px-2 py-2 text-left font-semibold text-muted-foreground whitespace-nowrap"
+                  <th key={i} className="border border-white/15 text-left whitespace-nowrap"
                     style={{ minWidth: i < 6 || i === 11 ? '140px' : i === 10 || i === 12 ? '150px' : '120px' }}>
                     {h}
                   </th>
@@ -537,15 +538,15 @@ export function OjtInstanceForm({ instanceId, templateId, plantId: propPlantId, 
             <tbody>
               {groups.map((group, gIdx) => (
                 <React.Fragment key={group.section_id}>
-                  <tr className="bg-ink-button/5">
-                    <td colSpan={14} className="border border-border px-3 py-1.5">
+                  <tr className="bg-ink-button/10">
+                    <td colSpan={14} className="border border-hairline-soft px-3 py-1.5">
                       <span className="font-semibold text-foreground text-xs uppercase tracking-wide">
                         {group.section_nombre}
                       </span>
                     </td>
                   </tr>
                   {group.rows.map((row, rIdx) => (
-                    <tr key={row.entry_id} className="hover:bg-muted/30">
+                    <tr key={row.entry_id} className={`transition-colors hover:bg-primary-soft ${rIdx % 2 === 1 ? 'bg-surface-soft' : ''}`}>
                       {[
                         row.conocimiento_requerido, row.habilidades, row.fuentes_informacion,
                         row.procedimientos_internos, row.metodo_entrenamiento, row.duracion,
@@ -556,7 +557,7 @@ export function OjtInstanceForm({ instanceId, templateId, plantId: propPlantId, 
                           const urlRegex = /(https?:\/\/[^\s]+)/g;
                           const parts = rawVal.split(urlRegex);
                           return (
-                            <td key={ci} className="border border-border px-2 py-1 text-muted-foreground bg-muted/20 align-top">
+                            <td key={ci} className="border border-hairline-soft px-2 py-1 text-muted-foreground align-top">
                               <div className="whitespace-pre-wrap break-words text-xs">
                                 {parts.map((part, pIdx) => {
                                   if (part.match(urlRegex)) {
@@ -582,33 +583,33 @@ export function OjtInstanceForm({ instanceId, templateId, plantId: propPlantId, 
                         }
 
                         return (
-                          <td key={ci} className="border border-border px-2 py-1 text-muted-foreground bg-muted/20 align-top whitespace-pre-wrap text-xs">
+                          <td key={ci} className="border border-hairline-soft px-2 py-1 text-muted-foreground align-top whitespace-pre-wrap text-xs">
                             {rawVal || '—'}
                           </td>
                         );
                       })}
-                      <td className="border border-border px-1 py-0.5">
+                      <td className="border border-hairline-soft px-1 py-0.5">
                         <input type="date" value={row.fecha_planeada_terminacion || ''}
                           onChange={e => updateRowLocal(gIdx, rIdx, 'fecha_planeada_terminacion', e.target.value)}
                           onBlur={e => saveInstanceEntryField(gIdx, rIdx, 'fecha_planeada_terminacion', e.target.value)}
                           className="w-full h-7 px-1.5 text-xs bg-transparent border-none outline-none focus:bg-background focus:border focus:border-ring rounded"
                         />
                       </td>
-                      <td className="border border-border px-1 py-0.5">
+                      <td className="border border-hairline-soft px-1 py-0.5">
                         <input type="date" value={row.fecha_real_inicio}
                           onChange={e => updateRowLocal(gIdx, rIdx, 'fecha_real_inicio', e.target.value)}
                           onBlur={e => saveInstanceEntryField(gIdx, rIdx, 'fecha_real_inicio', e.target.value)}
                           className="w-full h-7 px-1.5 text-xs bg-transparent border-none outline-none focus:bg-background focus:border focus:border-ring rounded"
                         />
                       </td>
-                      <td className="border border-border px-1 py-0.5">
+                      <td className="border border-hairline-soft px-1 py-0.5">
                         <input type="date" value={row.fecha_real_termino}
                           onChange={e => updateRowLocal(gIdx, rIdx, 'fecha_real_termino', e.target.value)}
                           onBlur={e => saveInstanceEntryField(gIdx, rIdx, 'fecha_real_termino', e.target.value)}
                           className="w-full h-7 px-1.5 text-xs bg-transparent border-none outline-none focus:bg-background focus:border focus:border-ring rounded"
                         />
                       </td>
-                      <td className="border border-border px-1 py-0.5">
+                      <td className="border border-hairline-soft px-1 py-0.5">
                         <input type="number" min="0" max="100" value={row.efectividad}
                           onChange={e => updateRowLocal(gIdx, rIdx, 'efectividad', e.target.value)}
                           onBlur={e => saveInstanceEntryField(gIdx, rIdx, 'efectividad', e.target.value)}
@@ -617,7 +618,7 @@ export function OjtInstanceForm({ instanceId, templateId, plantId: propPlantId, 
                           style={{ minWidth: '70px' }}
                         />
                       </td>
-                      <td className="border border-border px-1 py-0.5" style={{ minWidth: '150px' }}>
+                      <td className="border border-hairline-soft px-1 py-0.5" style={{ minWidth: '150px' }}>
                         <div className="space-y-1">
                           <OjtSignatureCanvas
                             currentUrl={row.empleado_firma_url}
@@ -628,7 +629,7 @@ export function OjtInstanceForm({ instanceId, templateId, plantId: propPlantId, 
                           <p className="text-[10px] text-center text-muted-foreground">Firma Empleado</p>
                         </div>
                       </td>
-                      <td className="border border-border px-1 py-0.5" style={{ minWidth: '160px' }}>
+                      <td className="border border-hairline-soft px-1 py-0.5" style={{ minWidth: '160px' }}>
                         <input
                           type="text"
                           value={row.puesto_responsable || ''}
@@ -639,7 +640,7 @@ export function OjtInstanceForm({ instanceId, templateId, plantId: propPlantId, 
                         />
                         <p className="px-1 pt-0.5 text-[10px] text-muted-foreground">Solo para esta instancia</p>
                       </td>
-                      <td className="border border-border px-1 py-0.5" style={{ minWidth: '150px' }}>
+                      <td className="border border-hairline-soft px-1 py-0.5" style={{ minWidth: '150px' }}>
                         <div className="space-y-1">
                           <OjtSignatureCanvas
                             currentUrl={row.responsable_firma_url}
@@ -657,7 +658,7 @@ export function OjtInstanceForm({ instanceId, templateId, plantId: propPlantId, 
                           />
                         </div>
                       </td>
-                      <td className="border border-border px-1 py-0.5">
+                      <td className="border border-hairline-soft px-1 py-0.5">
                         <textarea
                           value={row.comentarios}
                           onChange={e => {
@@ -684,7 +685,7 @@ export function OjtInstanceForm({ instanceId, templateId, plantId: propPlantId, 
               ))}
             </tbody>
           </table>
-        </div>
+        </DataTableShell>
       </div>
 
       <div className="bg-card border border-border rounded-lg p-5">

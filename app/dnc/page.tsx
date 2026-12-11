@@ -10,6 +10,7 @@ import { PageHeader } from '@/components/page-header';
 import { PageShell } from '@/components/page-shell';
 import { StatusBadge } from '@/components/status-badge';
 import { DETECCION_STATUSES, getDeteccionStatus, getDeteccionStatusByColor } from '@/lib/status-presentation';
+import { DataTableShell } from '@/components/data-table-shell';
 
 const MONTHS = ['ENE', 'FEB', 'MAR', 'ABR', 'MAY', 'JUN', 'JUL', 'AGO', 'SEP', 'OCT', 'NOV', 'DIC'];
 const TOTAL_COLS = 14;
@@ -322,160 +323,158 @@ export default function DncPage() {
                 ))}
             </div>
 
-            <div className="rounded-lg border border-gray-200 shadow-md">
-                <div className="overflow-x-auto overflow-y-auto" style={{ maxHeight: 'calc(100vh - 220px)' }}>
-                    <table className="border-collapse w-full" style={{ minWidth: '1000px' }}>
-                        <thead className="sticky top-0 z-30" style={{ boxShadow: '0 1px 0 0 #e5e7eb' }}>
-                            <tr className="bg-ink-button">
-                                <th className="sticky left-0 z-40 bg-ink-button text-left px-3 py-3 text-xs font-semibold text-white border-r"
-                                    style={{ width: 240, minWidth: 240, borderColor: 'rgba(255,255,255,0.15)' }}>
-                                    TEMA
+            <DataTableShell density="compact" maxHeight="calc(100vh - 220px)">
+                <table className="border-collapse w-full" style={{ minWidth: '1000px' }}>
+                    <thead className="sticky top-0 z-30">
+                        <tr>
+                            <th className="sticky left-0 z-40 text-left border-r"
+                                style={{ width: 240, minWidth: 240, borderColor: 'rgba(255,255,255,0.15)' }}>
+                                TEMA
+                            </th>
+                            {MONTHS.map(m => (
+                                <th key={m} className="text-center border-r"
+                                    style={{ width: 44, minWidth: 44, borderColor: 'rgba(255,255,255,0.15)' }}>
+                                    {m}
                                 </th>
-                                {MONTHS.map(m => (
-                                    <th key={m} className="text-center px-0 py-3 text-xs font-semibold text-white border-r"
-                                        style={{ width: 44, minWidth: 44, borderColor: 'rgba(255,255,255,0.15)' }}>
-                                        {m}
-                                    </th>
-                                ))}
-                                <th className="text-left px-3 py-3 text-xs font-semibold text-white"
-                                    style={{ width: 180, minWidth: 180 }}>
-                                    COMENTARIO
-                                </th>
-                            </tr>
-                        </thead>
+                            ))}
+                            <th className="text-left"
+                                style={{ width: 180, minWidth: 180 }}>
+                                COMENTARIO
+                            </th>
+                        </tr>
+                    </thead>
 
-                        <tbody>
-                            {isLoading ? (
-                                <tr><td colSpan={TOTAL_COLS} className="text-center py-16 text-muted-foreground text-sm">Cargando...</td></tr>
-                            ) : isEmpty ? (
-                                <tr><td colSpan={TOTAL_COLS} className="text-center py-16 text-muted-foreground text-sm">No hay datos para {selectedYear?.year}</td></tr>
-                            ) : (
-                                unifiedRows.map((row, i) => {
-                                    const rowBg = i % 2 === 0 ? '#ffffff' : '#f8fafc';
-                                    if (row._type === 'course') {
-                                        const course = row as CourseRow;
-                                        const courseStatus = getDeteccionStatusByColor(course.color);
-                                        return (
-                                            <tr key={`c-${course.id}`} style={{ background: rowBg }}
-                                                onMouseEnter={e => (e.currentTarget.style.background = '#f1f5f9')}
-                                                onMouseLeave={e => (e.currentTarget.style.background = rowBg)}>
-                                                <td className="sticky left-0 z-10 px-3 py-2 border-r border-b border-gray-100 text-sm"
-                                                    style={{ width: 240, minWidth: 240, background: 'inherit' }}>
-                                                    <Link href={`/course/${course.id}`}
-                                                        className="text-primary hover:text-primary-deep hover:underline font-medium leading-snug">
-                                                        {course.name}
-                                                    </Link>
-                                                </td>
+                    <tbody>
+                        {isLoading ? (
+                            <tr><td colSpan={TOTAL_COLS} className="text-center py-16 text-muted-foreground text-sm">Cargando...</td></tr>
+                        ) : isEmpty ? (
+                            <tr><td colSpan={TOTAL_COLS} className="text-center py-16 text-muted-foreground text-sm">No hay datos para {selectedYear?.year}</td></tr>
+                        ) : (
+                            unifiedRows.map((row, i) => {
+                                const rowBg = i % 2 === 0 ? 'hsl(var(--card))' : 'hsl(var(--surface-soft))';
+                                if (row._type === 'course') {
+                                    const course = row as CourseRow;
+                                    const courseStatus = getDeteccionStatusByColor(course.color);
+                                    return (
+                                        <tr key={`c-${course.id}`} style={{ background: rowBg }}
+                                            onMouseEnter={e => (e.currentTarget.style.background = '#f1f5f9')}
+                                            onMouseLeave={e => (e.currentTarget.style.background = rowBg)}>
+                                            <td className="sticky left-0 z-10 px-3 py-2 border-r border-b border-hairline-soft text-sm"
+                                                style={{ width: 240, minWidth: 240, background: 'inherit' }}>
+                                                <Link href={`/course/${course.id}`}
+                                                    className="text-primary hover:text-primary-deep hover:underline font-medium leading-snug">
+                                                    {course.name}
+                                                </Link>
+                                            </td>
 
-                                                {MONTHS.map((_, mi) => {
-                                                    const style = getCourseCellStyle(course, mi, selectedYear?.year ?? 0);
-                                                    return (
-                                                        <td key={mi} className="border-r border-b border-gray-100"
-                                                            style={{ width: 44, minWidth: 44, padding: '6px 4px' }}
-                                                            title={style?.tooltip}>
-                                                            {style && (() => {
-                                                                const day = getCourseDay(course, mi, selectedYear?.year ?? 0);
-                                                                return (
-                                                                    <div
-                                                                        className="mx-auto rounded-sm flex items-center justify-center"
-                                                                        style={{ background: style.bg, width: 30, height: 20 }}
-                                                                    >
-                                                                        {day !== null && (
-                                                                            <span style={{ fontSize: 9, fontWeight: 600, color: '#fff', lineHeight: 1 }}>
-                                                                                {day}
-                                                                            </span>
-                                                                        )}
-                                                                    </div>
-                                                                );
-                                                            })()}
-                                                        </td>
-                                                    );
-                                                })}
-                                                <td className="px-2 py-1 border-b border-gray-100" style={{ width: 180 }}>
-                                                    <div className="flex flex-col gap-1">
-                                                        {courseStatus && <StatusBadge status={courseStatus} />}
-                                                        <input
-                                                            type="text"
-                                                            value={dncComments[course.id] ?? ''}
-                                                            onChange={e => setDncComments(prev =>
-                                                                ({ ...prev, [course.id]: e.target.value }))}
-                                                            onBlur={() => handleDncCommentBlur(course.id)}
-                                                            placeholder="Comentario..."
-                                                            className="w-full text-xs bg-transparent border-0 outline-none focus:bg-white focus:ring-1 focus:ring-primary rounded px-1 py-0.5 placeholder:text-gray-300 transition-all"
-                                                        />
-                                                    </div>
-                                                </td>
-                                            </tr>
-                                        );
-                                    } else {
-                                        const det = row as DeteccionRow;
-                                        const detStatus = getDeteccionStatusByColor(det.color);
-                                        return (
-                                            <tr key={`d-${det.id}`} style={{ background: rowBg }}
-                                                onMouseEnter={e => (e.currentTarget.style.background = '#f1f5f9')}
-                                                onMouseLeave={e => (e.currentTarget.style.background = rowBg)}>
-                                                <td className="sticky left-0 z-10 px-3 py-2 border-r border-b border-gray-100 text-sm"
-                                                    style={{ width: 240, minWidth: 240, background: 'inherit' }}>
-                                                    <div className="flex items-center gap-2">
-                                                        <span className="font-medium leading-snug">{det.nombre}</span>
-                                                    </div>
-                                                </td>
+                                            {MONTHS.map((_, mi) => {
+                                                const style = getCourseCellStyle(course, mi, selectedYear?.year ?? 0);
+                                                return (
+                                                    <td key={mi} className="border-r border-b border-hairline-soft"
+                                                        style={{ width: 44, minWidth: 44, padding: '6px 4px' }}
+                                                        title={style?.tooltip}>
+                                                        {style && (() => {
+                                                            const day = getCourseDay(course, mi, selectedYear?.year ?? 0);
+                                                            return (
+                                                                <div
+                                                                    className="mx-auto rounded-sm flex items-center justify-center"
+                                                                    style={{ background: style.bg, width: 30, height: 20 }}
+                                                                >
+                                                                    {day !== null && (
+                                                                        <span style={{ fontSize: 9, fontWeight: 600, color: '#fff', lineHeight: 1 }}>
+                                                                            {day}
+                                                                        </span>
+                                                                    )}
+                                                                </div>
+                                                            );
+                                                        })()}
+                                                    </td>
+                                                );
+                                            })}
+                                            <td className="px-2 py-1 border-b border-hairline-soft" style={{ width: 180 }}>
+                                                <div className="flex flex-col gap-1">
+                                                    {courseStatus && <StatusBadge status={courseStatus} />}
+                                                    <input
+                                                        type="text"
+                                                        value={dncComments[course.id] ?? ''}
+                                                        onChange={e => setDncComments(prev =>
+                                                            ({ ...prev, [course.id]: e.target.value }))}
+                                                        onBlur={() => handleDncCommentBlur(course.id)}
+                                                        placeholder="Comentario..."
+                                                        className="w-full text-xs bg-transparent border-0 outline-none focus:bg-white focus:ring-1 focus:ring-primary rounded px-1 py-0.5 placeholder:text-gray-300 transition-all"
+                                                    />
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    );
+                                } else {
+                                    const det = row as DeteccionRow;
+                                    const detStatus = getDeteccionStatusByColor(det.color);
+                                    return (
+                                        <tr key={`d-${det.id}`} style={{ background: rowBg }}
+                                            onMouseEnter={e => (e.currentTarget.style.background = '#f1f5f9')}
+                                            onMouseLeave={e => (e.currentTarget.style.background = rowBg)}>
+                                            <td className="sticky left-0 z-10 px-3 py-2 border-r border-b border-hairline-soft text-sm"
+                                                style={{ width: 240, minWidth: 240, background: 'inherit' }}>
+                                                <div className="flex items-center gap-2">
+                                                    <span className="font-medium leading-snug">{det.nombre}</span>
+                                                </div>
+                                            </td>
 
-                                                {MONTHS.map((_, mi) => {
-                                                    const style = getDetCellStyle(det, mi, selectedYear?.year ?? 0);
-                                                    return (
-                                                        <td key={mi} className="border-r border-b border-gray-100"
-                                                            style={{ width: 44, minWidth: 44, padding: '6px 4px' }}
-                                                            title={style?.tooltip}>
-                                                            {style && (() => {
-                                                                const day = getDetDay(det, mi, selectedYear?.year ?? 0);
-                                                                return (
-                                                                    <div
-                                                                        className="mx-auto rounded-sm flex items-center justify-center"
-                                                                        style={{ background: style.bg, width: 30, height: 20 }}
-                                                                    >
-                                                                        {day !== null && (
-                                                                            <span style={{ fontSize: 9, fontWeight: 600, color: '#fff', lineHeight: 1 }}>
-                                                                                {day}
-                                                                            </span>
-                                                                        )}
-                                                                    </div>
-                                                                );
-                                                            })()}
-                                                        </td>
-                                                    );
-                                                })}
-                                                <td className="px-2 py-1 border-b border-gray-100"
-                                                    style={{ width: 180 }}>
-                                                    <div className="flex flex-col gap-1">
-                                                        {detStatus && <StatusBadge status={detStatus} />}
-                                                        <input
-                                                            type="text"
-                                                            value={detComments[det.id] ?? ''}
-                                                            onChange={e => setDetComments(prev =>
-                                                                ({ ...prev, [det.id]: e.target.value }))}
-                                                            onBlur={async () => {
-                                                                const value = detComments[det.id] ?? '';
-                                                                await fetch('/dnc/data', {
-                                                                    method: 'PATCH',
-                                                                    headers: { 'Content-Type': 'application/json' },
-                                                                    body: JSON.stringify({ type: 'deteccion', id: det.id, comentario: value }),
-                                                                });
-                                                            }}
-                                                            placeholder="Comentario..."
-                                                            className="w-full text-xs bg-transparent border-0 outline-none focus:bg-white focus:ring-1 focus:ring-primary rounded px-1 py-0.5 placeholder:text-gray-300 transition-all"
-                                                        />
-                                                    </div>
-                                                </td>
-                                            </tr>
-                                        );
-                                    }
-                                })
-                            )}
-                        </tbody>
-                    </table>
-                </div>
-            </div>
+                                            {MONTHS.map((_, mi) => {
+                                                const style = getDetCellStyle(det, mi, selectedYear?.year ?? 0);
+                                                return (
+                                                    <td key={mi} className="border-r border-b border-hairline-soft"
+                                                        style={{ width: 44, minWidth: 44, padding: '6px 4px' }}
+                                                        title={style?.tooltip}>
+                                                        {style && (() => {
+                                                            const day = getDetDay(det, mi, selectedYear?.year ?? 0);
+                                                            return (
+                                                                <div
+                                                                    className="mx-auto rounded-sm flex items-center justify-center"
+                                                                    style={{ background: style.bg, width: 30, height: 20 }}
+                                                                >
+                                                                    {day !== null && (
+                                                                        <span style={{ fontSize: 9, fontWeight: 600, color: '#fff', lineHeight: 1 }}>
+                                                                            {day}
+                                                                        </span>
+                                                                    )}
+                                                                </div>
+                                                            );
+                                                        })()}
+                                                    </td>
+                                                );
+                                            })}
+                                            <td className="px-2 py-1 border-b border-hairline-soft"
+                                                style={{ width: 180 }}>
+                                                <div className="flex flex-col gap-1">
+                                                    {detStatus && <StatusBadge status={detStatus} />}
+                                                    <input
+                                                        type="text"
+                                                        value={detComments[det.id] ?? ''}
+                                                        onChange={e => setDetComments(prev =>
+                                                            ({ ...prev, [det.id]: e.target.value }))}
+                                                        onBlur={async () => {
+                                                            const value = detComments[det.id] ?? '';
+                                                            await fetch('/dnc/data', {
+                                                                method: 'PATCH',
+                                                                headers: { 'Content-Type': 'application/json' },
+                                                                body: JSON.stringify({ type: 'deteccion', id: det.id, comentario: value }),
+                                                            });
+                                                        }}
+                                                        placeholder="Comentario..."
+                                                        className="w-full text-xs bg-transparent border-0 outline-none focus:bg-white focus:ring-1 focus:ring-primary rounded px-1 py-0.5 placeholder:text-gray-300 transition-all"
+                                                    />
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    );
+                                }
+                            })
+                        )}
+                    </tbody>
+                </table>
+            </DataTableShell>
         </PageShell>
     );
 }

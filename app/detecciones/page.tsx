@@ -14,6 +14,7 @@ import { PageHeader } from '@/components/page-header';
 import { PageShell } from '@/components/page-shell';
 import { StatusBadge } from '@/components/status-badge';
 import { getDeteccionStatus, getDeteccionStatusByColor } from '@/lib/status-presentation';
+import { DataTableShell } from '@/components/data-table-shell';
 
 export { STATUS_CONFIG, fmtDate } from '@/lib/detecciones-utils';
 export type { DeteccionStatus } from '@/lib/detecciones-utils';
@@ -517,14 +518,14 @@ export default function DeteccionesPage() {
                                                         </div>
                                                     </div>
 
-                                                    <div className="overflow-x-auto">
+                                                    <DataTableShell density="compact" rows="custom" className="mx-4 mb-4">
                                                         <table className="w-full text-xs">
                                                             <thead>
-                                                                <tr className="border-b bg-slate-50">
+                                                                <tr>
                                                                     {CB_COLS.map(c => (
-                                                                        <th key={c.key} className="text-center py-2 px-2 font-semibold text-ink-button whitespace-nowrap">{c.label}</th>
+                                                                        <th key={c.key} className="text-center whitespace-nowrap">{c.label}</th>
                                                                     ))}
-                                                                    <th className="text-right py-2 px-3 font-semibold text-ink-button">Estado</th>
+                                                                    <th className="text-right">Estado</th>
                                                                 </tr>
                                                             </thead>
                                                             <tbody>
@@ -561,7 +562,7 @@ export default function DeteccionesPage() {
                                                                 })()}
                                                             </tbody>
                                                         </table>
-                                                    </div>
+                                                    </DataTableShell>
                                                 </div>
                                             );
                                         })}

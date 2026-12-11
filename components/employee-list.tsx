@@ -213,10 +213,10 @@ export function EmployeeList({ employees, onRefresh }: EmployeeListProps) {
 
     return (
         <>
-            <div className="hidden lg:block rounded-lg border overflow-hidden">
+            <div className="hidden lg:block overflow-hidden rounded-xl border border-hairline-soft">
                 <Table>
                     <TableHeader>
-                        <TableRow className="bg-slate-50">
+                        <TableRow>
                             <TableHead className="font-semibold">N° Empleado</TableHead>
                             <TableHead className="font-semibold">Nombre</TableHead>
                             <TableHead className="font-semibold">Área</TableHead>
@@ -233,7 +233,7 @@ export function EmployeeList({ employees, onRefresh }: EmployeeListProps) {
                             const coldStatus = getColdQuestionnaireStatus(employee);
 
                             return (
-                                <TableRow key={employee.id} className="hover:bg-slate-50">
+                                <TableRow key={employee.id}>
                                     <TableCell className="font-mono font-semibold text-primary">
                                         {employee.employee_number}
                                     </TableCell>

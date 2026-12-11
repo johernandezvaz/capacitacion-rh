@@ -14,6 +14,7 @@ import { useToast } from '@/hooks/use-toast';
 import { generateOjtInstancePdf } from '@/lib/ojt-pdf';
 import type { PdfSectionGroup, PdfInstanceRow } from '@/lib/ojt-pdf';
 import type { OjtEntry, OjtSectionWithEntries, OjtRecord } from '@/types/database';
+import { DataTableShell } from '@/components/data-table-shell';
 
 const PILOTO_OPTIONS = [
   { code: 'P01', label: 'P01 — Define and Deploy the strategy' },
@@ -533,26 +534,26 @@ export function OjtForm({ recordId, plantId }: OjtFormProps) {
           Conocimientos y Actividades
         </h2>
 
-        <div className="overflow-x-auto -mx-2 px-2">
+        <DataTableShell density="compact" rows="custom">
           <table className="w-full border-collapse text-xs" style={{ minWidth: '1100px' }}>
             <thead>
-              <tr className="bg-muted">
+              <tr>
                 {ENTRY_COLS.map(col => (
                   <th
                     key={col.key}
-                    className="border border-border px-2 py-2 text-left font-semibold text-muted-foreground whitespace-nowrap"
+                    className="border border-white/15 text-left whitespace-nowrap"
                     style={{ minWidth: col.minW }}
                   >
                     {col.label}
                   </th>
                 ))}
-                <th className="border border-border px-2 py-2 w-10" />
+                <th className="border border-white/15 w-10" />
               </tr>
             </thead>
             <tbody>
               {sections.length === 0 ? (
                 <tr>
-                  <td colSpan={ENTRY_COLS.length + 1} className="border border-border py-6 text-center text-muted-foreground text-xs">
+                  <td colSpan={ENTRY_COLS.length + 1} className="border border-hairline-soft py-6 text-center text-muted-foreground text-xs">
                     Sin secciones. Haz clic en <span className="font-semibold text-foreground">Agregar Actividad</span> abajo para comenzar.
                   </td>
                 </tr>
@@ -560,8 +561,8 @@ export function OjtForm({ recordId, plantId }: OjtFormProps) {
                 sections.map(section => (
                   <React.Fragment key={section.id}>
                     {/* Fila de cabecera de sección */}
-                    <tr className="bg-ink-button/5">
-                      <td colSpan={ENTRY_COLS.length + 1} className="border border-border px-3 py-1.5">
+                    <tr className="bg-ink-button/10">
+                      <td colSpan={ENTRY_COLS.length + 1} className="border border-hairline-soft px-3 py-1.5">
                         <div className="flex items-center justify-between gap-2">
                           {section.tipo === 'actividad' ? (
                             <input
@@ -603,7 +604,7 @@ export function OjtForm({ recordId, plantId }: OjtFormProps) {
                       <tr>
                         <td
                           colSpan={ENTRY_COLS.length + 1}
-                          className="border border-border py-4 text-center text-muted-foreground text-xs"
+                          className="border border-hairline-soft py-4 text-center text-muted-foreground text-xs"
                         >
                           Sin filas. Haz clic en{' '}
                           <span
@@ -617,7 +618,7 @@ export function OjtForm({ recordId, plantId }: OjtFormProps) {
                       </tr>
                     ) : (
                       section.entries.map((entry, idx) => (
-                        <tr key={entry.id || `ent-${idx}`} className="hover:bg-muted/30">
+                        <tr key={entry.id || `ent-${idx}`} className={`transition-colors hover:bg-primary-soft ${idx % 2 === 1 ? 'bg-surface-soft' : ''}`}>
                           {ENTRY_COLS.map(col => {
                             const rawVal = (entry[col.key] as string) ?? '';
                             const extractedUrls = col.key === 'fuentes_informacion'
@@ -625,7 +626,7 @@ export function OjtForm({ recordId, plantId }: OjtFormProps) {
                               : [];
 
                             return (
-                              <td key={col.key} className="border border-border px-1 py-0.5">
+                              <td key={col.key} className="border border-hairline-soft px-1 py-0.5">
                                 <div className="flex items-start gap-0.5">
                                   <textarea
                                     value={rawVal}
@@ -664,7 +665,7 @@ export function OjtForm({ recordId, plantId }: OjtFormProps) {
                               </td>
                             );
                           })}
-                          <td className="border border-border px-1 py-0.5 text-center">
+                          <td className="border border-hairline-soft px-1 py-0.5 text-center">
                             <button
                               type="button"
                               onClick={() => deleteEntry(section.id, entry.id)}
@@ -682,7 +683,7 @@ export function OjtForm({ recordId, plantId }: OjtFormProps) {
               )}
             </tbody>
           </table>
-        </div>
+        </DataTableShell>
 
         {/* Botón para añadir actividades */}
         <div className="mt-4">

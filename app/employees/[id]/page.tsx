@@ -15,6 +15,7 @@ import { PageHeader } from '@/components/page-header';
 import { PageShell } from '@/components/page-shell';
 import { StatusBadge } from '@/components/status-badge';
 import { getDeteccionStatus } from '@/lib/status-presentation';
+import { DataTableShell } from '@/components/data-table-shell';
 
 export default function EmployeeEditPage({ params }: { params: Promise<{ id: string }> }) {
     const resolvedParams = use(params);
@@ -320,31 +321,31 @@ export default function EmployeeEditPage({ params }: { params: Promise<{ id: str
                     {detecciones.length === 0 ? (
                         <p className="text-muted-foreground text-sm py-6 text-center">Sin detecciones asignadas.</p>
                     ) : (
-                        <div className="overflow-x-auto">
+                        <DataTableShell>
                             <table className="w-full">
                                 <thead>
-                                    <tr className="border-b">
+                                    <tr>
                                         {['Nombre', 'Status', 'Fecha Programada', 'Fecha Real', 'Ver'].map(h => (
-                                            <th key={h} className={`py-3 px-4 text-sm font-semibold text-ink-button ${h === 'Ver' ? 'text-right' : 'text-left'}`}>{h}</th>
+                                            <th key={h} className={h === 'Ver' ? 'text-right' : 'text-left'}>{h}</th>
                                         ))}
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    {detecciones.map((d, i) => {
+                                    {detecciones.map((d) => {
                                         const cfg = getDeteccionStatus(d.status);
                                         return (
-                                            <tr key={d.id} className={`border-b last:border-0 hover:bg-muted/40 transition-colors ${i % 2 === 1 ? 'bg-slate-50/60' : ''}`}>
-                                                <td className="py-3 px-4 text-sm font-medium">{d.nombre}</td>
-                                                <td className="py-3 px-4">
+                                            <tr key={d.id}>
+                                                <td className="font-medium">{d.nombre}</td>
+                                                <td>
                                                     {cfg ? (
                                                         <StatusBadge status={cfg} />
                                                     ) : (
                                                         <span className="text-muted-foreground text-xs">—</span>
                                                     )}
                                                 </td>
-                                                <td className="py-3 px-4 text-sm text-muted-foreground">{fmtDate(d.fecha_programada)}</td>
-                                                <td className="py-3 px-4 text-sm text-muted-foreground">{fmtDate(d.fecha_real)}</td>
-                                                <td className="py-3 px-4 text-right">
+                                                <td className="text-muted-foreground">{fmtDate(d.fecha_programada)}</td>
+                                                <td className="text-muted-foreground">{fmtDate(d.fecha_real)}</td>
+                                                <td className="text-right">
                                                     <Button size="sm" variant="ghost" className="text-primary hover:text-primary-deep hover:bg-primary-soft" onClick={() => router.push('/detecciones')}>
                                                         <Eye className="w-3.5 h-3.5 mr-1" />Ver
                                                     </Button>
@@ -354,7 +355,7 @@ export default function EmployeeEditPage({ params }: { params: Promise<{ id: str
                                     })}
                                 </tbody>
                             </table>
-                        </div>
+                        </DataTableShell>
                     )}
                 </CardContent>
             </Card>

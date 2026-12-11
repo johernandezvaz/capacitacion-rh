@@ -10,6 +10,7 @@ import { generateDncPdf, type DncPdfData } from '@/lib/dnc-pdf';
 import { fmtDate } from '@/lib/detecciones-utils';
 import { PageHeader } from '@/components/page-header';
 import { PageShell } from '@/components/page-shell';
+import { DataTableShell } from '@/components/data-table-shell';
 
 type UnifiedRow = {
   tipo: 'curso' | 'deteccion';
@@ -145,48 +146,48 @@ export default function EmployeeDncPage({ params }: { params: Promise<{ id: stri
               No hay registros DNC para este empleado.
             </p>
           ) : (
-            <div className="overflow-x-auto">
+            <DataTableShell>
               <table className="min-w-full text-sm">
                 <thead>
-                  <tr className="border-b text-muted-foreground text-xs">
-                    <th className="text-left py-2 px-3 font-medium whitespace-nowrap">Nombre</th>
-                    <th className="text-left py-2 px-3 font-medium whitespace-nowrap">Inst. Interno</th>
-                    <th className="text-left py-2 px-3 font-medium whitespace-nowrap">Inst. Externo</th>
-                    <th className="text-left py-2 px-3 font-medium whitespace-nowrap">Proveedor Sugerido</th>
-                    <th className="text-right py-2 px-3 font-medium whitespace-nowrap">Costo</th>
-                    <th className="text-center py-2 px-3 font-medium whitespace-nowrap">Des. Personal</th>
-                    <th className="text-center py-2 px-3 font-medium whitespace-nowrap">Hab. Blandas</th>
-                    <th className="text-center py-2 px-3 font-medium whitespace-nowrap">Prev. Riesgos</th>
-                    <th className="text-center py-2 px-3 font-medium whitespace-nowrap">Hab. Técnicas</th>
-                    <th className="text-left py-2 px-3 font-medium whitespace-nowrap">F. Programada</th>
-                    <th className="text-left py-2 px-3 font-medium whitespace-nowrap">F. Real</th>
-                    <th className="text-right py-2 px-3 font-medium whitespace-nowrap">Duración (hrs)</th>
+                  <tr>
+                    <th className="text-left whitespace-nowrap">Nombre</th>
+                    <th className="text-left whitespace-nowrap">Inst. Interno</th>
+                    <th className="text-left whitespace-nowrap">Inst. Externo</th>
+                    <th className="text-left whitespace-nowrap">Proveedor Sugerido</th>
+                    <th className="text-right whitespace-nowrap">Costo</th>
+                    <th className="text-center whitespace-nowrap">Des. Personal</th>
+                    <th className="text-center whitespace-nowrap">Hab. Blandas</th>
+                    <th className="text-center whitespace-nowrap">Prev. Riesgos</th>
+                    <th className="text-center whitespace-nowrap">Hab. Técnicas</th>
+                    <th className="text-left whitespace-nowrap">F. Programada</th>
+                    <th className="text-left whitespace-nowrap">F. Real</th>
+                    <th className="text-right whitespace-nowrap">Duración (hrs)</th>
                   </tr>
                 </thead>
                 <tbody>
                   {rows.map((row, i) => (
-                    <tr key={i} className="border-b last:border-0 hover:bg-slate-50 transition-colors">
-                      <td className="py-2 px-3 font-medium">{row.nombre}</td>
-                      <td className="py-2 px-3 text-center">{fmtBool(row.inst_interno)}</td>
-                      <td className="py-2 px-3 text-center">{fmtBool(row.inst_externo)}</td>
-                      <td className="py-2 px-3 text-muted-foreground">{row.proveedor_sugerido || '—'}</td>
-                      <td className="py-2 px-3 text-right">
+                    <tr key={i}>
+                      <td className="font-medium">{row.nombre}</td>
+                      <td className="text-center">{fmtBool(row.inst_interno)}</td>
+                      <td className="text-center">{fmtBool(row.inst_externo)}</td>
+                      <td className="text-muted-foreground">{row.proveedor_sugerido || '—'}</td>
+                      <td className="text-right">
                         {row.costo != null ? row.costo.toLocaleString('es-MX') : '—'}
                       </td>
-                      <td className="py-2 px-3 text-center">{fmtBool(row.desarrollo_personal)}</td>
-                      <td className="py-2 px-3 text-center">{fmtBool(row.habilidades_blandas)}</td>
-                      <td className="py-2 px-3 text-center">{fmtBool(row.prevencion_riesgos)}</td>
-                      <td className="py-2 px-3 text-center">{fmtBool(row.habilidades_tecnicas)}</td>
-                      <td className="py-2 px-3">{fmtDate(row.fecha_programada)}</td>
-                      <td className="py-2 px-3">{fmtDate(row.fecha_real)}</td>
-                      <td className="py-2 px-3 text-right">
+                      <td className="text-center">{fmtBool(row.desarrollo_personal)}</td>
+                      <td className="text-center">{fmtBool(row.habilidades_blandas)}</td>
+                      <td className="text-center">{fmtBool(row.prevencion_riesgos)}</td>
+                      <td className="text-center">{fmtBool(row.habilidades_tecnicas)}</td>
+                      <td>{fmtDate(row.fecha_programada)}</td>
+                      <td>{fmtDate(row.fecha_real)}</td>
+                      <td className="text-right">
                         {row.duration_hours != null ? row.duration_hours : '—'}
                       </td>
                     </tr>
                   ))}
                 </tbody>
               </table>
-            </div>
+            </DataTableShell>
           )}
         </CardContent>
       </Card>

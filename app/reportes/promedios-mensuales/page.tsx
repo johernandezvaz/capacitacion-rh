@@ -11,6 +11,7 @@ import { PageHeader } from '@/components/page-header';
 import { PageShell } from '@/components/page-shell';
 import { StatusBadge, StatusDot } from '@/components/status-badge';
 import { getSemaforoStatus } from '@/lib/status-presentation';
+import { DataTableShell } from '@/components/data-table-shell';
 
 const MESES = [
   { value: 1, label: 'Enero' },
@@ -162,45 +163,43 @@ function DetalleTable({ rows }: DetalleTableProps) {
   }
 
   return (
-    <div className="rounded-xl border border-gray-200 shadow-sm overflow-hidden">
-      <div className="overflow-x-auto">
-        <table className="w-full text-sm">
-          <thead>
-            <tr className="bg-ink-button">
-              <th className="text-left px-4 py-3 text-xs font-semibold text-white">Empleado</th>
-              <th className="text-left px-4 py-3 text-xs font-semibold text-white">Curso</th>
-              <th className="text-center px-4 py-3 text-xs font-semibold text-white">Promedio (%)</th>
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map((row, i) => {
-              const rowBg = i % 2 === 0 ? '#ffffff' : '#f8fafc';
-              return (
-                <tr
-                  key={`${row.employee_id}-${row.course_id}`}
-                  style={{ background: rowBg }}
-                  onMouseEnter={e => (e.currentTarget.style.background = '#f1f5f9')}
-                  onMouseLeave={e => (e.currentTarget.style.background = rowBg)}
-                  className="transition-colors"
-                >
-                  <td className="px-4 py-3 border-b border-gray-100 font-medium text-ink-button">
-                    {row.employee_name}
-                  </td>
-                  <td className="px-4 py-3 border-b border-gray-100 text-muted-foreground">
-                    {row.course_name}
-                  </td>
-                  <td className="px-4 py-3 border-b border-gray-100 text-center tabular-nums">
-                    <StatusBadge status={getSemaforoStatus(row.promedio_curso)}>
-                      {fmtPct(row.promedio_curso)}
-                    </StatusBadge>
-                  </td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
-      </div>
-    </div>
+    <DataTableShell>
+      <table className="w-full text-sm">
+        <thead>
+          <tr>
+            <th className="text-left">Empleado</th>
+            <th className="text-left">Curso</th>
+            <th className="text-center">Promedio (%)</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((row, i) => {
+            const rowBg = i % 2 === 0 ? 'hsl(var(--card))' : 'hsl(var(--surface-soft))';
+            return (
+              <tr
+                key={`${row.employee_id}-${row.course_id}`}
+                style={{ background: rowBg }}
+                onMouseEnter={e => (e.currentTarget.style.background = '#f1f5f9')}
+                onMouseLeave={e => (e.currentTarget.style.background = rowBg)}
+                className="transition-colors"
+              >
+                <td className="font-medium text-ink-button">
+                  {row.employee_name}
+                </td>
+                <td className="text-muted-foreground">
+                  {row.course_name}
+                </td>
+                <td className="text-center tabular-nums">
+                  <StatusBadge status={getSemaforoStatus(row.promedio_curso)}>
+                    {fmtPct(row.promedio_curso)}
+                  </StatusBadge>
+                </td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </DataTableShell>
   );
 }
 

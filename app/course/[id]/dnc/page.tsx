@@ -13,6 +13,7 @@ import { useToast } from '@/hooks/use-toast';
 import { generateDncCoursePdf } from '@/lib/dnc-course-pdf';
 import { PageHeader } from '@/components/page-header';
 import { PageShell } from '@/components/page-shell';
+import { DataTableShell } from '@/components/data-table-shell';
 
 type CourseData = {
     id: string;
@@ -448,29 +449,26 @@ export default function CourseDncPage() {
                             <p className="text-muted-foreground text-sm">No se encontraron participantes con esos filtros</p>
                         </div>
                     ) : (
-                        <div className="overflow-x-auto">
+                        <DataTableShell>
                             <table className="w-full">
                                 <thead>
-                                    <tr className="border-b">
-                                        <th className="text-left py-3 px-4 text-sm font-semibold text-ink-button">Nombre</th>
-                                        <th className="text-left py-3 px-4 text-sm font-semibold text-ink-button">Puesto</th>
-                                        <th className="text-left py-3 px-4 text-sm font-semibold text-ink-button">Área</th>
+                                    <tr>
+                                        <th className="text-left">Nombre</th>
+                                        <th className="text-left">Puesto</th>
+                                        <th className="text-left">Área</th>
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    {filteredParticipants.map((p, i) => (
-                                        <tr
-                                            key={p.id}
-                                            className={`border-b last:border-0 hover:bg-muted/40 transition-colors ${i % 2 === 1 ? 'bg-slate-50/60' : ''}`}
-                                        >
-                                            <td className="py-3 px-4 text-sm font-medium">{p.nombre}</td>
-                                            <td className="py-3 px-4 text-sm text-muted-foreground">{p.puesto}</td>
-                                            <td className="py-3 px-4 text-sm text-muted-foreground">{p.area}</td>
+                                    {filteredParticipants.map((p) => (
+                                        <tr key={p.id}>
+                                            <td className="font-medium">{p.nombre}</td>
+                                            <td className="text-muted-foreground">{p.puesto}</td>
+                                            <td className="text-muted-foreground">{p.area}</td>
                                         </tr>
                                     ))}
                                 </tbody>
                             </table>
-                        </div>
+                        </DataTableShell>
                     )}
                 </CardContent>
             </Card>
