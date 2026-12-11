@@ -73,27 +73,30 @@ export function Sidebar() {
     <>
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="lg:hidden fixed top-4 left-4 z-50 p-2 rounded-lg bg-sidebar text-white shadow-lg"
-        aria-label="Toggle menu"
+        className="lg:hidden fixed top-3 left-4 z-50 flex h-10 w-10 items-center justify-center rounded-pill bg-sidebar text-white shadow-elevation-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-primary"
+        aria-label={isOpen ? 'Cerrar menú' : 'Abrir menú'}
+        aria-expanded={isOpen}
+        aria-controls="menu-lateral"
       >
-        {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+        {isOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
       </button>
 
       {isOpen && (
         <div
-          className="lg:hidden fixed inset-0 bg-black/50 z-30"
+          className="lg:hidden fixed inset-0 bg-ink-button/[0.45] z-30"
           onClick={() => setIsOpen(false)}
         />
       )}
 
       <aside
+        id="menu-lateral"
         className={`
           fixed left-0 top-0 h-screen w-64 bg-sidebar flex flex-col z-40
           transform transition-transform duration-300 ease-in-out
           ${isOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}
         `}
       >
-        <div className="p-6 border-b border-white/10">
+        <div className="p-4 pl-20 pb-6 lg:pl-4">
           <Image
             src="/safe-demo_logo-blc-Photoroom.png"
             alt="Safe Demo Logo"
@@ -104,8 +107,8 @@ export function Sidebar() {
           />
         </div>
 
-        <nav className="flex-1 p-4 overflow-y-auto">
-          <ul className="space-y-2">
+        <nav aria-label="Menú principal" className="flex-1 px-4 pb-4 overflow-y-auto">
+          <ul className="space-y-1 pt-1">
             {menuItems.map((item) => {
               const Icon = item.icon;
               return (
@@ -113,17 +116,19 @@ export function Sidebar() {
                   <Link
                     href={item.href}
                     onClick={handleLinkClick}
+                    aria-current={item.active ? 'page' : undefined}
                     className={`
-                      flex items-center gap-3 px-4 py-3 rounded-lg
-                      transition-all duration-200
+                      flex h-10 items-center gap-3 px-4 rounded-pill text-body-sm-bold
+                      transition-colors duration-200
+                      focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white
                       ${item.active
-                        ? 'bg-primary text-white shadow-md'
-                        : 'text-white/80 hover:bg-white/5 hover:text-white'
+                        ? 'bg-primary text-white'
+                        : 'text-sidebar-foreground hover:bg-white/[0.08] hover:text-white'
                       }
                     `}
                   >
-                    <Icon className="w-5 h-5" />
-                    <span className="font-medium">{item.name}</span>
+                    <Icon className="h-[18px] w-[18px] flex-shrink-0" />
+                    <span className="truncate">{item.name}</span>
                   </Link>
                 </li>
               );
@@ -134,20 +139,20 @@ export function Sidebar() {
         <div className="p-4 border-t border-white/10 space-y-3">
           {plantName && (
             <div className="flex items-center gap-2 px-1">
-              <Building2 className="w-4 h-4 text-white/50 flex-shrink-0" />
-              <span className="text-white/70 text-xs truncate">{plantName}</span>
+              <Building2 className="w-4 h-4 text-white/60 flex-shrink-0" />
+              <span className="text-white/60 text-caption truncate">{plantName}</span>
             </div>
           )}
           {displayName && (
             <div className="px-1">
-              <p className="text-white/90 text-sm font-medium truncate">{displayName}</p>
+              <p className="text-sidebar-foreground text-body-sm-bold truncate">{displayName}</p>
             </div>
           )}
           <button
             onClick={() => { setIsOpen(false); signOut(); }}
-            className="w-full flex items-center gap-2 px-4 py-2.5 rounded-lg text-white/80 hover:bg-white/10 hover:text-white transition-all duration-200 text-sm"
+            className="w-full flex h-10 items-center gap-3 px-4 rounded-pill text-body-sm-bold text-sidebar-foreground hover:bg-white/[0.08] hover:text-white transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
           >
-            <LogOut className="w-4 h-4" />
+            <LogOut className="h-[18px] w-[18px]" />
             <span>Cerrar sesión</span>
           </button>
         </div>
