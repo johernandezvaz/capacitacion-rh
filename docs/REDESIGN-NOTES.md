@@ -61,3 +61,23 @@ Se reemplazaron 319 colores escritos a mano en 39 archivos. Quedan 39 a propósi
 
 **Hallazgo no corregido**
 - `app/detecciones/page.tsx` re-exporta `STATUS_CONFIG`, `fmtDate` y `StatusCombo`, algo que Next no permite en una página. Mientras existan los tipos que genera `pnpm dev` en `.next/dev/types`, `pnpm build` falla. Sin ellos, pasa.
+
+## Fase 4: estructura de página y navegación
+
+**Decisiones confirmadas**
+- Un solo fondo (`page`) en todo el sistema, incluidos los enlaces públicos (D5).
+- `PageHeader` no lleva ícono: se quitó el círculo junto al título en cinco páginas.
+- Los colores decorativos de la fase 3, morados incluidos, se quedan como están.
+
+**Decisiones de implementación**
+- `PageShell` usa `sm:pt-16`: con las clases anteriores, `sm:p-6` anulaba `pt-16` entre 640 y 1023 px y el botón de menú quedaba sobre el título en tableta. `withMenu={false}` quita ese espacio en los enlaces públicos.
+- El ancho máximo de cada página se conserva. `/reports` pasa de `container` a `max-w-7xl`.
+- `CardTitle` acepta `as` para elegir el nivel del encabezado (`h3` por defecto), sin cambiar el aspecto.
+- En `/course/[id]`, `/employees/[id]`, `/employees/[id]/dnc` y los cuestionarios, el título y sus acciones salen de la tarjeta y pasan al encabezado.
+- `/login` y `/change-password` solo cambian de fondo y de color de título; no usan `PageShell` porque no tienen sesión.
+
+**Pendiente**
+- `/public/ojt/[token]` no tiene `h1`. Agregarlo implica un texto nuevo.
+- En móvil, la franja de cada detección en `/detecciones` corta los botones "Quitar empleado" y "Eliminar". Ya pasaba antes.
+- Con el menú móvil cerrado, sus enlaces siguen recibiendo foco con el teclado. Ya pasaba antes.
+- Los cuestionarios públicos muestran "Volver al curso", que lleva a una página con sesión. Ya pasaba antes.
