@@ -388,15 +388,17 @@ export default function YearDetailPage() {
                   <div key={course.id} className="relative group/row">
                     <CourseCard course={course} />
                     <div
-                      className="absolute bottom-3 right-8 flex items-center gap-1
-                                 opacity-0 group-hover/row:opacity-100 transition-opacity z-10"
+                      className="absolute bottom-2 right-3 sm:right-5 flex items-center gap-1
+                                 opacity-0 group-hover/row:opacity-100 group-focus-within/row:opacity-100
+                                 [@media(hover:none)]:opacity-100 [@media(any-pointer:coarse)]:opacity-100
+                                 transition-opacity z-10"
                       onClick={(e) => e.stopPropagation()}
                     >
                       <Button
                         variant="ghost"
                         size="icon"
                         title="Renombrar curso"
-                        className="h-8 w-8 text-muted-foreground hover:text-foreground hover:bg-background/80"
+                        className="h-8 w-8 [@media(any-pointer:coarse)]:h-11 [@media(any-pointer:coarse)]:w-11 text-muted-foreground hover:text-foreground hover:bg-background/80"
                         onClick={(e) => handleRenameCourseClick(e, course)}
                       >
                         <Pencil className="w-4 h-4" />
@@ -405,7 +407,7 @@ export default function YearDetailPage() {
                         variant="ghost"
                         size="icon"
                         title="Eliminar curso"
-                        className="h-8 w-8 text-muted-foreground hover:text-destructive hover:bg-destructive/10"
+                        className="h-8 w-8 [@media(any-pointer:coarse)]:h-11 [@media(any-pointer:coarse)]:w-11 text-muted-foreground hover:text-destructive hover:bg-destructive/10"
                         onClick={(e) => handleDeleteCourseClick(e, course)}
                       >
                         <Trash2 className="w-4 h-4" />
