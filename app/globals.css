@@ -4,30 +4,74 @@
 
 @layer base {
   :root {
-    --background: 224 13% 89%;
-    --foreground: 0 0% 18%;
-    --card: 0 0% 100%;
+    /* Superficies y texto */
+    --background: 225 14% 89%; /* page #dfe1e7 */
+    --foreground: 0 0% 18%; /* ink #2e2e2e */
+    --ink-secondary: 0 0% 36%; /* #5c5c5c, texto secundario sobre page */
+    --card: 0 0% 100%; /* canvas #ffffff */
     --card-foreground: 0 0% 18%;
     --popover: 0 0% 100%;
     --popover-foreground: 0 0% 18%;
-    --primary: 211 70% 43%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 220 5% 74%;
+    --surface-soft: 220 13% 95.5%; /* #f2f3f5 */
+    --secondary: 214 5% 74%; /* #b9bcc0 */
     --secondary-foreground: 0 0% 18%;
-    --muted: 224 10% 85%;
-    --muted-foreground: 0 0% 40%;
-    --accent: 211 70% 43%;
-    --accent-foreground: 0 0% 100%;
-    --destructive: 0 63% 55%;
+    --muted: 225 11% 85%; /* #d5d7dd */
+    --muted-foreground: 0 0% 40%; /* #666666 */
+    --disabled: 220 7% 57%; /* #8a8f99 */
+
+    /* Marca */
+    --primary: 213.6 70.4% 43.7%; /* #2166be */
+    --primary-foreground: 0 0% 100%;
+    --primary-deep: 213.5 70.9% 35.1%; /* #1a5299 */
+    --primary-soft: 212 51.7% 94.3%; /* #e9f0f8 */
+    --ink-button: 221 53% 21%; /* #192b52 */
+    --ink-button-foreground: 0 0% 100%;
+    --sidebar: 221 53% 21%; /* #192b52 */
+    --sidebar-foreground: 0 0% 95%; /* #f2f2f2 */
+    --accent: 212 51.7% 94.3%; /* = primary-soft */
+    --accent-foreground: 213.5 70.9% 35.1%; /* = primary-deep */
+    --accent-category: 258.8 62.7% 37.8%; /* #4a249d */
+
+    /* Semánticos */
+    --destructive: 0 53.3% 47.1%; /* critical-strong #b83838 */
     --destructive-foreground: 0 0% 100%;
-    --success: 138 57% 40%;
+    --critical: 0 63% 55%; /* #d54444 */
+    --critical-strong: 0 53.3% 47.1%; /* #b83838 */
+    --critical-soft-bg: 0 93.3% 94.1%; /* #fee2e2 */
+    --critical-soft-text: 0 70% 35.3%; /* #991b1b */
+    --success: 138 57% 40%; /* #2ca04f */
     --success-foreground: 0 0% 100%;
-    --border: 220 10% 75%;
-    --input: 220 10% 75%;
-    --ring: 211 70% 43%;
-    --sidebar: 220 57% 21%;
-    --sidebar-foreground: 0 0% 95%;
-    --radius: 0.5rem;
+    --success-strong: 138 57% 32%; /* #23803f */
+    --success-soft-bg: 140.6 84.2% 92.5%; /* #dcfce7 */
+    --success-soft-text: 142.8 64.2% 24.1%; /* #166534 */
+    --warning: 26 90.5% 37.1%; /* #b45309 */
+    --warning-foreground: 0 0% 100%;
+    --warning-soft-bg: 48 96.5% 88.8%; /* #fef3c7 */
+    --warning-soft-text: 22.7 82.5% 31.4%; /* #92400e */
+    --info: 213.6 70.4% 43.7%; /* #2166be */
+    --info-foreground: 0 0% 100%;
+    --info-soft-bg: 214.3 94.6% 92.7%; /* #dbeafe */
+    --info-soft-text: 225.9 70.7% 40.2%; /* #1e40af */
+
+    /* Estado de curso */
+    --course-active: 160 46.6% 40.4%; /* #379777 */
+    --course-active-strong: 159.5 47.9% 32.4%; /* #2b7a5f */
+    --course-closed: 0 48.1% 47.6%; /* #b43f3f */
+
+    /* Bordes y foco */
+    --border: 222 10% 75%; /* hairline #b9bdc6 */
+    --input: 222 10% 75%;
+    --hairline-soft: 220 9.4% 87.5%; /* #dcdee2 */
+    --ring: 213.6 70.4% 43.7%; /* #2166be */
+
+    /* Gráficas */
+    --chart-1: var(--primary);
+    --chart-2: var(--ink-button);
+    --chart-3: var(--success);
+    --chart-4: var(--warning);
+    --chart-5: var(--accent-category);
+
+    --radius: 1rem;
   }
 }
 
