@@ -30,9 +30,9 @@ export function YearCard({ year }: YearCardProps) {
         </Badge>
       </div>
 
-      <h3 className="text-3xl font-bold text-foreground mb-1">
+      <h2 className="text-3xl font-bold text-foreground mb-1">
         {year.year}
-      </h3>
+      </h2>
       <p className="text-sm text-muted-foreground">
         Año de capacitación
       </p>

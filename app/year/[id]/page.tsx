@@ -2,8 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { useParams, useRouter } from 'next/navigation';
-import { Plus, ChevronRight, Trash2, Pencil, Search } from 'lucide-react';
-import Link from 'next/link';
+import { Plus, Trash2, Pencil, Search } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -21,6 +20,8 @@ import {
 import { TrainingYear, Course } from '@/types/database';
 import { useToast } from '@/hooks/use-toast';
 import { useAuth } from '@/contexts/auth-context';
+import { PageHeader } from '@/components/page-header';
+import { PageShell } from '@/components/page-shell';
 
 export default function YearDetailPage() {
   const params = useParams();
@@ -245,14 +246,12 @@ export default function YearDetailPage() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen p-8">
-        <div className="max-w-7xl mx-auto">
-          <div className="animate-pulse space-y-4">
-            <div className="h-8 bg-muted rounded w-64" />
-            <div className="h-12 bg-muted rounded w-96" />
-          </div>
+      <PageShell>
+        <div className="animate-pulse space-y-4">
+          <div className="h-8 bg-muted rounded w-64" />
+          <div className="h-12 bg-muted rounded w-96" />
         </div>
-      </div>
+      </PageShell>
     );
   }
 
@@ -311,26 +310,16 @@ export default function YearDetailPage() {
   const filteredDets = allDetecciones.filter(d => !detSearch || d.nombre.toLowerCase().includes(detSearch.toLowerCase()));
 
   return (
-    <div className="min-h-screen p-4 sm:p-6 lg:p-8 pt-16 lg:pt-8">
-      <div className="max-w-7xl mx-auto">
-        <div className="flex items-center gap-2 text-xs sm:text-sm text-muted-foreground mb-4 sm:mb-6 overflow-x-auto">
-          <Link href="/" className="hover:text-foreground transition-colors whitespace-nowrap">
-            Capacitaciones
-          </Link>
-          <ChevronRight className="w-4 h-4 flex-shrink-0" />
-          <span className="text-foreground font-medium whitespace-nowrap">{year.year}</span>
-        </div>
-
-        <div className="flex flex-col gap-4 mb-6 sm:mb-8">
-          <div>
-            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-foreground mb-2">
-              Capacitaciones {year.year}
-            </h1>
-            <p className="text-muted-foreground text-sm sm:text-base lg:text-lg">
-              Gestión de cursos del año {year.year}
-            </p>
-          </div>
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+    <PageShell>
+      <PageHeader
+        breadcrumb={[
+          { label: 'Capacitaciones', href: '/' },
+          { label: year.year },
+        ]}
+        title={`Capacitaciones ${year.year}`}
+        description={`Gestión de cursos del año ${year.year}`}
+        actions={
+          <>
             <Button
               variant="outline"
               onClick={handleDeleteClick}
@@ -356,92 +345,92 @@ export default function YearDetailPage() {
               <Plus className="w-5 h-5 mr-2" />
               Crear a partir de detección
             </Button>
+          </>
+        }
+      />
+
+      {courses.length > 0 && (
+        <div className="flex flex-col sm:flex-row items-center gap-4 mb-6">
+          <div className="relative flex-1 w-full">
+            <Search className="absolute left-2.5 top-3 h-4 w-4 text-muted-foreground" />
+            <Input
+              placeholder="Buscar curso..."
+              className="pl-9 w-full bg-white h-10"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+            />
+          </div>
+          <div className="w-full sm:w-64 shrink-0">
+            <select
+              className="flex h-10 w-full items-center justify-between rounded-md border border-input bg-white px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+              value={sortOrder}
+              onChange={(e) => setSortOrder(e.target.value as 'desc' | 'asc')}
+            >
+              <option value="desc">Más reciente primero</option>
+              <option value="asc">Más antiguo primero</option>
+            </select>
           </div>
         </div>
+      )}
 
-        {courses.length > 0 && (
-          <div className="flex flex-col sm:flex-row items-center gap-4 mb-6">
-            <div className="relative flex-1 w-full">
-              <Search className="absolute left-2.5 top-3 h-4 w-4 text-muted-foreground" />
-              <Input
-                placeholder="Buscar curso..."
-                className="pl-9 w-full bg-white h-10"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-              />
-            </div>
-            <div className="w-full sm:w-64 shrink-0">
-              <select
-                className="flex h-10 w-full items-center justify-between rounded-md border border-input bg-white px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
-                value={sortOrder}
-                onChange={(e) => setSortOrder(e.target.value as 'desc' | 'asc')}
-              >
-                <option value="desc">Más reciente primero</option>
-                <option value="asc">Más antiguo primero</option>
-              </select>
-            </div>
+      {courses.length === 0 ? (
+        <div className="text-center py-16">
+          <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-muted mb-4">
+            <Plus className="w-8 h-8 text-muted-foreground" />
           </div>
-        )}
-
-        {courses.length === 0 ? (
-          <div className="text-center py-16">
-            <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-muted mb-4">
-              <Plus className="w-8 h-8 text-muted-foreground" />
-            </div>
-            <h3 className="text-xl font-semibold text-foreground mb-2">
-              No hay cursos creados para este año
-            </h3>
-            <p className="text-muted-foreground mb-6">
-              Comienza creando tu primer curso de capacitación
-            </p>
-            <Button
-              onClick={() => setIsCreateModalOpen(true)}
-            >
-              <Plus className="w-5 h-5 mr-2" />
-              Crear Curso
-            </Button>
-          </div>
-        ) : (
-          <div className="space-y-8">
-            {groupedCourses.map((group) => (
-              <div key={group.sortKey} className="space-y-4">
-                <h2 className="text-xl font-semibold text-foreground border-b pb-2">{group.label}</h2>
-                <div className="space-y-4">
-                  {group.courses.map((course) => (
-                    <div key={course.id} className="relative group/row">
-                      <CourseCard course={course} />
-                      <div
-                        className="absolute bottom-3 right-8 flex items-center gap-1
-                                   opacity-0 group-hover/row:opacity-100 transition-opacity z-10"
-                        onClick={(e) => e.stopPropagation()}
+          <h2 className="text-xl font-semibold text-foreground mb-2">
+            No hay cursos creados para este año
+          </h2>
+          <p className="text-muted-foreground mb-6">
+            Comienza creando tu primer curso de capacitación
+          </p>
+          <Button
+            onClick={() => setIsCreateModalOpen(true)}
+          >
+            <Plus className="w-5 h-5 mr-2" />
+            Crear Curso
+          </Button>
+        </div>
+      ) : (
+        <div className="space-y-8">
+          {groupedCourses.map((group) => (
+            <div key={group.sortKey} className="space-y-4">
+              <h2 className="text-xl font-semibold text-foreground border-b pb-2">{group.label}</h2>
+              <div className="space-y-4">
+                {group.courses.map((course) => (
+                  <div key={course.id} className="relative group/row">
+                    <CourseCard course={course} />
+                    <div
+                      className="absolute bottom-3 right-8 flex items-center gap-1
+                                 opacity-0 group-hover/row:opacity-100 transition-opacity z-10"
+                      onClick={(e) => e.stopPropagation()}
+                    >
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        title="Renombrar curso"
+                        className="h-8 w-8 text-muted-foreground hover:text-foreground hover:bg-background/80"
+                        onClick={(e) => handleRenameCourseClick(e, course)}
                       >
-                        <Button
-                          variant="ghost"
-                          size="icon"
-                          title="Renombrar curso"
-                          className="h-8 w-8 text-muted-foreground hover:text-foreground hover:bg-background/80"
-                          onClick={(e) => handleRenameCourseClick(e, course)}
-                        >
-                          <Pencil className="w-4 h-4" />
-                        </Button>
-                        <Button
-                          variant="ghost"
-                          size="icon"
-                          title="Eliminar curso"
-                          className="h-8 w-8 text-muted-foreground hover:text-destructive hover:bg-destructive/10"
-                          onClick={(e) => handleDeleteCourseClick(e, course)}
-                        >
-                          <Trash2 className="w-4 h-4" />
-                        </Button>
-                      </div>
+                        <Pencil className="w-4 h-4" />
+                      </Button>
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        title="Eliminar curso"
+                        className="h-8 w-8 text-muted-foreground hover:text-destructive hover:bg-destructive/10"
+                        onClick={(e) => handleDeleteCourseClick(e, course)}
+                      >
+                        <Trash2 className="w-4 h-4" />
+                      </Button>
                     </div>
-                  ))}
-                </div>
+                  </div>
+                ))}
               </div>
-            ))}
-          </div>
-        )}
-      </div>
+            </div>
+          ))}
+        </div>
+      )}
 
       <CreateCourseModal
         open={isCreateModalOpen}
@@ -572,6 +561,6 @@ export default function YearDetailPage() {
           </DialogFooter>
         </DialogContent>
       </Dialog>
-    </div>
+    </PageShell>
   );
 }

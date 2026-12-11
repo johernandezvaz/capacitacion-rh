@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { useParams, useRouter } from 'next/navigation';
-import { ArrowLeft, FileDown, Save, Users, ClipboardList, Search } from 'lucide-react';
+import { ArrowLeft, FileDown, Save, Users, Search } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -11,6 +11,8 @@ import { Badge } from '@/components/ui/badge';
 import { Checkbox } from '@/components/ui/checkbox';
 import { useToast } from '@/hooks/use-toast';
 import { generateDncCoursePdf } from '@/lib/dnc-course-pdf';
+import { PageHeader } from '@/components/page-header';
+import { PageShell } from '@/components/page-shell';
 
 type CourseData = {
     id: string;
@@ -221,36 +223,40 @@ export default function CourseDncPage() {
 
     if (isLoading) {
         return (
-            <div className="min-h-screen p-8 bg-slate-50">
-                <div className="max-w-5xl mx-auto">
-                    <div className="animate-pulse space-y-4">
-                        <div className="h-8 bg-muted rounded w-48" />
-                        <div className="h-12 bg-muted rounded w-96" />
-                        <div className="h-64 bg-muted rounded" />
-                    </div>
+            <PageShell maxWidth="5xl">
+                <div className="animate-pulse space-y-4">
+                    <div className="h-8 bg-muted rounded w-48" />
+                    <div className="h-12 bg-muted rounded w-96" />
+                    <div className="h-64 bg-muted rounded" />
                 </div>
-            </div>
+            </PageShell>
         );
     }
 
     if (!course) return null;
 
     return (
-        <div className="min-h-screen p-4 sm:p-6 lg:p-8 pt-16 lg:pt-8 bg-slate-50">
-            <div className="max-w-5xl mx-auto">
-
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
-                    <div className="flex items-center gap-3">
-                        <Button
-                            variant="ghost"
-                            size="sm"
-                            onClick={() => router.back()}
-                            className="text-muted-foreground hover:text-foreground -ml-2"
-                        >
-                            <ArrowLeft className="w-4 h-4 mr-1" />
-                            Volver al curso
-                        </Button>
-                    </div>
+        <PageShell maxWidth="5xl">
+            <PageHeader
+                back={
+                    <Button
+                        variant="ghost"
+                        size="sm"
+                        onClick={() => router.back()}
+                        className="text-muted-foreground hover:text-foreground"
+                    >
+                        <ArrowLeft className="w-4 h-4 mr-1" />
+                        Volver al curso
+                    </Button>
+                }
+                title={course.name}
+                description={
+                    <>
+                        DNC — Detección de Necesidades de Capacitación
+                        {course.training_year && ` · ${course.training_year}`}
+                    </>
+                }
+                actions={
                     <Button
                         onClick={handleExportPdf}
                         disabled={isExporting}
@@ -260,230 +266,214 @@ export default function CourseDncPage() {
                         <FileDown className="w-4 h-4" />
                         {isExporting ? 'Generando PDF...' : 'Exportar PDF'}
                     </Button>
-                </div>
+                }
+            />
 
-                <div className="mb-8">
-                    <div className="flex items-center gap-3 mb-1">
-                        <div className="flex items-center justify-center w-10 h-10 rounded-full bg-primary-soft">
-                            <ClipboardList className="w-5 h-5 text-primary" />
+            <Card className="border-none shadow-lg mb-8">
+                <CardHeader className="pb-4 border-b">
+                    <div className="flex items-center justify-between">
+                        <CardTitle as="h2" className="text-lg font-semibold text-ink-button">
+                            Datos DNC del Curso
+                        </CardTitle>
+                        <Button
+                            onClick={handleSave}
+                            disabled={isSaving}
+                            className="flex items-center gap-2"
+                            size="sm"
+                        >
+                            <Save className="w-4 h-4" />
+                            {isSaving ? 'Guardando...' : 'Guardar cambios'}
+                        </Button>
+                    </div>
+                </CardHeader>
+                <CardContent className="pt-6">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+
+                        <div className="flex items-center gap-3">
+                            <Checkbox
+                                id="dnc-inst-interno"
+                                checked={form.inst_interno}
+                                onCheckedChange={v => setForm(f => ({ ...f, inst_interno: !!v }))}
+                            />
+                            <Label htmlFor="dnc-inst-interno" className="text-sm font-medium cursor-pointer">Inst. Interno</Label>
                         </div>
-                        <div>
-                            <h1 className="text-2xl sm:text-3xl font-bold text-foreground">{course.name}</h1>
-                            <p className="text-muted-foreground text-sm">
-                                DNC — Detección de Necesidades de Capacitación
-                                {course.training_year && ` · ${course.training_year}`}
-                            </p>
+
+                        <div className="flex items-center gap-3">
+                            <Checkbox
+                                id="dnc-inst-externo"
+                                checked={form.inst_externo}
+                                onCheckedChange={v => setForm(f => ({ ...f, inst_externo: !!v }))}
+                            />
+                            <Label htmlFor="dnc-inst-externo" className="text-sm font-medium cursor-pointer">Inst. Externo</Label>
+                        </div>
+
+                        <div className="space-y-1.5">
+                            <Label htmlFor="dnc-proveedor" className="text-sm font-medium">Proveedor Sugerido</Label>
+                            <Input
+                                id="dnc-proveedor"
+                                type="text"
+                                placeholder="—"
+                                value={form.proveedor_sugerido}
+                                onChange={e => setForm(f => ({ ...f, proveedor_sugerido: e.target.value }))}
+                            />
+                        </div>
+
+                        <div className="space-y-1.5">
+                            <Label htmlFor="dnc-costo" className="text-sm font-medium">Costo</Label>
+                            <Input
+                                id="dnc-costo"
+                                type="number"
+                                placeholder="0.00"
+                                value={form.costo}
+                                onChange={e => setForm(f => ({ ...f, costo: e.target.value }))}
+                                min="0"
+                                step="any"
+                            />
+                        </div>
+
+                        <div className="space-y-1.5">
+                            <Label htmlFor="dnc-duration" className="text-sm font-medium">Duración (hrs)</Label>
+                            <Input
+                                id="dnc-duration"
+                                type="number"
+                                placeholder="0"
+                                value={form.duration_hours}
+                                onChange={e => setForm(f => ({ ...f, duration_hours: e.target.value }))}
+                                min="0"
+                                step="0.5"
+                            />
+                        </div>
+
+                        <div className="space-y-1.5">
+                            <Label htmlFor="dnc-fecha-prog" className="text-sm font-medium">Fecha Programada</Label>
+                            <Input
+                                id="dnc-fecha-prog"
+                                type="date"
+                                value={form.fecha_programada}
+                                onChange={e => setForm(f => ({ ...f, fecha_programada: e.target.value }))}
+                            />
+                        </div>
+
+                        <div className="space-y-1.5">
+                            <Label htmlFor="dnc-fecha-real" className="text-sm font-medium">Fecha Real</Label>
+                            <Input
+                                id="dnc-fecha-real"
+                                type="date"
+                                value={form.fecha_real}
+                                onChange={e => setForm(f => ({ ...f, fecha_real: e.target.value }))}
+                            />
+                        </div>
+
+                        <div className="sm:col-span-2 space-y-2">
+                            <Label className="text-sm font-medium">Tipo de Capacitación</Label>
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+                                {checkboxFields.map(({ key, label }) => (
+                                    <label key={key} className="flex items-center gap-2.5 cursor-pointer group">
+                                        <input
+                                            type="checkbox"
+                                            checked={form[key]}
+                                            onChange={e => setForm(f => ({ ...f, [key]: e.target.checked }))}
+                                            className="w-4 h-4 rounded border-gray-300 text-primary focus:ring-primary"
+                                        />
+                                        <span className="text-sm group-hover:text-primary transition-colors">{label}</span>
+                                    </label>
+                                ))}
+                            </div>
+                        </div>
+
+                        <div className="sm:col-span-2 space-y-1.5">
+                            <Label htmlFor="dnc-comentario" className="text-sm font-medium">Comentario</Label>
+                            <textarea
+                                id="dnc-comentario"
+                                value={form.comentario_dnc}
+                                onChange={e => setForm(f => ({ ...f, comentario_dnc: e.target.value }))}
+                                placeholder="Observaciones adicionales..."
+                                rows={3}
+                                className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 resize-none"
+                            />
                         </div>
                     </div>
-                </div>
+                </CardContent>
+            </Card>
 
-                <Card className="border-none shadow-lg mb-8">
-                    <CardHeader className="pb-4 border-b">
-                        <div className="flex items-center justify-between">
-                            <CardTitle className="text-lg font-semibold text-ink-button">
-                                Datos DNC del Curso
+            <Card className="border-none shadow-lg">
+                <CardHeader className="pb-4 border-b">
+                    <div className="flex items-center justify-between flex-wrap gap-3">
+                        <div className="flex items-center gap-3">
+                            <div className="flex items-center justify-center w-9 h-9 rounded-full bg-green-100">
+                                <Users className="w-4 h-4 text-green-600" />
+                            </div>
+                            <CardTitle as="h2" className="text-lg font-semibold text-ink-button">
+                                Participantes del Curso
                             </CardTitle>
-                            <Button
-                                onClick={handleSave}
-                                disabled={isSaving}
-                                className="flex items-center gap-2"
-                                size="sm"
-                            >
-                                <Save className="w-4 h-4" />
-                                {isSaving ? 'Guardando...' : 'Guardar cambios'}
-                            </Button>
+                            <Badge variant="secondary">{participants.length}</Badge>
                         </div>
-                    </CardHeader>
-                    <CardContent className="pt-6">
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    </div>
 
-                            <div className="flex items-center gap-3">
-                                <Checkbox
-                                    id="dnc-inst-interno"
-                                    checked={form.inst_interno}
-                                    onCheckedChange={v => setForm(f => ({ ...f, inst_interno: !!v }))}
-                                />
-                                <Label htmlFor="dnc-inst-interno" className="text-sm font-medium cursor-pointer">Inst. Interno</Label>
-                            </div>
-
-                            <div className="flex items-center gap-3">
-                                <Checkbox
-                                    id="dnc-inst-externo"
-                                    checked={form.inst_externo}
-                                    onCheckedChange={v => setForm(f => ({ ...f, inst_externo: !!v }))}
-                                />
-                                <Label htmlFor="dnc-inst-externo" className="text-sm font-medium cursor-pointer">Inst. Externo</Label>
-                            </div>
-
-                            <div className="space-y-1.5">
-                                <Label htmlFor="dnc-proveedor" className="text-sm font-medium">Proveedor Sugerido</Label>
+                    {participants.length > 0 && (
+                        <div className="flex flex-col sm:flex-row gap-3 pt-4">
+                            <div className="relative flex-1">
+                                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
                                 <Input
-                                    id="dnc-proveedor"
-                                    type="text"
-                                    placeholder="—"
-                                    value={form.proveedor_sugerido}
-                                    onChange={e => setForm(f => ({ ...f, proveedor_sugerido: e.target.value }))}
+                                    placeholder="Buscar por nombre..."
+                                    value={searchName}
+                                    onChange={e => setSearchName(e.target.value)}
+                                    className="pl-9"
                                 />
                             </div>
-
-                            <div className="space-y-1.5">
-                                <Label htmlFor="dnc-costo" className="text-sm font-medium">Costo</Label>
-                                <Input
-                                    id="dnc-costo"
-                                    type="number"
-                                    placeholder="0.00"
-                                    value={form.costo}
-                                    onChange={e => setForm(f => ({ ...f, costo: e.target.value }))}
-                                    min="0"
-                                    step="any"
-                                />
-                            </div>
-
-                            <div className="space-y-1.5">
-                                <Label htmlFor="dnc-duration" className="text-sm font-medium">Duración (hrs)</Label>
-                                <Input
-                                    id="dnc-duration"
-                                    type="number"
-                                    placeholder="0"
-                                    value={form.duration_hours}
-                                    onChange={e => setForm(f => ({ ...f, duration_hours: e.target.value }))}
-                                    min="0"
-                                    step="0.5"
-                                />
-                            </div>
-
-                            <div className="space-y-1.5">
-                                <Label htmlFor="dnc-fecha-prog" className="text-sm font-medium">Fecha Programada</Label>
-                                <Input
-                                    id="dnc-fecha-prog"
-                                    type="date"
-                                    value={form.fecha_programada}
-                                    onChange={e => setForm(f => ({ ...f, fecha_programada: e.target.value }))}
-                                />
-                            </div>
-
-                            <div className="space-y-1.5">
-                                <Label htmlFor="dnc-fecha-real" className="text-sm font-medium">Fecha Real</Label>
-                                <Input
-                                    id="dnc-fecha-real"
-                                    type="date"
-                                    value={form.fecha_real}
-                                    onChange={e => setForm(f => ({ ...f, fecha_real: e.target.value }))}
-                                />
-                            </div>
-
-                            <div className="sm:col-span-2 space-y-2">
-                                <Label className="text-sm font-medium">Tipo de Capacitación</Label>
-                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
-                                    {checkboxFields.map(({ key, label }) => (
-                                        <label key={key} className="flex items-center gap-2.5 cursor-pointer group">
-                                            <input
-                                                type="checkbox"
-                                                checked={form[key]}
-                                                onChange={e => setForm(f => ({ ...f, [key]: e.target.checked }))}
-                                                className="w-4 h-4 rounded border-gray-300 text-primary focus:ring-primary"
-                                            />
-                                            <span className="text-sm group-hover:text-primary transition-colors">{label}</span>
-                                        </label>
+                            {uniqueAreas.length > 1 && (
+                                <select
+                                    value={filterArea}
+                                    onChange={e => setFilterArea(e.target.value)}
+                                    className="border border-gray-200 rounded-md px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-primary min-w-[180px]"
+                                >
+                                    <option value="">Todas las áreas</option>
+                                    {uniqueAreas.map(a => (
+                                        <option key={a} value={a}>{a}</option>
                                     ))}
-                                </div>
-                            </div>
-
-                            <div className="sm:col-span-2 space-y-1.5">
-                                <Label htmlFor="dnc-comentario" className="text-sm font-medium">Comentario</Label>
-                                <textarea
-                                    id="dnc-comentario"
-                                    value={form.comentario_dnc}
-                                    onChange={e => setForm(f => ({ ...f, comentario_dnc: e.target.value }))}
-                                    placeholder="Observaciones adicionales..."
-                                    rows={3}
-                                    className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 resize-none"
-                                />
-                            </div>
+                                </select>
+                            )}
                         </div>
-                    </CardContent>
-                </Card>
+                    )}
+                </CardHeader>
 
-                <Card className="border-none shadow-lg">
-                    <CardHeader className="pb-4 border-b">
-                        <div className="flex items-center justify-between flex-wrap gap-3">
-                            <div className="flex items-center gap-3">
-                                <div className="flex items-center justify-center w-9 h-9 rounded-full bg-green-100">
-                                    <Users className="w-4 h-4 text-green-600" />
-                                </div>
-                                <CardTitle className="text-lg font-semibold text-ink-button">
-                                    Participantes del Curso
-                                </CardTitle>
-                                <Badge variant="secondary">{participants.length}</Badge>
-                            </div>
+                <CardContent className="pt-4">
+                    {participants.length === 0 ? (
+                        <div className="text-center py-12">
+                            <Users className="w-10 h-10 text-muted-foreground mx-auto mb-3 opacity-40" />
+                            <p className="text-muted-foreground text-sm">No hay participantes inscritos en este curso</p>
                         </div>
-
-                        {participants.length > 0 && (
-                            <div className="flex flex-col sm:flex-row gap-3 pt-4">
-                                <div className="relative flex-1">
-                                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-                                    <Input
-                                        placeholder="Buscar por nombre..."
-                                        value={searchName}
-                                        onChange={e => setSearchName(e.target.value)}
-                                        className="pl-9"
-                                    />
-                                </div>
-                                {uniqueAreas.length > 1 && (
-                                    <select
-                                        value={filterArea}
-                                        onChange={e => setFilterArea(e.target.value)}
-                                        className="border border-gray-200 rounded-md px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-primary min-w-[180px]"
-                                    >
-                                        <option value="">Todas las áreas</option>
-                                        {uniqueAreas.map(a => (
-                                            <option key={a} value={a}>{a}</option>
-                                        ))}
-                                    </select>
-                                )}
-                            </div>
-                        )}
-                    </CardHeader>
-
-                    <CardContent className="pt-4">
-                        {participants.length === 0 ? (
-                            <div className="text-center py-12">
-                                <Users className="w-10 h-10 text-muted-foreground mx-auto mb-3 opacity-40" />
-                                <p className="text-muted-foreground text-sm">No hay participantes inscritos en este curso</p>
-                            </div>
-                        ) : filteredParticipants.length === 0 ? (
-                            <div className="text-center py-8">
-                                <p className="text-muted-foreground text-sm">No se encontraron participantes con esos filtros</p>
-                            </div>
-                        ) : (
-                            <div className="overflow-x-auto">
-                                <table className="w-full">
-                                    <thead>
-                                        <tr className="border-b">
-                                            <th className="text-left py-3 px-4 text-sm font-semibold text-ink-button">Nombre</th>
-                                            <th className="text-left py-3 px-4 text-sm font-semibold text-ink-button">Puesto</th>
-                                            <th className="text-left py-3 px-4 text-sm font-semibold text-ink-button">Área</th>
+                    ) : filteredParticipants.length === 0 ? (
+                        <div className="text-center py-8">
+                            <p className="text-muted-foreground text-sm">No se encontraron participantes con esos filtros</p>
+                        </div>
+                    ) : (
+                        <div className="overflow-x-auto">
+                            <table className="w-full">
+                                <thead>
+                                    <tr className="border-b">
+                                        <th className="text-left py-3 px-4 text-sm font-semibold text-ink-button">Nombre</th>
+                                        <th className="text-left py-3 px-4 text-sm font-semibold text-ink-button">Puesto</th>
+                                        <th className="text-left py-3 px-4 text-sm font-semibold text-ink-button">Área</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {filteredParticipants.map((p, i) => (
+                                        <tr
+                                            key={p.id}
+                                            className={`border-b last:border-0 hover:bg-muted/40 transition-colors ${i % 2 === 1 ? 'bg-slate-50/60' : ''}`}
+                                        >
+                                            <td className="py-3 px-4 text-sm font-medium">{p.nombre}</td>
+                                            <td className="py-3 px-4 text-sm text-muted-foreground">{p.puesto}</td>
+                                            <td className="py-3 px-4 text-sm text-muted-foreground">{p.area}</td>
                                         </tr>
-                                    </thead>
-                                    <tbody>
-                                        {filteredParticipants.map((p, i) => (
-                                            <tr
-                                                key={p.id}
-                                                className={`border-b last:border-0 hover:bg-muted/40 transition-colors ${i % 2 === 1 ? 'bg-slate-50/60' : ''}`}
-                                            >
-                                                <td className="py-3 px-4 text-sm font-medium">{p.nombre}</td>
-                                                <td className="py-3 px-4 text-sm text-muted-foreground">{p.puesto}</td>
-                                                <td className="py-3 px-4 text-sm text-muted-foreground">{p.area}</td>
-                                            </tr>
-                                        ))}
-                                    </tbody>
-                                </table>
-                            </div>
-                        )}
-                    </CardContent>
-                </Card>
-
-            </div>
-        </div>
+                                    ))}
+                                </tbody>
+                            </table>
+                        </div>
+                    )}
+                </CardContent>
+            </Card>
+        </PageShell>
     );
 }

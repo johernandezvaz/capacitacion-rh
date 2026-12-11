@@ -2,8 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { useParams, useRouter } from 'next/navigation';
-import { ChevronRight, Calendar, Clock, Users, FileText, Trash2, Pencil, ClipboardList } from 'lucide-react';
-import Link from 'next/link';
+import { Calendar, Clock, Users, FileText, Trash2, Pencil, ClipboardList } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -22,6 +21,8 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Edit2 } from 'lucide-react';
 import { ConfirmDialog } from '@/components/confirm-dialog';
+import { PageHeader } from '@/components/page-header';
+import { PageShell } from '@/components/page-shell';
 
 type Course = { id: string; year_id: string; name: string; duration_hours: number; status: 'draft' | 'active' | 'closed'; start_date?: string | null; end_date?: string | null };
 type TrainingYear = { id: string; year: number };
@@ -229,14 +230,12 @@ export default function CourseDetailPage() {
 
     if (isLoading) {
         return (
-            <div className="min-h-screen p-8">
-                <div className="max-w-7xl mx-auto">
-                    <div className="animate-pulse space-y-4">
-                        <div className="h-8 bg-muted rounded w-64" />
-                        <div className="h-12 bg-muted rounded w-96" />
-                    </div>
+            <PageShell>
+                <div className="animate-pulse space-y-4">
+                    <div className="h-8 bg-muted rounded w-64" />
+                    <div className="h-12 bg-muted rounded w-96" />
                 </div>
-            </div>
+            </PageShell>
         );
     }
 
@@ -255,170 +254,158 @@ export default function CourseDetailPage() {
     };
 
     return (
-        <div className="min-h-screen p-8 bg-slate-50">
-            <div className="max-w-7xl mx-auto">
-                <div className="flex items-center gap-2 text-sm text-muted-foreground mb-6">
-                    <Link href="/" className="hover:text-foreground transition-colors">
-                        Capacitaciones
-                    </Link>
-                    <ChevronRight className="w-4 h-4" />
-                    <Link href={`/year/${year.id}`} className="hover:text-foreground transition-colors">
-                        {year.year}
-                    </Link>
-                    <ChevronRight className="w-4 h-4" />
-                    <span className="text-foreground font-medium">{course.name}</span>
-                </div>
+        <PageShell>
+            <PageHeader
+                breadcrumb={[
+                    { label: 'Capacitaciones', href: '/' },
+                    { label: year.year, href: `/year/${year.id}` },
+                    { label: course.name },
+                ]}
+                title={course.name}
+                badge={
+                    <Badge className={statusColors[course.status]}>
+                        {statusLabels[course.status]}
+                    </Badge>
+                }
+                description={`Año ${year.year}`}
+                actions={
+                    <>
+                        <Button
+                            variant="ghost"
+                            size="icon"
+                            title="Renombrar curso"
+                            onClick={handleOpenRenameCourse}
+                            className="text-muted-foreground hover:text-foreground"
+                        >
+                            <Pencil className="w-4 h-4" />
+                        </Button>
+                        <Button
+                            variant="ghost"
+                            size="icon"
+                            title="Eliminar curso"
+                            onClick={() => setIsDeleteDialogOpen(true)}
+                            className="text-muted-foreground hover:text-destructive hover:bg-destructive/10"
+                        >
+                            <Trash2 className="w-4 h-4" />
+                        </Button>
+                        <Button
+                            onClick={() => router.push(`/course/${params.id}/dnc`)}
+                            variant="outline"
+                            className="flex items-center gap-2"
+                        >
+                            <ClipboardList className="w-4 h-4" />
+                            Ver DNC
+                        </Button>
+                        <Button
+                            onClick={handleExportPDF}
+                            disabled={isExporting || employees.length === 0}
+                            variant="outline"
+                            className="flex items-center gap-2"
+                        >
+                            <FileText className="w-4 h-4" />
+                            {isExporting ? 'Generando...' : 'Exportar PDF'}
+                        </Button>
+                    </>
+                }
+            />
 
-                <Card className="mb-8 border-none shadow-lg">
-                    <CardHeader className="pb-4">
-                        <div className="flex items-start justify-between">
-                            <div className="flex-1">
-                                <div className="flex items-center gap-3 mb-2">
-                                    <CardTitle className="text-3xl font-bold">{course.name}</CardTitle>
-                                    <Badge className={statusColors[course.status]}>
-                                        {statusLabels[course.status]}
-                                    </Badge>
-                                </div>
-                                <CardDescription className="text-base">
-                                    Año {year.year}
-                                </CardDescription>
+            <Card className="mb-8 border-none shadow-lg">
+                <CardContent className="pt-6">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div className="flex items-center gap-3">
+                            <div className="flex items-center justify-center w-12 h-12 rounded-full bg-amber-100">
+                                <Clock className="w-6 h-6 text-amber-600" />
                             </div>
-                            <div className="flex items-center gap-2">
-                                <Button
-                                    variant="ghost"
-                                    size="icon"
-                                    title="Renombrar curso"
-                                    onClick={handleOpenRenameCourse}
-                                    className="text-muted-foreground hover:text-foreground"
-                                >
-                                    <Pencil className="w-4 h-4" />
-                                </Button>
-                                <Button
-                                    variant="ghost"
-                                    size="icon"
-                                    title="Eliminar curso"
-                                    onClick={() => setIsDeleteDialogOpen(true)}
-                                    className="text-muted-foreground hover:text-destructive hover:bg-destructive/10"
-                                >
-                                    <Trash2 className="w-4 h-4" />
-                                </Button>
-                                <Button
-                                    onClick={() => router.push(`/course/${params.id}/dnc`)}
-                                    variant="outline"
-                                    className="flex items-center gap-2"
-                                >
-                                    <ClipboardList className="w-4 h-4" />
-                                    Ver DNC
-                                </Button>
-                                <Button
-                                    onClick={handleExportPDF}
-                                    disabled={isExporting || employees.length === 0}
-                                    variant="outline"
-                                    className="flex items-center gap-2"
-                                >
-                                    <FileText className="w-4 h-4" />
-                                    {isExporting ? 'Generando...' : 'Exportar PDF'}
-                                </Button>
+                            <div>
+                                <p className="text-sm text-muted-foreground">Duración</p>
+                                <p className="font-semibold">{course.duration_hours} horas</p>
                             </div>
                         </div>
+                        <div className="flex items-center gap-3">
+                            <div className="flex items-center justify-center w-12 h-12 rounded-full bg-green-100">
+                                <Users className="w-6 h-6 text-green-600" />
+                            </div>
+                            <div>
+                                <p className="text-sm text-muted-foreground">Participantes</p>
+                                <p className="font-semibold">{employees.length}</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div className="mt-6 pt-6 border-t">
+                        <div className="flex items-center justify-between">
+                            <div className="flex items-center gap-3">
+                                <div className="flex items-center justify-center w-12 h-12 rounded-full bg-purple-100">
+                                    <Calendar className="w-6 h-6 text-purple-600" />
+                                </div>
+                                <div>
+                                    <p className="text-sm text-muted-foreground">Duración del Curso</p>
+                                    <p className="font-semibold">
+                                        {course.start_date || course.end_date ? (
+                                            <>
+                                                {course.start_date ? new Date(course.start_date + 'T12:00:00').toLocaleDateString('es-MX', {
+                                                    year: 'numeric',
+                                                    month: 'long',
+                                                    day: 'numeric',
+                                                }) : 'Sin fecha de inicio'}
+                                                {' – '}
+                                                {course.end_date ? new Date(course.end_date + 'T12:00:00').toLocaleDateString('es-MX', {
+                                                    year: 'numeric',
+                                                    month: 'long',
+                                                    day: 'numeric',
+                                                }) : 'Sin fecha de fin'}
+                                            </>
+                                        ) : (
+                                            <span className="text-muted-foreground italic font-normal">Fechas no definidas</span>
+                                        )}
+                                    </p>
+                                </div>
+                            </div>
+                            <Button
+                                variant="ghost"
+                                size="sm"
+                                onClick={handleOpenEditDates}
+                                className="flex items-center gap-2 text-purple-600 hover:text-purple-700 hover:bg-purple-50"
+                            >
+                                <Edit2 className="w-4 h-4" />
+                                Editar Fechas
+                            </Button>
+                        </div>
+                    </div>
+                </CardContent>
+            </Card>
+
+            <div className="space-y-6">
+                <Card className="border-none shadow-lg">
+                    <CardHeader>
+                        <CardTitle as="h2" className="text-xl">Agregar Empleado</CardTitle>
+                        <CardDescription>
+                            Busca empleados existentes o crea uno nuevo
+                        </CardDescription>
                     </CardHeader>
                     <CardContent>
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                            <div className="flex items-center gap-3">
-                                <div className="flex items-center justify-center w-12 h-12 rounded-full bg-amber-100">
-                                    <Clock className="w-6 h-6 text-amber-600" />
-                                </div>
-                                <div>
-                                    <p className="text-sm text-muted-foreground">Duración</p>
-                                    <p className="font-semibold">{course.duration_hours} horas</p>
-                                </div>
-                            </div>
-                            <div className="flex items-center gap-3">
-                                <div className="flex items-center justify-center w-12 h-12 rounded-full bg-green-100">
-                                    <Users className="w-6 h-6 text-green-600" />
-                                </div>
-                                <div>
-                                    <p className="text-sm text-muted-foreground">Participantes</p>
-                                    <p className="font-semibold">{employees.length}</p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div className="mt-6 pt-6 border-t">
-                            <div className="flex items-center justify-between">
-                                <div className="flex items-center gap-3">
-                                    <div className="flex items-center justify-center w-12 h-12 rounded-full bg-purple-100">
-                                        <Calendar className="w-6 h-6 text-purple-600" />
-                                    </div>
-                                    <div>
-                                        <p className="text-sm text-muted-foreground">Duración del Curso</p>
-                                        <p className="font-semibold">
-                                            {course.start_date || course.end_date ? (
-                                                <>
-                                                    {course.start_date ? new Date(course.start_date + 'T12:00:00').toLocaleDateString('es-MX', {
-                                                        year: 'numeric',
-                                                        month: 'long',
-                                                        day: 'numeric',
-                                                    }) : 'Sin fecha de inicio'}
-                                                    {' – '}
-                                                    {course.end_date ? new Date(course.end_date + 'T12:00:00').toLocaleDateString('es-MX', {
-                                                        year: 'numeric',
-                                                        month: 'long',
-                                                        day: 'numeric',
-                                                    }) : 'Sin fecha de fin'}
-                                                </>
-                                            ) : (
-                                                <span className="text-muted-foreground italic font-normal">Fechas no definidas</span>
-                                            )}
-                                        </p>
-                                    </div>
-                                </div>
-                                <Button
-                                    variant="ghost"
-                                    size="sm"
-                                    onClick={handleOpenEditDates}
-                                    className="flex items-center gap-2 text-purple-600 hover:text-purple-700 hover:bg-purple-50"
-                                >
-                                    <Edit2 className="w-4 h-4" />
-                                    Editar Fechas
-                                </Button>
-                            </div>
-                        </div>
+                        <EmployeeSearcher
+                            courseId={params.id as string}
+                            onEmployeeAdded={handleEmployeeAdded}
+                            existingEmployeeIds={employees.map(e => e.id)}
+                        />
                     </CardContent>
                 </Card>
 
-                <div className="space-y-6">
-                    <Card className="border-none shadow-lg">
-                        <CardHeader>
-                            <CardTitle className="text-xl">Agregar Empleado</CardTitle>
-                            <CardDescription>
-                                Busca empleados existentes o crea uno nuevo
-                            </CardDescription>
-                        </CardHeader>
-                        <CardContent>
-                            <EmployeeSearcher
-                                courseId={params.id as string}
-                                onEmployeeAdded={handleEmployeeAdded}
-                                existingEmployeeIds={employees.map(e => e.id)}
-                            />
-                        </CardContent>
-                    </Card>
-
-                    <Card className="border-none shadow-lg">
-                        <CardHeader>
-                            <CardTitle className="text-xl">Participantes del Curso</CardTitle>
-                            <CardDescription>
-                                Lista de empleados inscritos y estado de sus cuestionarios
-                            </CardDescription>
-                        </CardHeader>
-                        <CardContent>
-                            <EmployeeList
-                                employees={employees as any}
-                                onRefresh={fetchEmployees}
-                            />
-                        </CardContent>
-                    </Card>
-                </div>
+                <Card className="border-none shadow-lg">
+                    <CardHeader>
+                        <CardTitle as="h2" className="text-xl">Participantes del Curso</CardTitle>
+                        <CardDescription>
+                            Lista de empleados inscritos y estado de sus cuestionarios
+                        </CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                        <EmployeeList
+                            employees={employees as any}
+                            onRefresh={fetchEmployees}
+                        />
+                    </CardContent>
+                </Card>
             </div>
 
             <Dialog open={isEditDialogOpen} onOpenChange={setIsEditDialogOpen}>
@@ -513,6 +500,6 @@ export default function CourseDetailPage() {
                     </DialogFooter>
                 </DialogContent>
             </Dialog>
-        </div>
+        </PageShell>
     );
 }
