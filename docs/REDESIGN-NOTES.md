@@ -82,3 +82,29 @@ Se reemplazaron 319 colores escritos a mano en 39 archivos. Quedan 39 a propósi
 - En móvil, la franja de cada detección en `/detecciones` corta los botones "Quitar empleado" y "Eliminar". Ya pasaba antes.
 - Con el menú móvil cerrado, sus enlaces siguen recibiendo foco con el teclado. Ya pasaba antes.
 - Los cuestionarios públicos muestran "Volver al curso", que lleva a una página con sesión. Ya pasaba antes.
+
+## Fase 5: estados, tablas, vacíos, cargas y tarjetas
+
+**Decisiones confirmadas**
+- D3: "Actualización" se muestra siempre en `#2166be`. Lo guardado no cambia.
+- `/detecciones`: si el color guardado y el status dicen lo mismo se muestra una sola etiqueta; si difieren, las dos.
+
+**Decisiones de implementación**
+- `lib/status-presentation.ts` lee los hex de `COLORES_DETECCION`. El semáforo toma de ahí los mismos tres colores.
+- `StatusBadge` y `StatusDot` (`components/status-badge.tsx`) son la única forma de pintar un estado. Los porcentajes del semáforo dejan de usar el color de datos como color de texto (DESIGN.md §2.5).
+- `DataTableShell` aplica el aspecto por descendencia. `/dnc` y Promedios conservan sus handlers de hover con estilo en línea; por eso el hover del contenedor lleva `!important`.
+- Las tablas OJT y las de `/detecciones` usan `rows="custom"`: tienen filas de sección o con color de datos.
+- `LoadingState` usa esqueletos. Solo la comprobación de sesión conserva el spinner, como pide DESIGN.md §8. Los textos "Cargando…" quedan para lectores de pantalla.
+- `/detecciones`: los botones de cada detección bajan de línea en móvil; era el pendiente anotado en la fase 4.
+
+**Pendiente o fuera de alcance**
+- Botón "limpiar filtros" en los vacíos "sin resultados" (§8): es copy y acción nuevos. `EmptyState` ya admite `action`.
+- Primera columna fija en las tablas OJT, que pide DESIGN.md: hoy solo la tiene el calendario.
+- "Enlace no válido" en los enlaces públicos sigue con su tarjeta propia.
+- `StatusCombo` (sin uso) y `STATUS_CONFIG` conservan `#3b82f6`, porque son la fuente de datos.
+
+**Hallazgos funcionales (sin tocar)**
+- `/detecciones`: una búsqueda sin coincidencias muestra "No hay detecciones activas para {año}", como si no hubiera datos.
+- Modal de detección: si la planta no tiene empleados, "Cargando empleados..." no desaparece nunca.
+- `CourseCard`: un curso sin fecha de inicio muestra la fecha de hoy (DESIGN.md §7.3 propone "Sin fecha").
+- `/detecciones`: los ✓ de las cuatro columnas de habilidades casi no se distinguen sobre las filas de color.
