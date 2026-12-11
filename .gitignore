@@ -5,6 +5,7 @@
 /.pnp
 /.claude
 .pnp.js
+CLAUDE.md
 
 # jupyter
 .ipynb_checkpoints
