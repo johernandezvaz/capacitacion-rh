@@ -13,6 +13,8 @@ import { getSemaforoStatus } from '@/lib/status-presentation';
 import { DataTableShell } from '@/components/data-table-shell';
 import { EmptyState } from '@/components/empty-state';
 import { LoadingState } from '@/components/loading-state';
+import { fieldClassName } from '@/components/ui/input';
+import { Button } from '@/components/ui/button';
 
 const MESES = [
   { value: 1, label: 'Enero' },
@@ -65,14 +67,14 @@ interface FilterSelectProps {
 function FilterSelect({ id, value, onChange, options, label }: FilterSelectProps) {
   return (
     <div className="flex flex-col gap-1">
-      <label htmlFor={id} className="text-xs font-medium text-muted-foreground">
+      <label htmlFor={id} className="text-body-sm-bold text-ink">
         {label}
       </label>
       <select
         id={id}
         value={value}
         onChange={e => onChange(Number(e.target.value))}
-        className="border border-gray-200 rounded-lg px-3 py-2 text-sm bg-white shadow-sm focus:outline-none focus:ring-2 focus:ring-primary w-fit"
+        className={`h-11 w-fit min-w-[120px] ${fieldClassName}`}
       >
         {options.map(o => (
           <option key={o.value} value={o.value}>{o.label}</option>
@@ -92,14 +94,14 @@ function SummaryCard({ promedioPlanta, tipo }: SummaryCardProps) {
 
   if (!promedioPlanta || promedioPlanta.num_evaluaciones === 0) {
     return (
-      <Card className="border border-gray-200 shadow-sm">
+      <Card className="border-0 bg-surface-soft">
         <CardContent className="py-6 flex items-center gap-5">
-          <div className="flex items-center justify-center w-14 h-14 rounded-full bg-slate-100 flex-shrink-0">
-            <TrendingUp className="w-7 h-7 text-gray-400" />
+          <div className="flex items-center justify-center w-14 h-14 rounded-full bg-canvas flex-shrink-0">
+            <TrendingUp className="w-7 h-7 text-muted-foreground" />
           </div>
           <div>
-            <p className="text-sm font-medium text-muted-foreground">{label} — Promedio Planta</p>
-            <p className="text-lg font-semibold text-gray-400 mt-0.5">Sin datos para este mes</p>
+            <p className="text-caption-bold text-muted-foreground">{label} — Promedio Planta</p>
+            <p className="text-subtitle text-muted-foreground mt-0.5">Sin datos para este mes</p>
           </div>
         </CardContent>
       </Card>
@@ -110,7 +112,7 @@ function SummaryCard({ promedioPlanta, tipo }: SummaryCardProps) {
   const color = semaforo.dot;
 
   return (
-    <Card className="border border-gray-200 shadow-sm">
+    <Card className="border-0 bg-surface-soft">
       <CardContent className="py-6 flex items-center gap-5">
         <div
           className="flex items-center justify-center w-14 h-14 rounded-full flex-shrink-0"
@@ -119,8 +121,8 @@ function SummaryCard({ promedioPlanta, tipo }: SummaryCardProps) {
           <TrendingUp className="w-7 h-7" style={{ color }} />
         </div>
         <div>
-          <p className="text-sm font-medium text-muted-foreground">{label} — Promedio Planta</p>
-          <p className="mt-0.5 flex items-center gap-2 text-3xl font-bold tabular-nums text-ink">
+          <p className="text-caption-bold text-muted-foreground">{label} — Promedio Planta</p>
+          <p className="mt-0.5 flex items-center gap-2 text-card-title-lg tabular-nums text-ink">
             <StatusDot color={semaforo.dot} className="h-3 w-3" />
             {fmtPct(promedioPlanta.promedio_planta)}
           </p>
@@ -253,8 +255,8 @@ function TabPanel({ plantId, tipo, tabId }: TabPanelProps) {
   };
 
   return (
-    <div className="space-y-5">
-      <div className="flex flex-wrap items-end gap-4 bg-white border border-gray-200 rounded-xl px-5 py-4 shadow-sm">
+    <div className="space-y-8">
+      <div className="flex flex-wrap items-end gap-3 bg-canvas border border-hairline-soft rounded-xl px-4 py-4 sm:px-6">
         <FilterSelect
           id={`${tabId}-year`}
           label="Año"
@@ -273,14 +275,15 @@ function TabPanel({ plantId, tipo, tabId }: TabPanelProps) {
           {mesLabel} {year}
         </p>
         <div className="ml-auto self-end">
-          <button
+          <Button
+            variant="outline"
             onClick={handleExportPdf}
             disabled={isLoading || noData || isPdfLoading}
-            className="flex items-center gap-1.5 px-3 py-2 text-sm rounded-lg border border-gray-200 bg-white shadow-sm hover:bg-slate-50 disabled:opacity-50 disabled:cursor-not-allowed transition-colors font-medium text-ink-button"
+            className="flex items-center gap-1.5"
           >
             <FileDown className="w-4 h-4" />
             {isPdfLoading ? 'Generando...' : 'Exportar PDF'}
-          </button>
+          </Button>
         </div>
       </div>
 
@@ -313,18 +316,12 @@ export default function PromediosMensualesPage() {
       {!plantId ? (
         <LoadingState variant="form" />
       ) : (
-        <Tabs defaultValue="hot" className="space-y-5">
-          <TabsList className="bg-white border border-gray-200 shadow-sm h-auto p-1 gap-1">
-            <TabsTrigger
-              value="hot"
-              className="px-5 py-2.5 text-sm font-medium data-[state=active]:bg-primary data-[state=active]:text-white data-[state=active]:shadow-md rounded-md transition-all"
-            >
+        <Tabs defaultValue="hot" className="space-y-6">
+          <TabsList className="h-auto flex-wrap gap-2 bg-transparent p-0">
+            <TabsTrigger value="hot">
               Evaluación Caliente
             </TabsTrigger>
-            <TabsTrigger
-              value="cold"
-              className="px-5 py-2.5 text-sm font-medium data-[state=active]:bg-primary data-[state=active]:text-white data-[state=active]:shadow-md rounded-md transition-all"
-            >
+            <TabsTrigger value="cold">
               Evaluación Frío
             </TabsTrigger>
           </TabsList>

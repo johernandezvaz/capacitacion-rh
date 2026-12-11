@@ -13,6 +13,7 @@ import { PageHeader } from '@/components/page-header';
 import { PageShell } from '@/components/page-shell';
 import { EmptyState } from '@/components/empty-state';
 import { LoadingState } from '@/components/loading-state';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 
 interface Course {
     id: string;
@@ -162,15 +163,16 @@ export default function ReportsPage() {
                 description="Genera reportes de empleados y evaluadores"
                 actions={
                     years.length > 0 && (
-                        <select
-                            value={selectedYearId}
-                            onChange={e => setSelectedYearId(e.target.value)}
-                            className="border border-gray-200 rounded-lg px-4 py-2 text-sm bg-white shadow-sm focus:outline-none focus:ring-2 focus:ring-primary w-fit"
-                        >
-                            {years.map(y => (
-                                <option key={y.id} value={y.id}>{y.year}</option>
-                            ))}
-                        </select>
+                        <Select value={selectedYearId} onValueChange={v => setSelectedYearId(v)}>
+                            <SelectTrigger aria-label="Año" className="w-fit min-w-[120px]">
+                                <SelectValue />
+                            </SelectTrigger>
+                            <SelectContent>
+                                {years.map(y => (
+                                    <SelectItem key={y.id} value={y.id}>{y.year}</SelectItem>
+                                ))}
+                            </SelectContent>
+                        </Select>
                     )
                 }
             />
@@ -179,26 +181,27 @@ export default function ReportsPage() {
                 <EmptyState icon={FileText} title="No hay cursos registrados" />
             ) : (
                 <>
-                    <div className="mb-6 flex flex-col sm:flex-row items-center gap-4">
+                    <div className="mb-8 flex flex-col sm:flex-row items-center gap-3">
                         <div className="relative flex-1 w-full">
-                            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                            <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                             <Input
                                 type="text"
                                 placeholder="Buscar curso por nombre..."
                                 value={searchTerm}
                                 onChange={(e) => setSearchTerm(e.target.value)}
-                                className="pl-10 w-full"
+                                className="pl-10 w-full rounded-pill"
                             />
                         </div>
                         <div className="w-full sm:w-64 shrink-0">
-                            <select
-                                className="flex h-10 w-full items-center justify-between rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
-                                value={sortOrder}
-                                onChange={(e) => setSortOrder(e.target.value as 'desc' | 'asc')}
-                            >
-                                <option value="desc">Más reciente primero</option>
-                                <option value="asc">Más antiguo primero</option>
-                            </select>
+                            <Select value={sortOrder} onValueChange={(v) => setSortOrder(v as 'desc' | 'asc')}>
+                                <SelectTrigger aria-label="Ordenar cursos">
+                                    <SelectValue />
+                                </SelectTrigger>
+                                <SelectContent>
+                                    <SelectItem value="desc">Más reciente primero</SelectItem>
+                                    <SelectItem value="asc">Más antiguo primero</SelectItem>
+                                </SelectContent>
+                            </Select>
                         </div>
                     </div>
                     {searchTerm && (
@@ -213,7 +216,7 @@ export default function ReportsPage() {
                         <div className="space-y-8">
                             {groupedCourses.map((group) => (
                                 <div key={group.sortKey} className="space-y-4">
-                                    <h2 className="text-xl font-semibold text-foreground border-b pb-2">{group.label}</h2>
+                                    <h2 className="text-section-title text-ink border-b border-hairline-soft pb-2">{group.label}</h2>
                                     <div className="grid gap-6">
                                         {group.courses.map((course) => {
                                             const status = reportStatuses[course.id];
@@ -223,7 +226,7 @@ export default function ReportsPage() {
                                                     <CardHeader>
                                                         <div className="flex justify-between items-start">
                                                             <div>
-                                                                <CardTitle className="text-xl">{course.name}</CardTitle>
+                                                                <CardTitle>{course.name}</CardTitle>
                                                                 <CardDescription>
                                                                     Año: {course.year?.year || 'N/A'} | Fecha: {course.date ? new Date(course.date + 'T12:00:00').toLocaleDateString('es-MX') : 'N/A'}
                                                                 </CardDescription>
@@ -238,10 +241,10 @@ export default function ReportsPage() {
                                                     <CardContent>
                                                         {status ? (
                                                             <div className="grid md:grid-cols-2 gap-4">
-                                                                <div className="border rounded-lg p-4">
+                                                                <div className="rounded-lg bg-surface-soft p-4">
                                                                     <div className="flex items-center gap-2 mb-3">
                                                                         <FileText className="h-5 w-5 text-orange-500" />
-                                                                        <h4 className="font-semibold">Reporte Empleado</h4>
+                                                                        <h4 className="text-subtitle text-ink">Reporte Empleado</h4>
                                                                     </div>
 
                                                                     <div className="mb-4">
@@ -267,10 +270,10 @@ export default function ReportsPage() {
                                                                     </Button>
                                                                 </div>
 
-                                                                <div className="border rounded-lg p-4">
+                                                                <div className="rounded-lg bg-surface-soft p-4">
                                                                     <div className="flex items-center gap-2 mb-3">
                                                                         <FileText className="h-5 w-5 text-blue-500" />
-                                                                        <h4 className="font-semibold">Reporte Evaluador</h4>
+                                                                        <h4 className="text-subtitle text-ink">Reporte Evaluador</h4>
                                                                     </div>
 
                                                                     <div className="mb-4">
