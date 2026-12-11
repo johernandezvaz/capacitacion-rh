@@ -118,29 +118,29 @@ export function EmployeeSearcher({ courseId, onEmployeeAdded, existingEmployeeId
   return (
     <div className="relative">
       <div className="relative">
-        <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-muted-foreground" />
+        <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
         <Input
           type="text"
           placeholder="Buscar por número de empleado o nombre..."
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
           onFocus={() => searchTerm.length >= 2 && setShowResults(true)}
-          className="pl-10 pr-4 h-12 text-base"
+          className="pl-11 pr-4 rounded-pill"
         />
       </div>
 
       {showResults && (
-        <Card className="absolute z-10 w-full mt-2 max-h-96 overflow-auto shadow-xl border-2">
+        <Card className="absolute z-10 w-full mt-2 max-h-96 overflow-auto shadow-elevation-2">
           {isSearching ? (
-            <div className="p-4 text-center text-muted-foreground">
-              Buscando...
+            <div role="status" className="p-4 text-center text-body-sm text-muted-foreground">
+                Buscando...
             </div>
           ) : searchResults.length > 0 ? (
             <div className="divide-y">
               {searchResults.map((employee) => (
                 <div
                   key={employee.id}
-                  className="p-4 hover:bg-slate-50 transition-colors cursor-pointer flex items-center justify-between"
+                  className="p-4 hover:bg-surface-soft transition-colors cursor-pointer flex items-center justify-between"
                 >
                   <div className="flex-1" onClick={() => addEmployeeToCourse(employee.id)}>
                     <div className="flex items-center gap-3 mb-1">

@@ -301,6 +301,7 @@ export function EmployeeList({ employees, onRefresh }: EmployeeListProps) {
                                     <TableCell className="text-center">
                                         <Button
                                             variant="ghost"
+                                            aria-label="Eliminar participante"
                                             size="sm"
                                             onClick={() =>
                                                 setDeleteDialog({
@@ -325,7 +326,7 @@ export function EmployeeList({ employees, onRefresh }: EmployeeListProps) {
                     const coldStatus = getColdQuestionnaireStatus(employee);
 
                     return (
-                        <div key={employee.id} className="bg-white rounded-lg border p-4 space-y-3">
+                        <div key={employee.id} className="bg-canvas rounded-xl border border-hairline-soft p-4 space-y-3">
                             <div className="flex items-start justify-between">
                                 <div className="flex-1 min-w-0">
                                     <p className="font-semibold text-sm text-primary mb-1">
@@ -341,6 +342,7 @@ export function EmployeeList({ employees, onRefresh }: EmployeeListProps) {
                                 </div>
                                 <Button
                                     variant="ghost"
+                                            aria-label="Eliminar participante"
                                     size="sm"
                                     onClick={() =>
                                         setDeleteDialog({

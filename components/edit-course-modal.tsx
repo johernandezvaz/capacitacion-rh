@@ -1,12 +1,14 @@
 "use client";
 
 import { useState, useEffect } from 'react';
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import { Dialog, DialogContent, DialogDescription,
+  DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
 import { Course } from '@/types/database';
+import { AlertCircle } from 'lucide-react';
 
 interface EditCourseModalProps {
   open: boolean;
@@ -122,7 +124,7 @@ export function EditCourseModal({
         <div className="space-y-4 py-4">
           <div className="space-y-2">
             <Label htmlFor="name">
-              Nombre del Curso <span className="text-destructive">*</span>
+              Nombre del Curso<span aria-hidden="true" className="ml-0.5 text-critical">*</span>
             </Label>
             <Input
               id="name"
@@ -133,13 +135,13 @@ export function EditCourseModal({
               placeholder="Ej: Seguridad Industrial"
             />
             {errors.name && (
-              <p className="text-sm text-destructive">{errors.name}</p>
+              <p role="alert" className="flex items-center gap-1.5 text-caption text-critical-soft-text"><AlertCircle className="h-3.5 w-3.5 flex-shrink-0" />{errors.name}</p>
             )}
           </div>
 
           <div className="space-y-2">
             <Label htmlFor="date">
-              Fecha del Curso <span className="text-destructive">*</span>
+              Fecha del Curso<span aria-hidden="true" className="ml-0.5 text-critical">*</span>
             </Label>
             <Input
               id="date"
@@ -150,13 +152,13 @@ export function EditCourseModal({
               }
             />
             {errors.date && (
-              <p className="text-sm text-destructive">{errors.date}</p>
+              <p role="alert" className="flex items-center gap-1.5 text-caption text-critical-soft-text"><AlertCircle className="h-3.5 w-3.5 flex-shrink-0" />{errors.date}</p>
             )}
           </div>
 
           <div className="space-y-2">
             <Label htmlFor="duration">
-              Duración (horas) <span className="text-destructive">*</span>
+              Duración (horas)<span aria-hidden="true" className="ml-0.5 text-critical">*</span>
             </Label>
             <Input
               id="duration"
@@ -173,19 +175,12 @@ export function EditCourseModal({
               placeholder="Ej: 8"
             />
             {errors.duration_hours && (
-              <p className="text-sm text-destructive">{errors.duration_hours}</p>
+              <p role="alert" className="flex items-center gap-1.5 text-caption text-critical-soft-text"><AlertCircle className="h-3.5 w-3.5 flex-shrink-0" />{errors.duration_hours}</p>
             )}
           </div>
         </div>
 
-        <div className="flex gap-3">
-          <Button
-            onClick={handleSave}
-            disabled={isSaving}
-            className="flex-1"
-          >
-            {isSaving ? 'Guardando...' : 'Guardar Cambios'}
-          </Button>
+        <DialogFooter>
           <Button
             variant="outline"
             onClick={() => onOpenChange(false)}
@@ -193,7 +188,14 @@ export function EditCourseModal({
           >
             Cancelar
           </Button>
-        </div>
+          <Button
+            onClick={handleSave}
+            disabled={isSaving}
+          >
+            {isSaving ? 'Guardando...' : 'Guardar Cambios'}
+          </Button>
+        </DialogFooter>
+
       </DialogContent>
     </Dialog>
   );

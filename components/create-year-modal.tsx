@@ -13,6 +13,7 @@ import {
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
+import { AlertCircle } from 'lucide-react';
 
 interface CreateYearModalProps {
   open: boolean;
@@ -86,7 +87,7 @@ export function CreateYearModal({
     <Dialog open={open} onOpenChange={handleClose}>
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
-          <DialogTitle className="text-2xl">Crear Año de Capacitación</DialogTitle>
+          <DialogTitle>Crear Año de Capacitación</DialogTitle>
           <DialogDescription>
             Ingresa el año para comenzar a gestionar capacitaciones
           </DialogDescription>
@@ -95,7 +96,7 @@ export function CreateYearModal({
         <form onSubmit={handleSubmit}>
           <div className="space-y-4 py-4">
             <div className="space-y-2">
-              <Label htmlFor="year">Año</Label>
+              <Label htmlFor="year">Año<span aria-hidden="true" className="ml-0.5 text-critical">*</span></Label>
               <Input
                 id="year"
                 type="number"
@@ -110,7 +111,7 @@ export function CreateYearModal({
                 required
               />
               {error && (
-                <p className="text-sm text-destructive">{error}</p>
+                <p role="alert" className="flex items-center gap-1.5 text-caption text-critical-soft-text"><AlertCircle className="h-3.5 w-3.5 flex-shrink-0" />{error}</p>
               )}
             </div>
           </div>
@@ -118,7 +119,7 @@ export function CreateYearModal({
           <DialogFooter>
             <Button
               type="button"
-              variant="secondary"
+              variant="outline"
               onClick={handleClose}
               disabled={isLoading}
             >

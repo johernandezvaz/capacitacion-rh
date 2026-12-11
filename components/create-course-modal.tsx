@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef } from 'react';
-import { ChevronDown, ChevronUp, Search, X } from 'lucide-react';
+import { ChevronDown, Search, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
   Dialog,
@@ -15,6 +15,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Checkbox } from '@/components/ui/checkbox';
 import { useToast } from '@/hooks/use-toast';
+import { Textarea } from '@/components/ui/textarea';
 
 export interface CreateCourseModalPrefill {
   name?: string;
@@ -285,7 +286,7 @@ export function CreateCourseModal({
     <Dialog open={open} onOpenChange={handleClose}>
       <DialogContent className="sm:max-w-lg max-h-[90vh] overflow-y-auto">
         <DialogHeader>
-          <DialogTitle className="text-2xl">Crear Curso</DialogTitle>
+          <DialogTitle>Crear Curso</DialogTitle>
           <DialogDescription>
             Ingresa los detalles del nuevo curso de capacitación
           </DialogDescription>
@@ -294,7 +295,7 @@ export function CreateCourseModal({
         <form onSubmit={handleSubmit}>
           <div className="space-y-4 py-4">
             <div className="space-y-2">
-              <Label htmlFor="name">Nombre del Curso</Label>
+              <Label htmlFor="name">Nombre del Curso<span aria-hidden="true" className="ml-0.5 text-critical">*</span></Label>
               <Input
                 id="name"
                 type="text"
@@ -328,7 +329,7 @@ export function CreateCourseModal({
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="duration">Duración (horas)</Label>
+              <Label htmlFor="duration">Duración (horas)<span aria-hidden="true" className="ml-0.5 text-critical">*</span></Label>
               <Input
                 id="duration"
                 type="number"
@@ -342,33 +343,33 @@ export function CreateCourseModal({
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="deteccion-search">Originado de detección <span className="text-muted-foreground font-normal">(opcional)</span></Label>
+              <Label htmlFor="deteccion-search">Originado de detección <span className="font-normal text-muted-foreground">(opcional)</span></Label>
               <div className="relative" ref={detDropRef}>
                 <div className="flex items-center gap-1.5">
                   <div className="relative flex-1">
                     <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted-foreground pointer-events-none" />
-                    <input
-                      id="deteccion-search"
-                      type="text"
-                      value={detSearch}
-                      onChange={e => { setDetSearch(e.target.value); setDetDropOpen(true); }}
-                      onFocus={() => setDetDropOpen(true)}
-                      placeholder="Buscar detección..."
-                      autoComplete="off"
-                      className="w-full pl-8 pr-3 py-2 text-sm border border-input rounded-md bg-background focus:outline-none focus:ring-2 focus:ring-ring"
-                    />
+                    <Input
+                    id="deteccion-search"
+                    type="text"
+                    value={detSearch}
+                    onChange={e => { setDetSearch(e.target.value); setDetDropOpen(true); }}
+                    onFocus={() => setDetDropOpen(true)}
+                    placeholder="Buscar detección..."
+                    autoComplete="off"
+                    className="pl-8"
+                  />
                   </div>
                   {selectedDeteccionId && (
                     <button type="button" onClick={clearDeteccion}
-                      className="p-2 rounded-md hover:bg-muted text-muted-foreground hover:text-foreground transition-colors"
-                      title="Limpiar selección">
+                      className="p-2 rounded-pill hover:bg-surface-soft text-muted-foreground hover:text-ink transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    title="Limpiar selección" aria-label="Limpiar selección">
                       <X className="w-4 h-4" />
                     </button>
                   )}
                 </div>
 
                 {detDropOpen && filteredDetecciones.length > 0 && (
-                  <div className="absolute z-50 mt-1 w-full bg-white border border-gray-200 rounded-md shadow-lg max-h-52 overflow-y-auto">
+                  <div className="absolute z-50 mt-1 w-full bg-canvas border border-hairline-soft rounded-field shadow-elevation-2 max-h-52 overflow-y-auto">
                     {filteredDetecciones.map(det => (
                       <button
                         key={det.id}
@@ -383,31 +384,32 @@ export function CreateCourseModal({
                 )}
 
                 {detDropOpen && detSearch && filteredDetecciones.length === 0 && (
-                  <div className="absolute z-50 mt-1 w-full bg-white border border-gray-200 rounded-md shadow-lg px-3 py-2 text-sm text-muted-foreground">
+                  <div className="absolute z-50 mt-1 w-full bg-canvas border border-hairline-soft rounded-field shadow-elevation-2 px-3 py-2 text-sm text-muted-foreground">
                     Sin resultados
                   </div>
                 )}
               </div>
               {selectedDeteccionId && (
-                <p className="text-xs text-[#22c55e] font-medium flex items-center gap-1">
-                  <span className="inline-block w-2 h-2 rounded-full bg-[#22c55e]" />
+                <p className="text-caption-bold text-success-soft-text flex items-center gap-1.5">
+                <span aria-hidden="true" className="inline-block w-2 h-2 rounded-full bg-success" />
                   Datos DNC auto-rellenados desde la detección seleccionada
                 </p>
               )}
             </div>
 
-            <div className="border rounded-lg overflow-hidden">
+            <div className="border border-hairline-soft rounded-lg overflow-hidden">
               <button
                 type="button"
                 onClick={() => setIsDncOpen(!isDncOpen)}
-                className="w-full flex items-center justify-between px-4 py-3 bg-slate-50 hover:bg-slate-100 transition-colors text-sm font-medium text-muted-foreground"
+                aria-expanded={isDncOpen}
+              className="w-full flex items-center justify-between px-4 py-3 bg-canvas hover:bg-surface-soft transition-colors text-subtitle text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
               >
                 <span>Datos DNC (opcional)</span>
-                {isDncOpen ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+                <ChevronDown className={`w-4 h-4 transition-transform ${isDncOpen ? 'rotate-180' : ''}`} />
               </button>
 
               {isDncOpen && (
-                <div className="p-4 space-y-4 border-t">
+                <div className="p-4 space-y-4 border-t border-hairline-soft bg-surface-soft">
                   <div className="grid grid-cols-2 gap-4">
                     <div className="space-y-2 flex items-center gap-2 pt-2">
                       <Checkbox
@@ -473,14 +475,14 @@ export function CreateCourseModal({
 
                   <div className="space-y-2">
                     <Label htmlFor="comentario-dnc">Comentario DNC</Label>
-                    <textarea
-                      id="comentario-dnc"
-                      value={comentarioDnc}
-                      onChange={e => setComentarioDnc(e.target.value)}
-                      placeholder="Observaciones..."
-                      rows={2}
-                      className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring resize-none"
-                    />
+                    <Textarea
+                    id="comentario-dnc"
+                    value={comentarioDnc}
+                    onChange={e => setComentarioDnc(e.target.value)}
+                    placeholder="Observaciones..."
+                    rows={2}
+                    className="resize-none"
+                  />
                   </div>
 
                   <div className="space-y-3">
@@ -497,9 +499,9 @@ export function CreateCourseModal({
                           type="checkbox"
                           checked={value}
                           onChange={(e) => setter(e.target.checked)}
-                          className="w-4 h-4 rounded border-gray-300 text-primary focus:ring-primary"
+                          className="h-[18px] w-[18px] rounded-sm border-hairline accent-primary"
                         />
-                        <span className="text-sm">{label}</span>
+                        <span className="text-body-sm">{label}</span>
                       </label>
                     ))}
                   </div>
@@ -511,7 +513,7 @@ export function CreateCourseModal({
           <DialogFooter>
             <Button
               type="button"
-              variant="secondary"
+              variant="outline"
               onClick={handleClose}
               disabled={isLoading}
             >

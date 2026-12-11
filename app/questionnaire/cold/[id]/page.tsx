@@ -366,11 +366,11 @@ export default function ColdQuestionnairePage({
                                     <Download className="h-4 w-4 mr-2" />
                                     {downloadingPDF ? 'Generando...' : 'Descargar PDF'}
                                 </Button>
-                                <Lock className="h-6 w-6 text-gray-400" />
+                                <Lock className="h-6 w-6 text-muted-foreground" />
                             </>
                         )}
                         {!isLocked && !isAvailable && (
-                            <Lock className="h-6 w-6 text-gray-400" />
+                            <Lock className="h-6 w-6 text-muted-foreground" />
                         )}
                     </>
                 }
@@ -380,41 +380,41 @@ export default function ColdQuestionnairePage({
                 <CardContent className="pt-6">
                     <div className="grid grid-cols-2 gap-4 text-sm">
                         <div>
-                            <p className="font-semibold text-gray-700">Nombre del curso</p>
-                            <p className="text-gray-600">{questionnaire.course_participant.course.name}</p>
+                            <p className="text-caption text-muted-foreground">Nombre del curso</p>
+                            <p className="text-body-sm-bold text-ink">{questionnaire.course_participant.course.name}</p>
                         </div>
                         <div>
-                            <p className="font-semibold text-gray-700">Empleado</p>
-                            <p className="text-gray-600">{questionnaire.course_participant.employee.nombre}</p>
+                            <p className="text-caption text-muted-foreground">Empleado</p>
+                            <p className="text-body-sm-bold text-ink">{questionnaire.course_participant.employee.nombre}</p>
                         </div>
                         <div>
-                            <p className="font-semibold text-gray-700">Puesto del empleado</p>
-                            <p className="text-gray-600">{questionnaire.course_participant.employee.puesto}</p>
+                            <p className="text-caption text-muted-foreground">Puesto del empleado</p>
+                            <p className="text-body-sm-bold text-ink">{questionnaire.course_participant.employee.puesto}</p>
                         </div>
                         <div>
-                            <p className="font-semibold text-gray-700">Área del empleado</p>
-                            <p className="text-gray-600">{questionnaire.course_participant.employee.area}</p>
+                            <p className="text-caption text-muted-foreground">Área del empleado</p>
+                            <p className="text-body-sm-bold text-ink">{questionnaire.course_participant.employee.area}</p>
                         </div>
                         <div>
-                            <p className="font-semibold text-gray-700">Fecha del curso</p>
-                            <p className="text-gray-600">
+                            <p className="text-caption text-muted-foreground">Fecha del curso</p>
+                            <p className="text-body-sm-bold text-ink">
                                 {questionnaire.course_participant.course.start_date
                                     ? format(new Date(questionnaire.course_participant.course.start_date + 'T12:00:00'), 'dd/MM/yyyy')
                                     : format(new Date(), 'dd/MM/yyyy')}
                             </p>
                         </div>
                         <div>
-                            <p className="font-semibold text-gray-700">Número de empleado</p>
-                            <p className="text-gray-600">{questionnaire.course_participant.employee.employee_number}</p>
+                            <p className="text-caption text-muted-foreground">Número de empleado</p>
+                            <p className="text-body-sm-bold text-ink">{questionnaire.course_participant.employee.employee_number}</p>
                         </div>
                         <div>
-                            <p className="font-semibold text-gray-700">Duración del curso</p>
-                            <p className="text-gray-600">{questionnaire.course_participant.course.duration_hours} horas</p>
+                            <p className="text-caption text-muted-foreground">Duración del curso</p>
+                            <p className="text-body-sm-bold text-ink">{questionnaire.course_participant.course.duration_hours} horas</p>
                         </div>
                         {isLocked && questionnaire.average_score !== null && (
                             <div>
-                                <p className="font-semibold text-gray-700">Promedio</p>
-                                <p className="text-gray-600">{questionnaire.average_score.toFixed(2)}%</p>
+                                <p className="text-caption text-muted-foreground">Promedio</p>
+                                <p className="text-body-sm-bold text-ink">{questionnaire.average_score.toFixed(2)}%</p>
                             </div>
                         )}
                     </div>
@@ -439,11 +439,11 @@ export default function ColdQuestionnairePage({
                                 className="flex flex-wrap gap-4"
                             >
                                 {COLD_PERCENTAGE_OPTIONS.map((option) => (
-                                    <div key={option.value} className="flex items-center space-x-2">
+                                    <div key={option.value} className="relative flex min-h-11 items-center gap-3 rounded-lg border border-hairline bg-canvas px-4 transition-colors hover:border-ink [&:has([data-state=checked])]:border-primary [&:has([data-state=checked])]:bg-primary-soft [&:has([data-state=checked])]:ring-1 [&:has([data-state=checked])]:ring-primary">
                                         <RadioGroupItem value={option.value.toString()} id={`${question.id}-${option.value}`} />
                                         <Label
                                             htmlFor={`${question.id}-${option.value}`}
-                                            className="font-normal cursor-pointer"
+                                            className="flex-1 cursor-pointer py-3 font-normal"
                                         >
                                             {option.label}
                                         </Label>
@@ -464,7 +464,7 @@ export default function ColdQuestionnairePage({
                 </CardHeader>
                 <CardContent className="space-y-6">
                     <div className="space-y-3">
-                        <Label htmlFor="obs1" className="text-base font-semibold">Observación *</Label>
+                        <Label htmlFor="obs1" className="text-base font-semibold">Observación<span aria-hidden="true" className="ml-0.5 text-critical">*</span></Label>
                         <Textarea
                             id="obs1"
                             value={observation1}
@@ -518,6 +518,7 @@ export default function ColdQuestionnairePage({
                             onClick={handleEvaluatorSign}
                             disabled={saving}
                             className="w-full"
+                            size="lg"
                         >
                             {saving ? 'Firmando...' : 'Firmar como Evaluador'}
                         </Button>

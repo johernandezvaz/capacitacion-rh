@@ -26,6 +26,7 @@ import { StatusDot } from '@/components/status-badge';
 import { getDeteccionStatus } from '@/lib/status-presentation';
 import { EmptyState } from '@/components/empty-state';
 import { LoadingState } from '@/components/loading-state';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 
 export default function YearDetailPage() {
   const params = useParams();
@@ -313,28 +314,26 @@ export default function YearDetailPage() {
         actions={
           <>
             <Button
-              variant="outline"
+              variant="destructive"
               onClick={handleDeleteClick}
-              className="text-destructive w-full sm:w-auto"
+              className="w-full sm:w-auto"
             >
-              <Trash2 className="w-5 h-5 mr-2" />
+              <Trash2 className="w-4 h-4 mr-2" />
               <span className="sm:inline">Eliminar Año</span>
             </Button>
             <Button
               onClick={() => setIsCreateModalOpen(true)}
               className="w-full sm:w-auto"
-              size="lg"
             >
-              <Plus className="w-5 h-5 mr-2" />
+              <Plus className="w-4 h-4 mr-2" />
               Crear Curso
             </Button>
             <Button
               onClick={openDetPicker}
               variant="outline"
-              className="border-primary text-primary hover:bg-primary hover:text-white w-full sm:w-auto"
-              size="lg"
+              className="w-full sm:w-auto"
             >
-              <Plus className="w-5 h-5 mr-2" />
+              <Plus className="w-4 h-4 mr-2" />
               Crear a partir de detección
             </Button>
           </>
@@ -342,25 +341,29 @@ export default function YearDetailPage() {
       />
 
       {courses.length > 0 && (
-        <div className="flex flex-col sm:flex-row items-center gap-4 mb-6">
+        <div className="flex flex-col sm:flex-row items-center gap-3 mb-8">
           <div className="relative flex-1 w-full">
-            <Search className="absolute left-2.5 top-3 h-4 w-4 text-muted-foreground" />
+            <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
             <Input
               placeholder="Buscar curso..."
-              className="pl-9 w-full bg-white h-10"
+              className="pl-10 w-full rounded-pill"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
             />
           </div>
           <div className="w-full sm:w-64 shrink-0">
-            <select
-              className="flex h-10 w-full items-center justify-between rounded-md border border-input bg-white px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+            <Select
               value={sortOrder}
-              onChange={(e) => setSortOrder(e.target.value as 'desc' | 'asc')}
+              onValueChange={(v) => setSortOrder(v as 'desc' | 'asc')}
             >
-              <option value="desc">Más reciente primero</option>
-              <option value="asc">Más antiguo primero</option>
-            </select>
+              <SelectTrigger aria-label="Ordenar cursos">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="desc">Más reciente primero</SelectItem>
+                <SelectItem value="asc">Más antiguo primero</SelectItem>
+              </SelectContent>
+            </Select>
           </div>
         </div>
       )}
@@ -382,22 +385,21 @@ export default function YearDetailPage() {
         <div className="space-y-8">
           {groupedCourses.map((group) => (
             <div key={group.sortKey} className="space-y-4">
-              <h2 className="text-xl font-semibold text-foreground border-b pb-2">{group.label}</h2>
+              <h2 className="text-section-title text-ink border-b border-hairline-soft pb-2">{group.label}</h2>
               <div className="space-y-4">
                 {group.courses.map((course) => (
                   <div key={course.id} className="relative group/row">
                     <CourseCard course={course} />
                     <div
-                      className="absolute bottom-2 right-3 sm:right-5 flex items-center gap-1
-                                 opacity-0 group-hover/row:opacity-100 group-focus-within/row:opacity-100
-                                 [@media(hover:none)]:opacity-100 [@media(any-pointer:coarse)]:opacity-100
-                                 transition-opacity z-10"
+                      className="absolute bottom-2 right-3 sm:right-5 flex items-center gap-1 opacity-0 group-hover/row:opacity-100 group-focus-within/row:opacity-100 [@media(hover:none)]:opacity-100 [@media(any-pointer:coarse)]:opacity-100 transition-opacity z-10"
                       onClick={(e) => e.stopPropagation()}
                     >
                       <Button
                         variant="ghost"
                         size="icon"
                         title="Renombrar curso"
+                        aria-label="Renombrar curso"
+
                         className="h-8 w-8 [@media(any-pointer:coarse)]:h-11 [@media(any-pointer:coarse)]:w-11 text-muted-foreground hover:text-foreground hover:bg-background/80"
                         onClick={(e) => handleRenameCourseClick(e, course)}
                       >
@@ -407,6 +409,8 @@ export default function YearDetailPage() {
                         variant="ghost"
                         size="icon"
                         title="Eliminar curso"
+                        aria-label="Eliminar curso"
+
                         className="h-8 w-8 [@media(any-pointer:coarse)]:h-11 [@media(any-pointer:coarse)]:w-11 text-muted-foreground hover:text-destructive hover:bg-destructive/10"
                         onClick={(e) => handleDeleteCourseClick(e, course)}
                       >
@@ -481,7 +485,7 @@ export default function YearDetailPage() {
             </DialogDescription>
           </DialogHeader>
           <div className="space-y-2 py-4">
-            <Label htmlFor="rename-course-input">Nombre del Curso</Label>
+            <Label htmlFor="rename-course-input">Nombre del Curso<span aria-hidden="true" className="ml-0.5 text-critical">*</span></Label>
             <Input
               id="rename-course-input"
               value={renameValue}

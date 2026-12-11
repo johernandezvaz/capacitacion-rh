@@ -259,6 +259,8 @@ export default function CourseDetailPage() {
                             variant="ghost"
                             size="icon"
                             title="Renombrar curso"
+                            aria-label="Renombrar curso"
+
                             onClick={handleOpenRenameCourse}
                             className="text-muted-foreground hover:text-foreground"
                         >
@@ -268,6 +270,8 @@ export default function CourseDetailPage() {
                             variant="ghost"
                             size="icon"
                             title="Eliminar curso"
+                            aria-label="Eliminar curso"
+
                             onClick={() => setIsDeleteDialogOpen(true)}
                             className="text-muted-foreground hover:text-destructive hover:bg-destructive/10"
                         >
@@ -275,7 +279,7 @@ export default function CourseDetailPage() {
                         </Button>
                         <Button
                             onClick={() => router.push(`/course/${params.id}/dnc`)}
-                            variant="outline"
+                            variant="ink"
                             className="flex items-center gap-2"
                         >
                             <ClipboardList className="w-4 h-4" />
@@ -294,7 +298,7 @@ export default function CourseDetailPage() {
                 }
             />
 
-            <Card className="mb-8 border-none shadow-lg">
+            <Card className="mb-8">
                 <CardContent className="pt-6">
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div className="flex items-center gap-3">
@@ -302,8 +306,8 @@ export default function CourseDetailPage() {
                                 <Clock className="w-6 h-6 text-amber-600" />
                             </div>
                             <div>
-                                <p className="text-sm text-muted-foreground">Duración</p>
-                                <p className="font-semibold">{course.duration_hours} horas</p>
+                                <p className="text-caption text-muted-foreground">Duración</p>
+                                <p className="text-subtitle text-ink tabular-nums">{course.duration_hours} horas</p>
                             </div>
                         </div>
                         <div className="flex items-center gap-3">
@@ -311,8 +315,8 @@ export default function CourseDetailPage() {
                                 <Users className="w-6 h-6 text-green-600" />
                             </div>
                             <div>
-                                <p className="text-sm text-muted-foreground">Participantes</p>
-                                <p className="font-semibold">{employees.length}</p>
+                                <p className="text-caption text-muted-foreground">Participantes</p>
+                                <p className="text-subtitle text-ink tabular-nums">{employees.length}</p>
                             </div>
                         </div>
                     </div>
@@ -324,8 +328,8 @@ export default function CourseDetailPage() {
                                     <Calendar className="w-6 h-6 text-purple-600" />
                                 </div>
                                 <div>
-                                    <p className="text-sm text-muted-foreground">Duración del Curso</p>
-                                    <p className="font-semibold">
+                                    <p className="text-caption text-muted-foreground">Duración del Curso</p>
+                                    <p className="text-subtitle text-ink tabular-nums">
                                         {course.start_date || course.end_date ? (
                                             <>
                                                 {course.start_date ? new Date(course.start_date + 'T12:00:00').toLocaleDateString('es-MX', {
@@ -350,7 +354,7 @@ export default function CourseDetailPage() {
                                 variant="ghost"
                                 size="sm"
                                 onClick={handleOpenEditDates}
-                                className="flex items-center gap-2 text-purple-600 hover:text-purple-700 hover:bg-purple-50"
+                                className="flex items-center gap-2"
                             >
                                 <Edit2 className="w-4 h-4" />
                                 Editar Fechas
@@ -360,10 +364,10 @@ export default function CourseDetailPage() {
                 </CardContent>
             </Card>
 
-            <div className="space-y-6">
-                <Card className="border-none shadow-lg">
+            <div className="space-y-8">
+                <Card>
                     <CardHeader>
-                        <CardTitle as="h2" className="text-xl">Agregar Empleado</CardTitle>
+                        <CardTitle as="h2">Agregar Empleado</CardTitle>
                         <CardDescription>
                             Busca empleados existentes o crea uno nuevo
                         </CardDescription>
@@ -377,9 +381,9 @@ export default function CourseDetailPage() {
                     </CardContent>
                 </Card>
 
-                <Card className="border-none shadow-lg">
+                <Card>
                     <CardHeader>
-                        <CardTitle as="h2" className="text-xl">Participantes del Curso</CardTitle>
+                        <CardTitle as="h2">Participantes del Curso</CardTitle>
                         <CardDescription>
                             Lista de empleados inscritos y estado de sus cuestionarios
                         </CardDescription>
@@ -432,7 +436,6 @@ export default function CourseDetailPage() {
                         <Button
                             onClick={handleSaveDates}
                             disabled={isSavingDates}
-                            className="bg-purple-600 hover:bg-purple-700 text-white"
                         >
                             {isSavingDates ? 'Guardando...' : 'Guardar Cambios'}
                         </Button>
@@ -459,7 +462,7 @@ export default function CourseDetailPage() {
                         </DialogDescription>
                     </DialogHeader>
                     <div className="space-y-2 py-4">
-                        <Label htmlFor="rename-course-detail-input">Nombre del Curso</Label>
+                        <Label htmlFor="rename-course-detail-input">Nombre del Curso<span aria-hidden="true" className="ml-0.5 text-critical">*</span></Label>
                         <Input
                             id="rename-course-detail-input"
                             value={renameValue}

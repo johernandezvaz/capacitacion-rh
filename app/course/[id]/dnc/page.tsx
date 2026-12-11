@@ -5,7 +5,7 @@ import { useParams, useRouter } from 'next/navigation';
 import { ArrowLeft, FileDown, Save, Users, Search } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
+import { Input, fieldClassName } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Badge } from '@/components/ui/badge';
 import { Checkbox } from '@/components/ui/checkbox';
@@ -16,6 +16,7 @@ import { PageShell } from '@/components/page-shell';
 import { DataTableShell } from '@/components/data-table-shell';
 import { EmptyState } from '@/components/empty-state';
 import { LoadingState } from '@/components/loading-state';
+import { Textarea } from '@/components/ui/textarea';
 
 type CourseData = {
     id: string;
@@ -242,7 +243,6 @@ export default function CourseDncPage() {
                         variant="ghost"
                         size="sm"
                         onClick={() => router.back()}
-                        className="text-muted-foreground hover:text-foreground"
                     >
                         <ArrowLeft className="w-4 h-4 mr-1" />
                         Volver al curso
@@ -260,7 +260,7 @@ export default function CourseDncPage() {
                         onClick={handleExportPdf}
                         disabled={isExporting}
                         variant="outline"
-                        className="flex items-center gap-2 border-ink-button text-ink-button hover:bg-ink-button hover:text-white"
+                        className="flex items-center gap-2"
                     >
                         <FileDown className="w-4 h-4" />
                         {isExporting ? 'Generando PDF...' : 'Exportar PDF'}
@@ -268,10 +268,10 @@ export default function CourseDncPage() {
                 }
             />
 
-            <Card className="border-none shadow-lg mb-8">
+            <Card className="mb-8">
                 <CardHeader className="pb-4 border-b">
                     <div className="flex items-center justify-between">
-                        <CardTitle as="h2" className="text-lg font-semibold text-ink-button">
+                        <CardTitle as="h2" className="text-ink-button">
                             Datos DNC del Curso
                         </CardTitle>
                         <Button
@@ -294,7 +294,7 @@ export default function CourseDncPage() {
                                 checked={form.inst_interno}
                                 onCheckedChange={v => setForm(f => ({ ...f, inst_interno: !!v }))}
                             />
-                            <Label htmlFor="dnc-inst-interno" className="text-sm font-medium cursor-pointer">Inst. Interno</Label>
+                            <Label htmlFor="dnc-inst-interno" className="cursor-pointer">Inst. Interno</Label>
                         </div>
 
                         <div className="flex items-center gap-3">
@@ -303,11 +303,11 @@ export default function CourseDncPage() {
                                 checked={form.inst_externo}
                                 onCheckedChange={v => setForm(f => ({ ...f, inst_externo: !!v }))}
                             />
-                            <Label htmlFor="dnc-inst-externo" className="text-sm font-medium cursor-pointer">Inst. Externo</Label>
+                            <Label htmlFor="dnc-inst-externo" className="cursor-pointer">Inst. Externo</Label>
                         </div>
 
                         <div className="space-y-1.5">
-                            <Label htmlFor="dnc-proveedor" className="text-sm font-medium">Proveedor Sugerido</Label>
+                            <Label htmlFor="dnc-proveedor">Proveedor Sugerido</Label>
                             <Input
                                 id="dnc-proveedor"
                                 type="text"
@@ -318,7 +318,7 @@ export default function CourseDncPage() {
                         </div>
 
                         <div className="space-y-1.5">
-                            <Label htmlFor="dnc-costo" className="text-sm font-medium">Costo</Label>
+                            <Label htmlFor="dnc-costo">Costo</Label>
                             <Input
                                 id="dnc-costo"
                                 type="number"
@@ -331,7 +331,7 @@ export default function CourseDncPage() {
                         </div>
 
                         <div className="space-y-1.5">
-                            <Label htmlFor="dnc-duration" className="text-sm font-medium">Duración (hrs)</Label>
+                            <Label htmlFor="dnc-duration">Duración (hrs)</Label>
                             <Input
                                 id="dnc-duration"
                                 type="number"
@@ -344,7 +344,7 @@ export default function CourseDncPage() {
                         </div>
 
                         <div className="space-y-1.5">
-                            <Label htmlFor="dnc-fecha-prog" className="text-sm font-medium">Fecha Programada</Label>
+                            <Label htmlFor="dnc-fecha-prog">Fecha Programada</Label>
                             <Input
                                 id="dnc-fecha-prog"
                                 type="date"
@@ -354,7 +354,7 @@ export default function CourseDncPage() {
                         </div>
 
                         <div className="space-y-1.5">
-                            <Label htmlFor="dnc-fecha-real" className="text-sm font-medium">Fecha Real</Label>
+                            <Label htmlFor="dnc-fecha-real">Fecha Real</Label>
                             <Input
                                 id="dnc-fecha-real"
                                 type="date"
@@ -364,7 +364,7 @@ export default function CourseDncPage() {
                         </div>
 
                         <div className="sm:col-span-2 space-y-2">
-                            <Label className="text-sm font-medium">Tipo de Capacitación</Label>
+                            <Label>Tipo de Capacitación</Label>
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
                                 {checkboxFields.map(({ key, label }) => (
                                     <label key={key} className="flex items-center gap-2.5 cursor-pointer group">
@@ -372,37 +372,37 @@ export default function CourseDncPage() {
                                             type="checkbox"
                                             checked={form[key]}
                                             onChange={e => setForm(f => ({ ...f, [key]: e.target.checked }))}
-                                            className="w-4 h-4 rounded border-gray-300 text-primary focus:ring-primary"
+                                            className="h-[18px] w-[18px] rounded-sm border-hairline accent-primary"
                                         />
-                                        <span className="text-sm group-hover:text-primary transition-colors">{label}</span>
+                                        <span className="text-body-sm group-hover:text-primary transition-colors">{label}</span>
                                     </label>
                                 ))}
                             </div>
                         </div>
 
                         <div className="sm:col-span-2 space-y-1.5">
-                            <Label htmlFor="dnc-comentario" className="text-sm font-medium">Comentario</Label>
-                            <textarea
+                            <Label htmlFor="dnc-comentario">Comentario</Label>
+                            <Textarea
                                 id="dnc-comentario"
                                 value={form.comentario_dnc}
                                 onChange={e => setForm(f => ({ ...f, comentario_dnc: e.target.value }))}
                                 placeholder="Observaciones adicionales..."
                                 rows={3}
-                                className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 resize-none"
+                                className="resize-none"
                             />
                         </div>
                     </div>
                 </CardContent>
             </Card>
 
-            <Card className="border-none shadow-lg">
+            <Card>
                 <CardHeader className="pb-4 border-b">
                     <div className="flex items-center justify-between flex-wrap gap-3">
                         <div className="flex items-center gap-3">
                             <div className="flex items-center justify-center w-9 h-9 rounded-full bg-green-100">
                                 <Users className="w-4 h-4 text-green-600" />
                             </div>
-                            <CardTitle as="h2" className="text-lg font-semibold text-ink-button">
+                            <CardTitle as="h2" className="text-ink-button">
                                 Participantes del Curso
                             </CardTitle>
                             <Badge variant="secondary">{participants.length}</Badge>
@@ -424,7 +424,7 @@ export default function CourseDncPage() {
                                 <select
                                     value={filterArea}
                                     onChange={e => setFilterArea(e.target.value)}
-                                    className="border border-gray-200 rounded-md px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-primary min-w-[180px]"
+                                    className={`h-11 min-w-[180px] ${fieldClassName}`}
                                 >
                                     <option value="">Todas las áreas</option>
                                     {uniqueAreas.map(a => (

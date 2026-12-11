@@ -356,7 +356,7 @@ export default function HotQuestionnairePage({
                                     <Download className="h-4 w-4 mr-2" />
                                     {downloadingPDF ? 'Generando...' : 'Descargar PDF'}
                                 </Button>
-                                <Lock className="h-6 w-6 text-gray-400" />
+                                <Lock className="h-6 w-6 text-muted-foreground" />
                             </>
                         )}
                     </>
@@ -368,41 +368,41 @@ export default function HotQuestionnairePage({
                 <CardContent className="pt-6">
                     <div className="grid grid-cols-2 gap-4 text-sm">
                         <div>
-                            <p className="font-semibold text-gray-700">Nombre del curso</p>
-                            <p className="text-gray-600">{questionnaire.course_participant.course.name}</p>
+                            <p className="text-caption text-muted-foreground">Nombre del curso</p>
+                            <p className="text-body-sm-bold text-ink">{questionnaire.course_participant.course.name}</p>
                         </div>
                         <div>
-                            <p className="font-semibold text-gray-700">Participante</p>
-                            <p className="text-gray-600">{questionnaire.course_participant.employee.nombre}</p>
+                            <p className="text-caption text-muted-foreground">Participante</p>
+                            <p className="text-body-sm-bold text-ink">{questionnaire.course_participant.employee.nombre}</p>
                         </div>
                         <div>
-                            <p className="font-semibold text-gray-700">Puesto</p>
-                            <p className="text-gray-600">{questionnaire.course_participant.employee.puesto}</p>
+                            <p className="text-caption text-muted-foreground">Puesto</p>
+                            <p className="text-body-sm-bold text-ink">{questionnaire.course_participant.employee.puesto}</p>
                         </div>
                         <div>
-                            <p className="font-semibold text-gray-700">Área</p>
-                            <p className="text-gray-600">{questionnaire.course_participant.employee.area}</p>
+                            <p className="text-caption text-muted-foreground">Área</p>
+                            <p className="text-body-sm-bold text-ink">{questionnaire.course_participant.employee.area}</p>
                         </div>
                         <div>
-                            <p className="font-semibold text-gray-700">Fecha del curso</p>
-                            <p className="text-gray-600">
+                            <p className="text-caption text-muted-foreground">Fecha del curso</p>
+                            <p className="text-body-sm-bold text-ink">
                                 {questionnaire.course_participant.course.start_date
                                     ? format(new Date(questionnaire.course_participant.course.start_date + 'T12:00:00'), 'dd/MM/yyyy')
                                     : format(new Date(), 'dd/MM/yyyy')}
                             </p>
                         </div>
                         <div>
-                            <p className="font-semibold text-gray-700">Número de empleado</p>
-                            <p className="text-gray-600">{questionnaire.course_participant.employee.employee_number}</p>
+                            <p className="text-caption text-muted-foreground">Número de empleado</p>
+                            <p className="text-body-sm-bold text-ink">{questionnaire.course_participant.employee.employee_number}</p>
                         </div>
                         <div>
-                            <p className="font-semibold text-gray-700">Duración del curso</p>
-                            <p className="text-gray-600">{questionnaire.course_participant.course.duration_hours} horas</p>
+                            <p className="text-caption text-muted-foreground">Duración del curso</p>
+                            <p className="text-body-sm-bold text-ink">{questionnaire.course_participant.course.duration_hours} horas</p>
                         </div>
                         {isLocked && questionnaire.average_score !== null && (
                             <div>
-                                <p className="font-semibold text-gray-700">Promedio</p>
-                                <p className="text-gray-600">{questionnaire.average_score.toFixed(2)}%</p>
+                                <p className="text-caption text-muted-foreground">Promedio</p>
+                                <p className="text-body-sm-bold text-ink">{questionnaire.average_score.toFixed(2)}%</p>
                             </div>
                         )}
                     </div>
@@ -424,11 +424,11 @@ export default function HotQuestionnairePage({
                                 onValueChange={(val) => updateResponse(q.question_key, parseInt(val), 'percentage')}
                             >
                                 {PERCENTAGE_OPTIONS.map(opt => (
-                                    <div key={opt.value} className="flex items-center space-x-2">
+                                    <div key={opt.value} className="relative flex min-h-11 items-center gap-3 rounded-lg border border-hairline bg-canvas px-4 transition-colors hover:border-ink [&:has([data-state=checked])]:border-primary [&:has([data-state=checked])]:bg-primary-soft [&:has([data-state=checked])]:ring-1 [&:has([data-state=checked])]:ring-primary">
                                         <RadioGroupItem value={opt.value.toString()} id={`${q.id}-${opt.value}`} />
                                         <Label
                                             htmlFor={`${q.id}-${opt.value}`}
-                                            className="font-normal cursor-pointer"
+                                            className="flex-1 cursor-pointer py-3 font-normal"
                                         >
                                             {opt.label}
                                         </Label>
@@ -457,13 +457,13 @@ export default function HotQuestionnairePage({
                                         onValueChange={(val) => updateResponse(q.question_key, val === 'true', 'yes_no')}
                                         className="flex gap-4"
                                     >
-                                        <div className="flex items-center space-x-2">
+                                        <div className="relative flex min-h-11 items-center gap-3 rounded-lg border border-hairline bg-canvas px-4 transition-colors hover:border-ink [&:has([data-state=checked])]:border-primary [&:has([data-state=checked])]:bg-primary-soft [&:has([data-state=checked])]:ring-1 [&:has([data-state=checked])]:ring-primary min-w-28">
                                             <RadioGroupItem value="true" id={`${q.id}-yes`} />
-                                            <Label htmlFor={`${q.id}-yes`} className="font-normal cursor-pointer">Sí</Label>
+                                            <Label htmlFor={`${q.id}-yes`} className="flex-1 cursor-pointer py-3 font-normal">Sí</Label>
                                         </div>
-                                        <div className="flex items-center space-x-2">
+                                        <div className="relative flex min-h-11 items-center gap-3 rounded-lg border border-hairline bg-canvas px-4 transition-colors hover:border-ink [&:has([data-state=checked])]:border-primary [&:has([data-state=checked])]:bg-primary-soft [&:has([data-state=checked])]:ring-1 [&:has([data-state=checked])]:ring-primary min-w-28">
                                             <RadioGroupItem value="false" id={`${q.id}-no`} />
-                                            <Label htmlFor={`${q.id}-no`} className="font-normal cursor-pointer">No</Label>
+                                            <Label htmlFor={`${q.id}-no`} className="flex-1 cursor-pointer py-3 font-normal">No</Label>
                                         </div>
                                     </RadioGroup>
                                 </div>
@@ -544,6 +544,7 @@ export default function HotQuestionnairePage({
                             onClick={handleEmployeeSign}
                             disabled={saving}
                             className="w-full"
+                            size="lg"
                         >
                             {saving ? 'Firmando...' : 'Firmar Cuestionario'}
                         </Button>
