@@ -334,14 +334,14 @@ export default function YearDetailPage() {
             <Button
               variant="outline"
               onClick={handleDeleteClick}
-              className="text-red-600 hover:text-red-700 w-full sm:w-auto"
+              className="text-destructive w-full sm:w-auto"
             >
               <Trash2 className="w-5 h-5 mr-2" />
               <span className="sm:inline">Eliminar Año</span>
             </Button>
             <Button
               onClick={() => setIsCreateModalOpen(true)}
-              className="bg-[#2166be] hover:bg-[#1a5299] text-white w-full sm:w-auto"
+              className="w-full sm:w-auto"
               size="lg"
             >
               <Plus className="w-5 h-5 mr-2" />
@@ -350,7 +350,7 @@ export default function YearDetailPage() {
             <Button
               onClick={openDetPicker}
               variant="outline"
-              className="border-[#2166be] text-[#2166be] hover:bg-[#2166be] hover:text-white w-full sm:w-auto"
+              className="border-primary text-primary hover:bg-primary hover:text-white w-full sm:w-auto"
               size="lg"
             >
               <Plus className="w-5 h-5 mr-2" />
@@ -396,7 +396,6 @@ export default function YearDetailPage() {
             </p>
             <Button
               onClick={() => setIsCreateModalOpen(true)}
-              className="bg-[#2166be] hover:bg-[#1a5299] text-white"
             >
               <Plus className="w-5 h-5 mr-2" />
               Crear Curso
@@ -429,7 +428,7 @@ export default function YearDetailPage() {
                           variant="ghost"
                           size="icon"
                           title="Eliminar curso"
-                          className="h-8 w-8 text-muted-foreground hover:text-red-600 hover:bg-red-50"
+                          className="h-8 w-8 text-muted-foreground hover:text-destructive hover:bg-destructive/10"
                           onClick={(e) => handleDeleteCourseClick(e, course)}
                         >
                           <Trash2 className="w-4 h-4" />
@@ -524,7 +523,6 @@ export default function YearDetailPage() {
             <Button
               onClick={handleRenameCourse}
               disabled={isRenameSaving || !renameValue.trim()}
-              className="bg-[#2166be] hover:bg-[#1a5299] text-white"
             >
               {isRenameSaving ? 'Guardando...' : 'Guardar'}
             </Button>
@@ -554,7 +552,7 @@ export default function YearDetailPage() {
                 <button
                   key={d.id}
                   type="button"
-                  className="w-full flex items-center gap-3 p-3 rounded-md border border-transparent hover:border-[#2166be] hover:bg-blue-50 transition-colors text-left"
+                  className="w-full flex items-center gap-3 p-3 rounded-md border border-transparent hover:border-primary hover:bg-primary-soft transition-colors text-left"
                   onClick={() => selectDeteccion(d)}
                 >
                   {d.status && <span className={`inline-block w-2.5 h-2.5 rounded-full flex-shrink-0 ${STATUS_DOTS[d.status] ?? 'bg-gray-400'}`} />}

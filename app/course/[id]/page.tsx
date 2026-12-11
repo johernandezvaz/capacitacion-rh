@@ -244,8 +244,8 @@ export default function CourseDetailPage() {
 
     const statusColors = {
         draft: 'bg-slate-100 text-slate-800',
-        active: 'bg-emerald-100 text-emerald-800',
-        closed: 'bg-red-100 text-red-800',
+        active: 'bg-success-soft-bg text-success-soft-text',
+        closed: 'bg-critical-soft-bg text-critical-soft-text',
     };
 
     const statusLabels = {
@@ -298,7 +298,7 @@ export default function CourseDetailPage() {
                                     size="icon"
                                     title="Eliminar curso"
                                     onClick={() => setIsDeleteDialogOpen(true)}
-                                    className="text-muted-foreground hover:text-red-600 hover:bg-red-50"
+                                    className="text-muted-foreground hover:text-destructive hover:bg-destructive/10"
                                 >
                                     <Trash2 className="w-4 h-4" />
                                 </Button>
@@ -507,7 +507,6 @@ export default function CourseDetailPage() {
                         <Button
                             onClick={handleRenameCourse}
                             disabled={isRenameSaving || !renameValue.trim()}
-                            className="bg-[#2166be] hover:bg-[#1a5299] text-white"
                         >
                             {isRenameSaving ? 'Guardando...' : 'Guardar'}
                         </Button>

@@ -255,7 +255,7 @@ export default function CourseDncPage() {
                         onClick={handleExportPdf}
                         disabled={isExporting}
                         variant="outline"
-                        className="flex items-center gap-2 border-[#192b52] text-[#192b52] hover:bg-[#192b52] hover:text-white"
+                        className="flex items-center gap-2 border-ink-button text-ink-button hover:bg-ink-button hover:text-white"
                     >
                         <FileDown className="w-4 h-4" />
                         {isExporting ? 'Generando PDF...' : 'Exportar PDF'}
@@ -264,11 +264,11 @@ export default function CourseDncPage() {
 
                 <div className="mb-8">
                     <div className="flex items-center gap-3 mb-1">
-                        <div className="flex items-center justify-center w-10 h-10 rounded-full bg-blue-100">
-                            <ClipboardList className="w-5 h-5 text-[#2166be]" />
+                        <div className="flex items-center justify-center w-10 h-10 rounded-full bg-primary-soft">
+                            <ClipboardList className="w-5 h-5 text-primary" />
                         </div>
                         <div>
-                            <h1 className="text-2xl sm:text-3xl font-bold text-[#192b52]">{course.name}</h1>
+                            <h1 className="text-2xl sm:text-3xl font-bold text-foreground">{course.name}</h1>
                             <p className="text-muted-foreground text-sm">
                                 DNC — Detección de Necesidades de Capacitación
                                 {course.training_year && ` · ${course.training_year}`}
@@ -280,13 +280,13 @@ export default function CourseDncPage() {
                 <Card className="border-none shadow-lg mb-8">
                     <CardHeader className="pb-4 border-b">
                         <div className="flex items-center justify-between">
-                            <CardTitle className="text-lg font-semibold text-[#192b52]">
+                            <CardTitle className="text-lg font-semibold text-ink-button">
                                 Datos DNC del Curso
                             </CardTitle>
                             <Button
                                 onClick={handleSave}
                                 disabled={isSaving}
-                                className="bg-[#2166be] hover:bg-[#1a5299] text-white flex items-center gap-2"
+                                className="flex items-center gap-2"
                                 size="sm"
                             >
                                 <Save className="w-4 h-4" />
@@ -381,9 +381,9 @@ export default function CourseDncPage() {
                                                 type="checkbox"
                                                 checked={form[key]}
                                                 onChange={e => setForm(f => ({ ...f, [key]: e.target.checked }))}
-                                                className="w-4 h-4 rounded border-gray-300 text-[#2166be] focus:ring-[#2166be]"
+                                                className="w-4 h-4 rounded border-gray-300 text-primary focus:ring-primary"
                                             />
-                                            <span className="text-sm group-hover:text-[#2166be] transition-colors">{label}</span>
+                                            <span className="text-sm group-hover:text-primary transition-colors">{label}</span>
                                         </label>
                                     ))}
                                 </div>
@@ -411,7 +411,7 @@ export default function CourseDncPage() {
                                 <div className="flex items-center justify-center w-9 h-9 rounded-full bg-green-100">
                                     <Users className="w-4 h-4 text-green-600" />
                                 </div>
-                                <CardTitle className="text-lg font-semibold text-[#192b52]">
+                                <CardTitle className="text-lg font-semibold text-ink-button">
                                     Participantes del Curso
                                 </CardTitle>
                                 <Badge variant="secondary">{participants.length}</Badge>
@@ -433,7 +433,7 @@ export default function CourseDncPage() {
                                     <select
                                         value={filterArea}
                                         onChange={e => setFilterArea(e.target.value)}
-                                        className="border border-gray-200 rounded-md px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#2166be] min-w-[180px]"
+                                        className="border border-gray-200 rounded-md px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-primary min-w-[180px]"
                                     >
                                         <option value="">Todas las áreas</option>
                                         {uniqueAreas.map(a => (
@@ -460,9 +460,9 @@ export default function CourseDncPage() {
                                 <table className="w-full">
                                     <thead>
                                         <tr className="border-b">
-                                            <th className="text-left py-3 px-4 text-sm font-semibold text-[#192b52]">Nombre</th>
-                                            <th className="text-left py-3 px-4 text-sm font-semibold text-[#192b52]">Puesto</th>
-                                            <th className="text-left py-3 px-4 text-sm font-semibold text-[#192b52]">Área</th>
+                                            <th className="text-left py-3 px-4 text-sm font-semibold text-ink-button">Nombre</th>
+                                            <th className="text-left py-3 px-4 text-sm font-semibold text-ink-button">Puesto</th>
+                                            <th className="text-left py-3 px-4 text-sm font-semibold text-ink-button">Área</th>
                                         </tr>
                                     </thead>
                                     <tbody>
