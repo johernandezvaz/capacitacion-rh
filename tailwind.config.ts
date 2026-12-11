@@ -26,6 +26,14 @@ const config: Config = {
         '2xl': '24px',
         '3xl': '32px',
         pill: '9999px',
+        // Campos de formulario: DESIGN.md pide 8px y rounded-lg mide 16px.
+        field: '8px',
+      },
+      // DESIGN.md §5
+      boxShadow: {
+        'elevation-1': '0 1px 2px rgba(25, 43, 82, 0.06)',
+        'elevation-2': '0 8px 24px -8px rgba(25, 43, 82, 0.25)',
+        'elevation-3': '0 24px 48px -12px rgba(25, 43, 82, 0.35)',
       },
       // Roles tipográficos de DESIGN.md §3.2: text-page-title, text-body-sm…
       fontSize: {
