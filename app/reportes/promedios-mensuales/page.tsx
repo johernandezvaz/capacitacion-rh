@@ -1,13 +1,14 @@
 "use client";
 
 import { useState, useEffect, useCallback } from 'react';
-import Link from 'next/link';
-import { TrendingUp, ChevronRight, FileDown } from 'lucide-react';
+import { TrendingUp, FileDown } from 'lucide-react';
 import { useAuth } from '@/contexts/auth-context';
 import { Card, CardContent } from '@/components/ui/card';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
 import { Skeleton } from '@/components/ui/skeleton';
 import { generatePromediosMensualesPdf } from '@/lib/promedios-mensuales-pdf';
+import { PageHeader } from '@/components/page-header';
+import { PageShell } from '@/components/page-shell';
 
 const MESES = [
   { value: 1, label: 'Enero' },
@@ -321,64 +322,47 @@ export default function PromediosMensualesPage() {
   const { plantId } = useAuth();
 
   return (
-    <div className="min-h-screen p-4 sm:p-6 lg:p-8 pt-16 lg:pt-8 bg-slate-50">
-      <div className="max-w-5xl mx-auto">
+    <PageShell maxWidth="5xl">
+      <PageHeader
+        breadcrumb={[
+          { label: 'Inicio', href: '/' },
+          { label: 'Promedios Mensuales' },
+        ]}
+        title="Promedios Mensuales de Capacitación"
+        description="Promedio de calificaciones por empleado, separado por tipo de evaluación"
+      />
 
-        <div className="mb-6">
-
-          <nav className="flex items-center gap-1.5 text-xs text-muted-foreground mb-3">
-            <Link href="/" className="hover:text-primary transition-colors">Inicio</Link>
-            <ChevronRight className="w-3.5 h-3.5" />
-            <span className="text-ink-button font-medium">Promedios Mensuales</span>
-          </nav>
-
-          <div className="flex items-center gap-3">
-            <div className="flex items-center justify-center w-12 h-12 rounded-full bg-primary-soft flex-shrink-0">
-              <TrendingUp className="w-6 h-6 text-primary" />
-            </div>
-            <div>
-              <h1 className="text-2xl sm:text-3xl font-bold text-foreground">
-                Promedios Mensuales de Capacitación
-              </h1>
-              <p className="text-muted-foreground text-sm">
-                Promedio de calificaciones por empleado, separado por tipo de evaluación
-              </p>
-            </div>
-          </div>
+      {!plantId ? (
+        <div className="space-y-4">
+          <Skeleton className="h-28 w-full rounded-xl" />
+          <Skeleton className="h-64 w-full rounded-xl" />
         </div>
+      ) : (
+        <Tabs defaultValue="hot" className="space-y-5">
+          <TabsList className="bg-white border border-gray-200 shadow-sm h-auto p-1 gap-1">
+            <TabsTrigger
+              value="hot"
+              className="px-5 py-2.5 text-sm font-medium data-[state=active]:bg-primary data-[state=active]:text-white data-[state=active]:shadow-md rounded-md transition-all"
+            >
+              Evaluación Caliente
+            </TabsTrigger>
+            <TabsTrigger
+              value="cold"
+              className="px-5 py-2.5 text-sm font-medium data-[state=active]:bg-primary data-[state=active]:text-white data-[state=active]:shadow-md rounded-md transition-all"
+            >
+              Evaluación Frío
+            </TabsTrigger>
+          </TabsList>
 
-        {!plantId ? (
-          <div className="space-y-4">
-            <Skeleton className="h-28 w-full rounded-xl" />
-            <Skeleton className="h-64 w-full rounded-xl" />
-          </div>
-        ) : (
-          <Tabs defaultValue="hot" className="space-y-5">
-            <TabsList className="bg-white border border-gray-200 shadow-sm h-auto p-1 gap-1">
-              <TabsTrigger
-                value="hot"
-                className="px-5 py-2.5 text-sm font-medium data-[state=active]:bg-primary data-[state=active]:text-white data-[state=active]:shadow-md rounded-md transition-all"
-              >
-                Evaluación Caliente
-              </TabsTrigger>
-              <TabsTrigger
-                value="cold"
-                className="px-5 py-2.5 text-sm font-medium data-[state=active]:bg-primary data-[state=active]:text-white data-[state=active]:shadow-md rounded-md transition-all"
-              >
-                Evaluación Frío
-              </TabsTrigger>
-            </TabsList>
+          <TabsContent value="hot">
+            <TabPanel plantId={plantId} tipo="hot" tabId="hot" />
+          </TabsContent>
 
-            <TabsContent value="hot">
-              <TabPanel plantId={plantId} tipo="hot" tabId="hot" />
-            </TabsContent>
-
-            <TabsContent value="cold">
-              <TabPanel plantId={plantId} tipo="cold" tabId="cold" />
-            </TabsContent>
-          </Tabs>
-        )}
-      </div>
-    </div>
+          <TabsContent value="cold">
+            <TabPanel plantId={plantId} tipo="cold" tabId="cold" />
+          </TabsContent>
+        </Tabs>
+      )}
+    </PageShell>
   );
 }

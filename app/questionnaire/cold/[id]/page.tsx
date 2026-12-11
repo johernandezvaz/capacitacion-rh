@@ -8,9 +8,11 @@ import { Label } from '@/components/ui/label';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
-import { ArrowLeft, CheckCircle2, Lock, AlertCircle, Download, Link as LinkIcon } from 'lucide-react';
+import { ArrowLeft, Lock, AlertCircle, Download, Link as LinkIcon } from 'lucide-react';
 import { format, isAfter } from 'date-fns';
 import { toast } from 'sonner';
+import { PageHeader } from '@/components/page-header';
+import { PageShell } from '@/components/page-shell';
 
 interface QuestionnaireData {
     id: string;
@@ -268,7 +270,7 @@ export default function ColdQuestionnairePage({
 
     if (loading) {
         return (
-            <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 flex items-center justify-center">
+            <div className="min-h-screen bg-page flex items-center justify-center">
                 <div className="text-gray-500">Cargando cuestionario...</div>
             </div>
         );
@@ -276,10 +278,10 @@ export default function ColdQuestionnairePage({
 
     if (!questionnaire) {
         return (
-            <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 flex items-center justify-center">
+            <div className="min-h-screen bg-page flex items-center justify-center">
                 <Card className="max-w-md">
                     <CardHeader>
-                        <CardTitle>Cuestionario no encontrado</CardTitle>
+                        <CardTitle as="h1">Cuestionario no encontrado</CardTitle>
                     </CardHeader>
                     <CardContent>
                         <Button onClick={() => router.back()}>Volver</Button>
@@ -294,236 +296,233 @@ export default function ColdQuestionnairePage({
     const canEdit = isAvailable && !evaluatorSignature && !isLocked;
 
     return (
-        <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 p-6">
-            <div className="max-w-4xl mx-auto">
-                <Button
-                    variant="ghost"
-                    onClick={() => router.push(`/course/${questionnaire.course_participant.course_id}`)}
-                    className="mb-6"
-                >
-                    <ArrowLeft className="mr-2 h-4 w-4" />
-                    Volver al curso
-                </Button>
-
-                <Card className="mb-6">
-                    <CardHeader>
-                        <div className="flex items-start justify-between">
-                            <div>
-                                <CardTitle className="text-2xl mb-2">Cuestionario del Evaluador</CardTitle>
-                                <CardDescription>
-                                    {!isAvailable ? (
-                                        <span className="flex items-center text-warning">
-                                            <AlertCircle className="mr-2 h-4 w-4" />
-                                            Este cuestionario estará disponible hasta el {questionnaire.available_from ? format(new Date(questionnaire.available_from), 'dd/MM/yyyy') : '—'}
-                                        </span>
-                                    ) : (
-                                        'Cuestionario completado'
-                                    )}
-                                </CardDescription>
-                            </div>
-                            <div className="flex items-center gap-2">
+        <PageShell maxWidth="4xl" withMenu={!apiBasePath.startsWith('/public')}>
+            <PageHeader
+                back={
+                    <Button
+                        variant="ghost"
+                        onClick={() => router.push(`/course/${questionnaire.course_participant.course_id}`)}
+                        size="sm"
+                    >
+                        <ArrowLeft className="mr-2 h-4 w-4" />
+                        Volver al curso
+                    </Button>
+                }
+                title="Cuestionario del Evaluador"
+                description={
+                    !isAvailable ? (
+                        <span className="flex items-center text-warning">
+                            <AlertCircle className="mr-2 h-4 w-4" />
+                            Este cuestionario estará disponible hasta el {questionnaire.available_from ? format(new Date(questionnaire.available_from), 'dd/MM/yyyy') : '—'}
+                        </span>
+                    ) : (
+                        'Cuestionario completado'
+                    )
+                }
+                actions={
+                    <>
+                        <Button
+                            onClick={() => {
+                                const url = `${window.location.origin}/public/questionnaire/${questionnaire.id}`;
+                                if (navigator.clipboard) {
+                                    navigator.clipboard.writeText(url).then(() => {
+                                        toast.success('Enlace copiado al portapapeles');
+                                    }).catch(() => {
+                                        toast.error('No se pudo copiar el enlace');
+                                    });
+                                } else {
+                                    const ta = document.createElement('textarea');
+                                    ta.value = url;
+                                    ta.style.position = 'fixed';
+                                    ta.style.opacity = '0';
+                                    document.body.appendChild(ta);
+                                    ta.focus();
+                                    ta.select();
+                                    try {
+                                        document.execCommand('copy');
+                                        toast.success('Enlace copiado al portapapeles');
+                                    } catch {
+                                        toast.error('No se pudo copiar el enlace');
+                                    }
+                                    document.body.removeChild(ta);
+                                }
+                            }}
+                            variant="outline"
+                            size="sm"
+                            title="Copiar enlace público"
+                        >
+                            <LinkIcon className="h-4 w-4 mr-2" />
+                            Compartir
+                        </Button>
+                        {isLocked && (
+                            <>
                                 <Button
-                                    onClick={() => {
-                                        const url = `${window.location.origin}/public/questionnaire/${questionnaire.id}`;
-                                        if (navigator.clipboard) {
-                                            navigator.clipboard.writeText(url).then(() => {
-                                                toast.success('Enlace copiado al portapapeles');
-                                            }).catch(() => {
-                                                toast.error('No se pudo copiar el enlace');
-                                            });
-                                        } else {
-                                            const ta = document.createElement('textarea');
-                                            ta.value = url;
-                                            ta.style.position = 'fixed';
-                                            ta.style.opacity = '0';
-                                            document.body.appendChild(ta);
-                                            ta.focus();
-                                            ta.select();
-                                            try {
-                                                document.execCommand('copy');
-                                                toast.success('Enlace copiado al portapapeles');
-                                            } catch {
-                                                toast.error('No se pudo copiar el enlace');
-                                            }
-                                            document.body.removeChild(ta);
-                                        }
-                                    }}
+                                    onClick={handleDownloadPDF}
+                                    disabled={downloadingPDF}
                                     variant="outline"
                                     size="sm"
-                                    title="Copiar enlace público"
                                 >
-                                    <LinkIcon className="h-4 w-4 mr-2" />
-                                    Compartir
+                                    <Download className="h-4 w-4 mr-2" />
+                                    {downloadingPDF ? 'Generando...' : 'Descargar PDF'}
                                 </Button>
-                                {isLocked && (
-                                    <>
-                                        <Button
-                                            onClick={handleDownloadPDF}
-                                            disabled={downloadingPDF}
-                                            variant="outline"
-                                            size="sm"
-                                        >
-                                            <Download className="h-4 w-4 mr-2" />
-                                            {downloadingPDF ? 'Generando...' : 'Descargar PDF'}
-                                        </Button>
-                                        <Lock className="h-6 w-6 text-gray-400" />
-                                    </>
-                                )}
-                                {!isLocked && !isAvailable && (
-                                    <Lock className="h-6 w-6 text-gray-400" />
-                                )}
-                            </div>
-                        </div>
-                    </CardHeader>
-                    <CardContent>
-                        <div className="grid grid-cols-2 gap-4 text-sm">
-                            <div>
-                                <p className="font-semibold text-gray-700">Nombre del curso</p>
-                                <p className="text-gray-600">{questionnaire.course_participant.course.name}</p>
-                            </div>
-                            <div>
-                                <p className="font-semibold text-gray-700">Empleado</p>
-                                <p className="text-gray-600">{questionnaire.course_participant.employee.nombre}</p>
-                            </div>
-                            <div>
-                                <p className="font-semibold text-gray-700">Puesto del empleado</p>
-                                <p className="text-gray-600">{questionnaire.course_participant.employee.puesto}</p>
-                            </div>
-                            <div>
-                                <p className="font-semibold text-gray-700">Área del empleado</p>
-                                <p className="text-gray-600">{questionnaire.course_participant.employee.area}</p>
-                            </div>
-                            <div>
-                                <p className="font-semibold text-gray-700">Fecha del curso</p>
-                                <p className="text-gray-600">
-                                    {questionnaire.course_participant.course.start_date
-                                        ? format(new Date(questionnaire.course_participant.course.start_date + 'T12:00:00'), 'dd/MM/yyyy')
-                                        : format(new Date(), 'dd/MM/yyyy')}
-                                </p>
-                            </div>
-                            <div>
-                                <p className="font-semibold text-gray-700">Número de empleado</p>
-                                <p className="text-gray-600">{questionnaire.course_participant.employee.employee_number}</p>
-                            </div>
-                            <div>
-                                <p className="font-semibold text-gray-700">Duración del curso</p>
-                                <p className="text-gray-600">{questionnaire.course_participant.course.duration_hours} horas</p>
-                            </div>
-                            {isLocked && questionnaire.average_score !== null && (
-                                <div>
-                                    <p className="font-semibold text-gray-700">Promedio</p>
-                                    <p className="text-gray-600">{questionnaire.average_score.toFixed(2)}%</p>
-                                </div>
-                            )}
-                        </div>
-                    </CardContent>
-                </Card>
+                                <Lock className="h-6 w-6 text-gray-400" />
+                            </>
+                        )}
+                        {!isLocked && !isAvailable && (
+                            <Lock className="h-6 w-6 text-gray-400" />
+                        )}
+                    </>
+                }
+            />
 
-                <Card className="mb-6">
-                    <CardHeader>
-                        <CardTitle>Evaluación del Evaluador</CardTitle>
-                        <CardDescription>
-                            Complete todas las evaluaciones. Use N/A si no aplica.
-                        </CardDescription>
-                    </CardHeader>
-                    <CardContent className="space-y-6">
-                        {responses.map((question) => (
-                            <div key={question.id} className="space-y-3">
-                                <Label className="text-base font-semibold">{question.question_text}</Label>
-                                <RadioGroup
-                                    value={question.percentage_value?.toString() || ''}
-                                    onValueChange={(value) => updateResponse(question.question_key, parseInt(value))}
-                                    disabled={!canEdit}
-                                    className="flex flex-wrap gap-4"
-                                >
-                                    {COLD_PERCENTAGE_OPTIONS.map((option) => (
-                                        <div key={option.value} className="flex items-center space-x-2">
-                                            <RadioGroupItem value={option.value.toString()} id={`${question.id}-${option.value}`} />
-                                            <Label
-                                                htmlFor={`${question.id}-${option.value}`}
-                                                className="font-normal cursor-pointer"
-                                            >
-                                                {option.label}
-                                            </Label>
-                                        </div>
-                                    ))}
-                                </RadioGroup>
+            <Card className="mb-6">
+                <CardContent className="pt-6">
+                    <div className="grid grid-cols-2 gap-4 text-sm">
+                        <div>
+                            <p className="font-semibold text-gray-700">Nombre del curso</p>
+                            <p className="text-gray-600">{questionnaire.course_participant.course.name}</p>
+                        </div>
+                        <div>
+                            <p className="font-semibold text-gray-700">Empleado</p>
+                            <p className="text-gray-600">{questionnaire.course_participant.employee.nombre}</p>
+                        </div>
+                        <div>
+                            <p className="font-semibold text-gray-700">Puesto del empleado</p>
+                            <p className="text-gray-600">{questionnaire.course_participant.employee.puesto}</p>
+                        </div>
+                        <div>
+                            <p className="font-semibold text-gray-700">Área del empleado</p>
+                            <p className="text-gray-600">{questionnaire.course_participant.employee.area}</p>
+                        </div>
+                        <div>
+                            <p className="font-semibold text-gray-700">Fecha del curso</p>
+                            <p className="text-gray-600">
+                                {questionnaire.course_participant.course.start_date
+                                    ? format(new Date(questionnaire.course_participant.course.start_date + 'T12:00:00'), 'dd/MM/yyyy')
+                                    : format(new Date(), 'dd/MM/yyyy')}
+                            </p>
+                        </div>
+                        <div>
+                            <p className="font-semibold text-gray-700">Número de empleado</p>
+                            <p className="text-gray-600">{questionnaire.course_participant.employee.employee_number}</p>
+                        </div>
+                        <div>
+                            <p className="font-semibold text-gray-700">Duración del curso</p>
+                            <p className="text-gray-600">{questionnaire.course_participant.course.duration_hours} horas</p>
+                        </div>
+                        {isLocked && questionnaire.average_score !== null && (
+                            <div>
+                                <p className="font-semibold text-gray-700">Promedio</p>
+                                <p className="text-gray-600">{questionnaire.average_score.toFixed(2)}%</p>
                             </div>
-                        ))}
-                    </CardContent>
-                </Card>
+                        )}
+                    </div>
+                </CardContent>
+            </Card>
 
-                <Card className="mb-6">
-                    <CardHeader>
-                        <CardTitle>Observaciones del Evaluador</CardTitle>
-                        <CardDescription>
-                            La observación es obligatoria para poder firmar.
-                        </CardDescription>
-                    </CardHeader>
-                    <CardContent className="space-y-6">
-                        <div className="space-y-3">
-                            <Label htmlFor="obs1" className="text-base font-semibold">Observación *</Label>
-                            <Textarea
-                                id="obs1"
-                                value={observation1}
-                                onChange={(e) => setObservation1(e.target.value)}
-                                onBlur={updateObservations}
+            <Card className="mb-6">
+                <CardHeader>
+                    <CardTitle as="h2">Evaluación del Evaluador</CardTitle>
+                    <CardDescription>
+                        Complete todas las evaluaciones. Use N/A si no aplica.
+                    </CardDescription>
+                </CardHeader>
+                <CardContent className="space-y-6">
+                    {responses.map((question) => (
+                        <div key={question.id} className="space-y-3">
+                            <Label className="text-base font-semibold">{question.question_text}</Label>
+                            <RadioGroup
+                                value={question.percentage_value?.toString() || ''}
+                                onValueChange={(value) => updateResponse(question.question_key, parseInt(value))}
                                 disabled={!canEdit}
-                                placeholder="Ingrese la observación..."
-                                rows={3}
+                                className="flex flex-wrap gap-4"
+                            >
+                                {COLD_PERCENTAGE_OPTIONS.map((option) => (
+                                    <div key={option.value} className="flex items-center space-x-2">
+                                        <RadioGroupItem value={option.value.toString()} id={`${question.id}-${option.value}`} />
+                                        <Label
+                                            htmlFor={`${question.id}-${option.value}`}
+                                            className="font-normal cursor-pointer"
+                                        >
+                                            {option.label}
+                                        </Label>
+                                    </div>
+                                ))}
+                            </RadioGroup>
+                        </div>
+                    ))}
+                </CardContent>
+            </Card>
+
+            <Card className="mb-6">
+                <CardHeader>
+                    <CardTitle as="h2">Observaciones del Evaluador</CardTitle>
+                    <CardDescription>
+                        La observación es obligatoria para poder firmar.
+                    </CardDescription>
+                </CardHeader>
+                <CardContent className="space-y-6">
+                    <div className="space-y-3">
+                        <Label htmlFor="obs1" className="text-base font-semibold">Observación *</Label>
+                        <Textarea
+                            id="obs1"
+                            value={observation1}
+                            onChange={(e) => setObservation1(e.target.value)}
+                            onBlur={updateObservations}
+                            disabled={!canEdit}
+                            placeholder="Ingrese la observación..."
+                            rows={3}
+                        />
+                    </div>
+                </CardContent>
+            </Card>
+
+            {signatures.length > 0 && (
+                <Card className="mb-6">
+                    <CardHeader>
+                        <CardTitle as="h2">Firmas</CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                        {evaluatorSignature && (
+                            <div className="flex items-center justify-between p-4 bg-success-soft-bg rounded-lg">
+                                <div>
+                                    <p className="font-semibold text-success-soft-text">Evaluador</p>
+                                    <p className="text-success-soft-text">{evaluatorSignature.signer_name}</p>
+                                </div>
+                            </div>
+                        )}
+                    </CardContent>
+                </Card>
+            )}
+
+            {canEdit && !evaluatorSignature && (
+                <Card className="mb-6">
+                    <CardHeader>
+                        <CardTitle as="h2">Firma del Evaluador</CardTitle>
+                        <CardDescription>
+                            Una vez firmado, no podrá modificar las respuestas
+                        </CardDescription>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                        <div className="space-y-2">
+                            <Label htmlFor="evaluator-name">Nombre del Evaluador</Label>
+                            <Input
+                                id="evaluator-name"
+                                value={evaluatorName}
+                                onChange={(e) => setEvaluatorName(e.target.value)}
+                                placeholder="Ingrese su nombre completo"
                             />
                         </div>
+                        <Button
+                            onClick={handleEvaluatorSign}
+                            disabled={saving}
+                            className="w-full"
+                        >
+                            {saving ? 'Firmando...' : 'Firmar como Evaluador'}
+                        </Button>
                     </CardContent>
                 </Card>
-
-                {signatures.length > 0 && (
-                    <Card className="mb-6">
-                        <CardHeader>
-                            <CardTitle>Firmas</CardTitle>
-                        </CardHeader>
-                        <CardContent className="space-y-4">
-                            {evaluatorSignature && (
-                                <div className="flex items-center justify-between p-4 bg-success-soft-bg rounded-lg">
-                                    <div>
-                                        <p className="font-semibold text-success-soft-text">Evaluador</p>
-                                        <p className="text-success-soft-text">{evaluatorSignature.signer_name}</p>
-                                    </div>
-                                </div>
-                            )}
-                        </CardContent>
-                    </Card>
-                )}
-
-                {canEdit && !evaluatorSignature && (
-                    <Card className="mb-6">
-                        <CardHeader>
-                            <CardTitle>Firma del Evaluador</CardTitle>
-                            <CardDescription>
-                                Una vez firmado, no podrá modificar las respuestas
-                            </CardDescription>
-                        </CardHeader>
-                        <CardContent className="space-y-4">
-                            <div className="space-y-2">
-                                <Label htmlFor="evaluator-name">Nombre del Evaluador</Label>
-                                <Input
-                                    id="evaluator-name"
-                                    value={evaluatorName}
-                                    onChange={(e) => setEvaluatorName(e.target.value)}
-                                    placeholder="Ingrese su nombre completo"
-                                />
-                            </div>
-                            <Button
-                                onClick={handleEvaluatorSign}
-                                disabled={saving}
-                                className="w-full"
-                            >
-                                {saving ? 'Firmando...' : 'Firmar como Evaluador'}
-                            </Button>
-                        </CardContent>
-                    </Card>
-                )}
-
-            </div>
-        </div>
+            )}
+        </PageShell>
     );
 }

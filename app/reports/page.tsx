@@ -9,6 +9,8 @@ import { FileText, Download, AlertCircle, Search } from 'lucide-react';
 import { toast } from 'sonner';
 import { useAuth } from '@/contexts/auth-context';
 import { useTrainingYears } from '@/hooks/use-training-years';
+import { PageHeader } from '@/components/page-header';
+import { PageShell } from '@/components/page-shell';
 
 interface Course {
     id: string;
@@ -96,9 +98,11 @@ export default function ReportsPage() {
 
     if (loading) {
         return (
-            <div className="flex items-center justify-center min-h-screen">
-                <div className="text-lg">Cargando cursos...</div>
-            </div>
+            <PageShell>
+                <div className="flex min-h-[60vh] items-center justify-center">
+                    <div className="text-lg">Cargando cursos...</div>
+                </div>
+            </PageShell>
         );
     }
 
@@ -152,24 +156,24 @@ export default function ReportsPage() {
     })();
 
     return (
-        <div className="container mx-auto py-8 px-4">
-            <div className="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div>
-                    <h1 className="text-3xl font-bold mb-1">Reportes de Cursos</h1>
-                    <p className="text-muted-foreground text-sm">Genera reportes de empleados y evaluadores</p>
-                </div>
-                {years.length > 0 && (
-                    <select
-                        value={selectedYearId}
-                        onChange={e => setSelectedYearId(e.target.value)}
-                        className="border border-gray-200 rounded-lg px-4 py-2 text-sm bg-white shadow-sm focus:outline-none focus:ring-2 focus:ring-primary w-fit"
-                    >
-                        {years.map(y => (
-                            <option key={y.id} value={y.id}>{y.year}</option>
-                        ))}
-                    </select>
-                )}
-            </div>
+        <PageShell>
+            <PageHeader
+                title="Reportes de Cursos"
+                description="Genera reportes de empleados y evaluadores"
+                actions={
+                    years.length > 0 && (
+                        <select
+                            value={selectedYearId}
+                            onChange={e => setSelectedYearId(e.target.value)}
+                            className="border border-gray-200 rounded-lg px-4 py-2 text-sm bg-white shadow-sm focus:outline-none focus:ring-2 focus:ring-primary w-fit"
+                        >
+                            {years.map(y => (
+                                <option key={y.id} value={y.id}>{y.year}</option>
+                            ))}
+                        </select>
+                    )
+                }
+            />
 
             {courses.length === 0 ? (
                 <Card>
@@ -249,7 +253,7 @@ export default function ReportsPage() {
                                                                 <div className="border rounded-lg p-4">
                                                                     <div className="flex items-center gap-2 mb-3">
                                                                         <FileText className="h-5 w-5 text-orange-500" />
-                                                                        <h3 className="font-semibold">Reporte Empleado</h3>
+                                                                        <h4 className="font-semibold">Reporte Empleado</h4>
                                                                     </div>
 
                                                                     <div className="mb-4">
@@ -278,7 +282,7 @@ export default function ReportsPage() {
                                                                 <div className="border rounded-lg p-4">
                                                                     <div className="flex items-center gap-2 mb-3">
                                                                         <FileText className="h-5 w-5 text-blue-500" />
-                                                                        <h3 className="font-semibold">Reporte Evaluador</h3>
+                                                                        <h4 className="font-semibold">Reporte Evaluador</h4>
                                                                     </div>
 
                                                                     <div className="mb-4">
@@ -324,6 +328,6 @@ export default function ReportsPage() {
                     )}
                 </>
             )}
-        </div>
+        </PageShell>
     );
 }
