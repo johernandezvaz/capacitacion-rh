@@ -10,6 +10,7 @@ Hallazgos y decisiones por fase. Los bugs funcionales y de seguridad ya conocido
 - `rounded-xl` pasa de 12 a 16 px, también en los lugares donde ya se usaba.
 - D1: `--destructive` es `#b83838`. `#d54444` queda disponible como `critical`.
 
+
 **Decisiones de implementación**
 - `rounded-sm` queda fijo en 4 px (DESIGN.md §6). Derivado de `--radius` sería 12 px, y los checkbox de 16 px se verían como radios.
 - `--chart-1…5` se definieron con `primary`, `ink-button`, `success`, `warning` y `accent-category`.
