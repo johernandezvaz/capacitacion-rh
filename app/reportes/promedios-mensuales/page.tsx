@@ -8,7 +8,7 @@ import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
 import { generatePromediosMensualesPdf } from '@/lib/promedios-mensuales-pdf';
 import { PageHeader } from '@/components/page-header';
 import { PageShell } from '@/components/page-shell';
-import { StatusBadge, StatusDot } from '@/components/status-badge';
+import { StatusBadge } from '@/components/status-badge';
 import { getSemaforoStatus } from '@/lib/status-presentation';
 import { DataTableShell } from '@/components/data-table-shell';
 import { EmptyState } from '@/components/empty-state';
@@ -109,22 +109,29 @@ function SummaryCard({ promedioPlanta, tipo }: SummaryCardProps) {
   }
 
   const semaforo = getSemaforoStatus(promedioPlanta.promedio_planta);
-  const color = semaforo.dot;
+  // El color del semáforo queda como punto; el ícono usa el par suave de su variante (DESIGN.md §2.5).
+  const tone = {
+    success: 'bg-success-soft-bg text-success-soft-text',
+    warning: 'bg-warning-soft-bg text-warning-soft-text',
+    critical: 'bg-critical-soft-bg text-critical-soft-text',
+    info: 'bg-info-soft-bg text-info-soft-text',
+    neutral: 'bg-surface-soft text-muted-foreground',
+  }[semaforo.variant];
+
 
   return (
     <Card className="border-0 bg-surface-soft">
       <CardContent className="py-6 flex items-center gap-5">
         <div
-          className="flex items-center justify-center w-14 h-14 rounded-full flex-shrink-0"
-          style={{ background: `${color}22` }}
+          className={`flex items-center justify-center w-14 h-14 rounded-full flex-shrink-0 ${tone}`}
         >
-          <TrendingUp className="w-7 h-7" style={{ color }} />
+          <TrendingUp aria-hidden="true" className="w-7 h-7" />
         </div>
         <div>
           <p className="text-caption-bold text-muted-foreground">{label} — Promedio Planta</p>
           <p className="mt-0.5 flex items-center gap-2 text-card-title-lg tabular-nums text-ink">
-            <StatusDot color={semaforo.dot} className="h-3 w-3" />
             {fmtPct(promedioPlanta.promedio_planta)}
+            <StatusBadge status={semaforo} />
           </p>
           <p className="text-xs text-muted-foreground mt-1">
             {promedioPlanta.num_evaluaciones}{' '}

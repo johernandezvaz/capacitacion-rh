@@ -550,7 +550,7 @@ export default function DeteccionesPage() {
                                                                             <td className="py-2 px-2 text-center">{det.proveedor_sugerido || '—'}</td>
                                                                             <td className="py-2 px-2 text-center">{det.costo != null ? `$${det.costo}` : '—'}</td>
                                                                             {(['desarrollo_personal', 'habilidades_blandas', 'prevencion_riesgos', 'habilidades_tecnicas'] as const).map(k => (
-                                                                                <td key={k} className={`py-2 px-2 text-center font-semibold ${det[k] ? 'text-success' : 'opacity-60'}`}>
+                                                                                <td key={k} className={`py-2 px-2 text-center font-semibold ${det[k] ? '' : 'opacity-60'}`}>
                                                                                     {det[k] ? '✓' : '—'}
                                                                                 </td>
                                                                             ))}

@@ -284,7 +284,7 @@ export default function DncGeneralPage() {
                                                         <div key={col.key}>
                                                             <span className="text-muted-foreground">{col.label}:</span>
                                                             <br />
-                                                            <span className={`font-medium ${isBool && val === '✓' ? 'text-success' : isBool ? 'text-muted-foreground' : ''}`}>
+                                                            <span className={`font-medium ${isBool && val === '✓' ? 'text-success-soft-text' : isBool ? 'text-muted-foreground' : ''}`}>
                                                                 {val}
                                                             </span>
                                                         </div>

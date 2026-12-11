@@ -9,7 +9,7 @@ import { generateCalendarioPdf, type CalendarioPdfFila } from '@/lib/calendario-
 import { PageHeader } from '@/components/page-header';
 import { PageShell } from '@/components/page-shell';
 import { StatusBadge } from '@/components/status-badge';
-import { DETECCION_STATUSES, getDeteccionStatus, getDeteccionStatusByColor } from '@/lib/status-presentation';
+import { DETECCION_STATUSES, getDeteccionStatus, getDeteccionStatusByColor, readableTextOn } from '@/lib/status-presentation';
 import { DataTableShell } from '@/components/data-table-shell';
 import { EmptyState } from '@/components/empty-state';
 import { LoadingState } from '@/components/loading-state';
@@ -385,7 +385,7 @@ export default function DncPage() {
                                                                     style={{ background: style.bg, width: 30, height: 20 }}
                                                                 >
                                                                     {day !== null && (
-                                                                        <span style={{ fontSize: 9, fontWeight: 600, color: '#fff', lineHeight: 1 }}>
+                                                                        <span style={{ fontSize: 9, fontWeight: 600, color: readableTextOn(style.bg), lineHeight: 1 }}>
                                                                             {day}
                                                                         </span>
                                                                     )}
@@ -439,7 +439,7 @@ export default function DncPage() {
                                                                     style={{ background: style.bg, width: 30, height: 20 }}
                                                                 >
                                                                     {day !== null && (
-                                                                        <span style={{ fontSize: 9, fontWeight: 600, color: '#fff', lineHeight: 1 }}>
+                                                                        <span style={{ fontSize: 9, fontWeight: 600, color: readableTextOn(style.bg), lineHeight: 1 }}>
                                                                             {day}
                                                                         </span>
                                                                     )}

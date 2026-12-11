@@ -87,3 +87,33 @@ export function getSemaforoStatus(pct: number): Required<StatusPresentation> {
   if (pct >= 80) return SEMAFORO.medio;
   return SEMAFORO.bajo;
 }
+
+/**
+ * Color de texto legible sobre un color de datos (DESIGN.md §2.5).
+ * Acepta '#rrggbb' o 'rgba(r, g, b, a)'; la transparencia se compone sobre blanco.
+ * Devuelve blanco o `ink`, el que tenga más contraste. El color guardado no cambia.
+ */
+export function readableTextOn(background: string): string {
+  let rgb: number[] | null = null;
+  let alpha = 1;
+  const hex = /^#([0-9a-f]{6})$/i.exec(background.trim());
+  const rgba = /^rgba?\(([^)]+)\)$/i.exec(background.trim());
+  if (hex) {
+    const n = parseInt(hex[1], 16);
+    rgb = [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  } else if (rgba) {
+    const parts = rgba[1].split(',').map((p) => parseFloat(p));
+    rgb = parts.slice(0, 3);
+    if (parts.length > 3 && !Number.isNaN(parts[3])) alpha = parts[3];
+  }
+  if (!rgb) return '#ffffff';
+  const lum = (c: number[]) =>
+    c
+      .map((v) => v / 255)
+      .map((v) => (v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4)))
+      .reduce((acc, v, i) => acc + v * [0.2126, 0.7152, 0.0722][i], 0);
+  const bg = lum(rgb.map((v) => alpha * v + (1 - alpha) * 255));
+  const contrast = (a: number, b: number) => (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+  const INK = '#2e2e2e';
+  return contrast(bg, 1) >= contrast(bg, lum([46, 46, 46])) ? '#ffffff' : INK;
+}
